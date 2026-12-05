@@ -1,0 +1,27 @@
+# Infinite families of odd-order groups with isomorphic integral group rings
+
+* `odd_iso_family.tex`, `odd_iso_family.pdf` — the paper.
+* `checks/` — scripts for the computer checks mentioned in the paper.
+* `lean/` — a Lean 4 + Mathlib formalization of the paper (**in progress**), in the layout of
+  the [Palomar registry](https://palomar-registry.org/how-to-submit) with project path `lean`:
+  `lean/Challenge.lean` states Theorem A using Mathlib only, `lean/Solution.lean` will prove
+  the same statements.
+* `docs/PLAN.md` — the map from the paper to the Lean modules and the status of each part;
+  `docs/DEVELOPMENT_LOG.md` — what has been done and what is open.
+
+The paper and the formalization were produced with extensive use of an AI system (Claude); see
+the statement at the end of the paper.
+
+## Building
+
+```
+cd lean
+lake exe cache get
+lake build
+```
+
+On Windows the library uses `--tstack=262144` (see `lean/lakefile.toml`).
+
+## License
+
+Apache-2.0 (`LICENSE`), as for the earlier Lean projects; Palomar requires a licence file at the repository root.

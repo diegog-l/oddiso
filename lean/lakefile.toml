@@ -1,0 +1,24 @@
+name = "OddIso"
+version = "0.1.0"
+defaultTargets = ["OddIso", "Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+scm = "git"
+git = "https://github.com/leanprover-community/mathlib4.git"
+# Same pin as diegog-l/odd-iso-family-lean; keep this tag in step with lean-toolchain.
+rev = "v4.37.0-rc1"
+
+[[lean_lib]]
+name = "OddIso"
+# Larger thread stack (256 MB): on Windows the default stack can overflow.
+# weakLeanArgs do not enter the build trace, so changing them forces no rebuild.
+weakLeanArgs = ["--tstack=262144"]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
