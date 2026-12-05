@@ -302,8 +302,8 @@ theorem actQ_apply (g : Pbar p) (q : Q D) : actQ D g q = ⟨rhoU D g q.u, rhoM D
 /-! ### Lemma 4.5(a): order and exponent -/
 
 omit [Fact (p ≠ 2)] in
-theorem card_Q {q : ℕ} (hK : Nat.card K = q ^ 2) :
-    Nat.card (Q D) = q ^ (2 * p + 6 * p ^ 2) := by
+theorem card_Q {q f : ℕ} (hK : Nat.card K = q ^ f) :
+    Nat.card (Q D) = q ^ (f * (p + 3 * p ^ 2)) := by
   rw [Nat.card_congr Heis.equivProd, Nat.card_prod, Nat.card_prod, Nat.card_prod]
   simp only [Nat.card_fun, Nat.card_prod, Nat.card_zmod, hK]
   ring
