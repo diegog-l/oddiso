@@ -56,11 +56,13 @@ theorem exists_orbit_grading (lam : H →* Multiplicative A)
     congr 1
     exact Quotient.sound ((MulAction.orbitRel_apply).2 ⟨h, rfl⟩)
   refine ⟨fun ω => (lam (hrep ω).choose).toAdd, fun h ω => ?_⟩
-  have h1 := (hrep (h • ω)).choose_spec
+  have h1 : (hrep (h • ω)).choose • rep ω = h • ω :=
+    (congrArg (fun x => (hrep (h • ω)).choose • x) (hrep_smul h ω)).symm.trans
+      (hrep (h • ω)).choose_spec
   have h0 := (hrep ω).choose_spec
-  rw [hrep_smul] at h1
   have h2 : (hrep (h • ω)).choose • rep ω = (h * (hrep ω).choose) • rep ω := by
     rw [h1, mul_smul, h0]
+  show (lam (hrep (h • ω)).choose).toAdd = (lam (hrep ω).choose).toAdd + (lam h).toAdd
   rw [toAdd_eq_of_smul_eq lam hstab h2, map_mul, toAdd_mul, add_comm]
 
 /-- **Lemma 4.2(a)** for the right action `ω ↦ h⁻¹ • ω` (as in the paper, e.g. conjugation

@@ -12,7 +12,7 @@ Let `F` be a finite field (in the paper `F = ℤ/p`), `V` a finite `F`-vector sp
 `G` a finite group with a **surjective** homomorphism `π : G → V` (written
 `π : G →* Multiplicative V`). For a subspace `W ≤ V` put `ε(W) = ε_{π⁻¹ W}` (`epsComap`) and,
 for a hyperplane `H` (the kernel of a non-zero linear functional, `IsHyperplane`),
-`η_H = ε(H) - ε(V)` (`etaComap`). Then (paper, Lemma 4.2(b)):
+`η_H = ε(H) - ε(V)` (`etaComap`; note `ε(V) = ε_G`). Then (paper, Lemma 4.2(b)):
 
 * `etaComap_idem`: `η_H` is idempotent;
 * `etaComap_mul_of_ne`: `η_H η_{H'} = 0` for distinct hyperplanes;
@@ -23,9 +23,9 @@ for a hyperplane `H` (the kernel of a non-zero linear functional, `IsHyperplane`
 * `epsComap_central`: `ε(W)` is central in `ℚG`.
 
 The same results for an **injective** homomorphism `ι : V → G` and `ε(W) = ε_{ι(W)}`
-(`epsMap`, `etaMap`, `etaMap_idem`, `etaMap_mul_of_ne`, `epsMap_eq_sum`, `epsMap_sub_eq_sum`,
-`etaMap_injective`, `epsMap_commute`) are obtained by pushing forward along the inclusion
-`ι(V) → G` (`mapDomain_epsIdem`).
+(`epsMap`, `etaMap` with `ε(V) = ε_{ι(V)}`; `etaMap_idem`, `etaMap_mul_of_ne`, `epsMap_eq_sum`,
+`epsMap_sub_eq_sum`, `sum_etaMap_eq`, `etaMap_injective`, `epsMap_commute`) are obtained by
+pushing forward along the inclusion `ι(V) → G` (`mapDomain_epsIdem`).
 
 The sum formula is proved by comparing coefficients for `K = 0`, which is a counting identity
 over the non-zero linear functionals (each hyperplane is the kernel of exactly `|F| - 1` of them,
@@ -33,12 +33,16 @@ over the non-zero linear functionals (each hyperplane is the kernel of exactly `
 
 Lemma 4.2(c) (`IsHyperplane.sub_mem_of_pow_eq_one`): a linear endomorphism `g` of a
 `ℤ/r`-vector space with `g ^ (r ^ n) = 1` that maps a hyperplane `H` into itself acts trivially
-on `V / H`, i.e. `g v - v ∈ H`.
+on `V / H`, i.e. `g v - v ∈ H`. Group-ring form (`sub_mem_of_conj_etaMap_eq`): if `x ∈ G` acts
+on `ι(V)` by conjugation through `φ` with `φ ^ (r ^ n) = 1` and `x⁻¹ η_H x = η_H`, then
+`φ v - v ∈ H`; this uses `conj_etaMap` (`x⁻¹ η_H x = η_{φ H}`) and `etaMap_injective`.
 
 Companion (`IsHyperplane.mem_range_algebraMap_of_smul_mem`): if `V` is a vector space over a
 field `K` with `Algebra (ZMod r) K` (e.g. `K = GaloisField r n`), viewed as a `ℤ/r`-space by
-restriction of scalars, and `c ∈ K` maps a `ℤ/r`-hyperplane into itself, then `c ∈ ℤ/r`
-(and so `c ^ r = c`).
+restriction of scalars (`[Module (ZMod r) V] [IsScalarTower (ZMod r) K V]`, e.g.
+`Module.compHom V (algebraMap (ZMod r) K)` with `IsScalarTower.of_algebraMap_smul`), and
+`c ∈ K` maps a `ℤ/r`-hyperplane into itself, then `c ∈ ℤ/r` (and so `c ^ r = c`,
+`IsHyperplane.pow_eq_self_of_smul_mem`).
 -/
 
 noncomputable section
@@ -53,18 +57,20 @@ section EpsMore
 
 variable {G : Type} [Group G] [Finite G]
 
+open scoped Classical in
 /-- The coefficients of `ε_L`: `|L|⁻¹` on `L`, `0` outside. -/
 theorem epsIdem_coeff (L : Subgroup G) (g : G) :
     (epsIdem L).coeff g = if g ∈ L then ((Nat.card L : ℚ))⁻¹ else 0 := by
   classical
   let _ := Fintype.ofFinite L
   unfold epsIdem
-  simp only [coeff_smul_apply, coeff_sum, Finsupp.finset_sum_apply, of_apply, coeff_single,
+  simp only [coeff_smul_apply, coeff_sum, Finsupp.finsetSum_apply, of_apply, coeff_single,
     Finsupp.single_apply, smul_eq_mul]
   split_ifs with hg
-  · rw [Fintype.sum_eq_single ⟨g, hg⟩ (fun x hx => if_neg (fun h => hx (Subtype.ext h))),
-      if_pos rfl, mul_one]
-  · rw [Finset.sum_eq_zero (fun x _ => if_neg (fun h => hg (h ▸ x.2))), mul_zero]
+  · rw [Fintype.sum_eq_single ⟨g, hg⟩ (fun x hx => ite_eq_right (fun h => hx (Subtype.ext h))),
+      ite_eq_left rfl, mul_one]
+  · rw [Finset.sum_eq_zero (fun (x : L) _ => ite_eq_right (fun (h : (x : G) = g) => hg (h ▸ x.2))),
+      mul_zero]
 
 /-- For a normal subgroup `A`: `ε_A ε_B = ε_C` whenever `A, B ≤ C ⊆ A B`. -/
 theorem epsIdem_mul_eq_of_normal (A B C : Subgroup G) [A.Normal] (hA : A ≤ C) (hB : B ≤ C)
@@ -95,6 +101,20 @@ theorem mapDomain_epsIdem {G' : Type} [Group G'] [Finite G'] (f : G →* G')
   unfold epsIdem
   rw [map_smul, map_sum, Nat.card_eq_fintype_card]
   simp only [mapDomainAlgHom_apply, of_apply, mapDomain_single]
+
+/-- Conjugation: `x⁻¹ ε_L x = ε_{x⁻¹ L x}`. -/
+theorem conj_epsIdem (L : Subgroup G) (x : G) :
+    MonoidAlgebra.of ℚ G x⁻¹ * epsIdem L * MonoidAlgebra.of ℚ G x =
+      epsIdem (L.map (MulAut.conj x⁻¹).toMonoidHom) := by
+  rw [← mapDomain_epsIdem _ (MulAut.conj x⁻¹).injective L]
+  show _ = mapDomainAlgHom ℚ ℚ (MulAut.conj x⁻¹).toMonoidHom (epsIdem L)
+  let _ := Fintype.ofFinite L
+  unfold epsIdem
+  rw [map_smul, map_sum, mul_smul_comm, smul_mul_assoc, Finset.mul_sum, Finset.sum_mul]
+  congr 1
+  refine Finset.sum_congr rfl fun g _ => ?_
+  rw [← map_mul, ← map_mul]
+  simp [mapDomainAlgHom_apply]
 
 end EpsMore
 
@@ -139,7 +159,7 @@ theorem IsHyperplane.ne_top {H : Submodule F V} (hH : IsHyperplane H) : H ≠ �
 theorem IsHyperplane.sup_eq_top {H K : Submodule F V} (hH : IsHyperplane H) (hK : ¬ K ≤ H) :
     K ⊔ H = ⊤ := by
   obtain ⟨f, -, rfl⟩ := hH
-  obtain ⟨w, hwK, hwH⟩ := SetLike.not_le_iff_exists.1 hK
+  obtain ⟨w, hwK, hwH⟩ := IsConcreteLE.not_le_iff_exists.1 hK
   rw [LinearMap.mem_ker] at hwH
   refine eq_top_iff.2 fun v _ => Submodule.mem_sup.2
     ⟨(f v / f w) • w, K.smul_mem _ hwK, v - (f v / f w) • w, ?_, by abel⟩
@@ -184,13 +204,14 @@ theorem mem_hyperplanes {H : Submodule F V} : H ∈ hyperplanes F V ↔ IsHyperp
 
 variable [Fintype (Module.Dual F V)]
 
+omit [Finite V] in
 open scoped Classical in
 /-- Each hyperplane is the kernel of exactly `|F| - 1` functionals. -/
 theorem card_filter_ker_eq {H : Submodule F V} (hH : IsHyperplane H) :
     ((Finset.univ.filter (fun g : Module.Dual F V => g ≠ 0)).filter
       (fun g => LinearMap.ker g = H)).card = Nat.card F - 1 := by
   classical
-  letI := Fintype.ofFinite F
+  let _ : Fintype F := Fintype.ofFinite F
   rw [Nat.card_eq_fintype_card]
   obtain ⟨f, hf, rfl⟩ := hH
   have himage : (Finset.univ.filter (fun g : Module.Dual F V => g ≠ 0)).filter
@@ -218,7 +239,7 @@ theorem sum_hyperplanes_mul (φ : Submodule F V → ℚ) :
     ((Nat.card F : ℚ) - 1) * ∑ H ∈ hyperplanes F V, φ H =
       ∑ f ∈ Finset.univ.filter (fun f : Module.Dual F V => f ≠ 0), φ (LinearMap.ker f) := by
   classical
-  letI := Fintype.ofFinite F
+  let _ : Fintype F := Fintype.ofFinite F
   rw [← Finset.sum_fiberwise_of_maps_to (g := fun f : Module.Dual F V => LinearMap.ker f)
     (t := hyperplanes F V)]
   · rw [Finset.mul_sum]
@@ -228,13 +249,14 @@ theorem sum_hyperplanes_mul (φ : Submodule F V → ℚ) :
   · intro f hf
     exact mem_hyperplanes.2 (isHyperplane_ker (Finset.mem_filter.1 hf).2)
 
-omit [Fintype (Module.Dual F V)] in
+omit [Finite F] [Fintype (Module.Dual F V)] in
 /-- `|V*| = |V|`. -/
 theorem card_dual_eq : Nat.card (Module.Dual F V) = Nat.card V := by
   have : Module.Finite F V := Module.Finite.of_finite
   rw [Module.natCard_eq_pow_finrank (K := F) (V := Module.Dual F V),
     Module.natCard_eq_pow_finrank (K := F) (V := V), Subspace.dual_finrank_eq]
 
+omit [Finite F] in
 open scoped Classical in
 /-- For `v ≠ 0`, exactly `1/|F|` of the functionals vanish at `v`. -/
 theorem card_ker_eval_mul {v : V} (hv : v ≠ 0) :
@@ -256,7 +278,7 @@ theorem card_ker_eval_mul {v : V} (hv : v ≠ 0) :
   rw [← h1]
   congr 1
   rw [← Fintype.card_subtype, ← Nat.card_eq_fintype_card]
-  exact Nat.card_congr (Equiv.subtypeEquivRight fun f => AddMonoidHom.mem_ker.symm)
+  exact Nat.card_congr (Equiv.subtypeEquivRight fun f => (AddMonoidHom.mem_ker (f := ev)).symm)
 
 omit [Fintype (Module.Dual F V)] in
 open scoped Classical in
@@ -266,20 +288,21 @@ theorem sum_hyperplanes_indicator (v : V) :
     (if v = 0 then (Nat.card V : ℚ) else 0) =
       1 + ∑ H ∈ hyperplanes F V, ((if v ∈ H then (Nat.card F : ℚ) else 0) - 1) := by
   classical
-  letI := Fintype.ofFinite (Module.Dual F V)
+  have := finite_dual F V
+  let _ : Fintype (Module.Dual F V) := Fintype.ofFinite (Module.Dual F V)
   have hq : (1 : ℚ) < Nat.card F := by exact_mod_cast Finite.one_lt_card (α := F)
   have hq1 : (Nat.card F : ℚ) - 1 ≠ 0 := sub_ne_zero.2 hq.ne'
   apply mul_left_cancel₀ hq1
   rw [mul_add, mul_one, sum_hyperplanes_mul]
   simp only [LinearMap.mem_ker]
   rw [Finset.filter_ne', Finset.sum_erase_eq_sub (Finset.mem_univ 0)]
-  simp only [LinearMap.zero_apply, if_true]
+  simp only [LinearMap.zero_apply, ite_true]
   rw [Finset.sum_sub_distrib, ← Finset.sum_filter, Finset.sum_const, Finset.sum_const,
     Finset.card_univ, nsmul_eq_mul, nsmul_eq_mul, ← Nat.card_eq_fintype_card, card_dual_eq]
   split_ifs with hv
   · subst hv
-    simp only [map_zero, Finset.filter_True, Finset.card_univ, ← Nat.card_eq_fintype_card,
-      card_dual_eq]
+    rw [Finset.filter_true_of_mem (fun f _ => map_zero f), Finset.card_univ,
+      ← Nat.card_eq_fintype_card, card_dual_eq]
     ring
   · have h := card_ker_eval_mul (F := F) hv
     have h' : ((Finset.univ.filter (fun f : Module.Dual F V => f v = 0)).card : ℚ) *
@@ -324,7 +347,7 @@ theorem IsHyperplane.index_mulSub {H : Submodule F V} (hH : IsHyperplane H) :
   obtain ⟨f, hf, rfl⟩ := hH
   have h1 : mulSub (LinearMap.ker f) = (AddMonoidHom.toMultiplicative f.toAddMonoidHom).ker := by
     ext x
-    simp [MonoidHom.mem_ker]
+    simp
   have h2 : Function.Surjective (AddMonoidHom.toMultiplicative f.toAddMonoidHom) :=
     fun c => by
       obtain ⟨v, hv⟩ := dual_surjective_of_ne_zero hf c.toAdd
@@ -338,11 +361,17 @@ variable {G : Type} [Group G] [Finite G]
 def epsComap (π : G →* Multiplicative V) (W : Submodule F V) : MonoidAlgebra ℚ G :=
   epsIdem ((mulSub W).comap π)
 
-/-- `η_H = ε(H) - ε(V)`. -/
+/-- `η_H = ε(H) - ε(V)`, where `ε(V) = ε_G`. -/
 def etaComap (π : G →* Multiplicative V) (H : Submodule F V) : MonoidAlgebra ℚ G :=
-  epsComap π H - epsComap π ⊤
+  epsComap π H - epsIdem ⊤
 
 variable (π : G →* Multiplicative V)
+
+theorem epsComap_top : epsComap π (⊤ : Submodule F V) = epsIdem ⊤ := by
+  rw [epsComap, mulSub_top, Subgroup.comap_top]
+
+theorem epsComap_bot : epsComap π (⊥ : Submodule F V) = epsIdem π.ker := by
+  rw [epsComap, mulSub_bot, MonoidHom.comap_bot]
 
 theorem epsComap_idem (W : Submodule F V) : epsComap π W * epsComap π W = epsComap π W :=
   epsIdem_idem _
@@ -357,28 +386,33 @@ theorem epsComap_mul_of_le {K L : Submodule F V} (h : K ≤ L) :
   epsIdem_mul_of_le_sub _ _ (Subgroup.comap_mono (mulSub_mono h))
 
 theorem epsComap_mul_of_ge {K L : Submodule F V} (h : K ≤ L) :
-    epsComap π L * epsComap π K = epsComap π L := by
-  rw [← epsComap_central, epsComap_mul_of_le π h]
+    epsComap π L * epsComap π K = epsComap π L :=
+  epsIdem_mul_of_ge _ _ (Subgroup.comap_mono (mulSub_mono h))
+
+theorem epsComap_mul_top (W : Submodule F V) : epsComap π W * epsIdem ⊤ = epsIdem ⊤ :=
+  epsIdem_mul_of_le_sub _ _ le_top
+
+theorem top_mul_epsComap (W : Submodule F V) : epsIdem ⊤ * epsComap π W = epsIdem ⊤ :=
+  epsIdem_mul_of_ge _ _ le_top
 
 variable {π}
 
 theorem epsComap_mul_of_sup_eq_top (hπ : Function.Surjective π) {K L : Submodule F V}
-    (h : K ⊔ L = ⊤) : epsComap π K * epsComap π L = epsComap π ⊤ := by
-  apply epsIdem_mul_eq_of_normal
-  · exact Subgroup.comap_mono (mulSub_mono le_top)
-  · exact Subgroup.comap_mono (mulSub_mono le_top)
-  · intro c _
-    have hc : (π c).toAdd ∈ K ⊔ L := h ▸ Submodule.mem_top
-    obtain ⟨k, hk, l, hl, hkl⟩ := Submodule.mem_sup.1 hc
-    obtain ⟨a, ha⟩ := hπ (Multiplicative.ofAdd k)
-    refine ⟨a, ?_, a⁻¹ * c, ?_, mul_inv_cancel_left a c⟩
-    · show (π a).toAdd ∈ K
-      rw [ha]
-      exact hk
-    · show (π (a⁻¹ * c)).toAdd ∈ L
-      rw [map_mul, map_inv, ha, toAdd_mul, toAdd_inv, toAdd_ofAdd, ← hkl, neg_add_cancel_left]
-      exact hl
+    (h : K ⊔ L = ⊤) : epsComap π K * epsComap π L = epsIdem ⊤ := by
+  apply epsIdem_mul_eq_of_normal _ _ _ le_top le_top
+  intro c _
+  have hc : (π c).toAdd ∈ K ⊔ L := h ▸ Submodule.mem_top
+  obtain ⟨k, hk, l, hl, hkl⟩ := Submodule.mem_sup.1 hc
+  obtain ⟨a, ha⟩ := hπ (Multiplicative.ofAdd k)
+  refine ⟨a, ?_, a⁻¹ * c, ?_, mul_inv_cancel_left a c⟩
+  · show (π a).toAdd ∈ K
+    rw [ha]
+    exact hk
+  · show (π (a⁻¹ * c)).toAdd ∈ L
+    rw [map_mul, map_inv, ha, toAdd_mul, toAdd_inv, toAdd_ofAdd, ← hkl, neg_add_cancel_left]
+    exact hl
 
+open scoped Classical in
 /-- The coefficients of `ε(W)`: `[V : W] / |G|` on `π⁻¹ W`, `0` outside. -/
 theorem epsComap_coeff (hπ : Function.Surjective π) (W : Submodule F V) (g : G) :
     (epsComap π W).coeff g =
@@ -388,24 +422,25 @@ theorem epsComap_coeff (hπ : Function.Surjective π) (W : Submodule F V) (g : G
   have h2 : (((mulSub W).comap π).index : ℚ) ≠ 0 := by
     exact_mod_cast Subgroup.index_ne_zero_of_finite
   rw [Subgroup.index_comap_of_surjective _ hπ] at h1 h2
-  simp only [Subgroup.mem_comap, mem_mulSub]
-  split_ifs
-  · rw [← h1, Nat.cast_mul, mul_comm, ← div_div, div_self h2, one_div]
-  · rw [zero_div]
+  by_cases hg : (π g).toAdd ∈ W
+  · rw [ite_eq_left (show g ∈ (mulSub W).comap π from hg), ite_eq_left hg, ← h1, Nat.cast_mul,
+      mul_comm, ← div_div, div_self h2, one_div]
+  · rw [ite_eq_right (show g ∉ (mulSub W).comap π from hg), ite_eq_right hg, zero_div]
 
 variable (π)
 
+/-- `η_W` is idempotent (for every subspace `W`). -/
 theorem etaComap_idem (W : Submodule F V) : etaComap π W * etaComap π W = etaComap π W := by
   unfold etaComap
-  rw [sub_mul, mul_sub, mul_sub, epsComap_idem, epsComap_idem, epsComap_mul_of_le π le_top,
-    epsComap_mul_of_ge π le_top]
+  rw [sub_mul, mul_sub, mul_sub, epsComap_idem, epsIdem_idem, epsComap_mul_top,
+    top_mul_epsComap]
   abel
 
 /-- `ε(K) η_H = η_H` if `K ≤ H`. -/
 theorem epsComap_mul_etaComap_of_le {K H : Submodule F V} (h : K ≤ H) :
     epsComap π K * etaComap π H = etaComap π H := by
   unfold etaComap
-  rw [mul_sub, epsComap_mul_of_le π h, epsComap_mul_of_le π le_top]
+  rw [mul_sub, epsComap_mul_of_le π h, epsComap_mul_top]
 
 variable {π}
 
@@ -413,25 +448,25 @@ variable {π}
 theorem epsComap_mul_etaComap_of_not_le (hπ : Function.Surjective π) {K H : Submodule F V}
     (hH : IsHyperplane H) (h : ¬ K ≤ H) : epsComap π K * etaComap π H = 0 := by
   unfold etaComap
-  rw [mul_sub, epsComap_mul_of_sup_eq_top hπ (hH.sup_eq_top h), epsComap_mul_of_le π le_top,
-    sub_self]
+  rw [mul_sub, epsComap_mul_of_sup_eq_top hπ (hH.sup_eq_top h), epsComap_mul_top, sub_self]
 
 /-- `η_H η_{H'} = 0` for distinct hyperplanes. -/
 theorem etaComap_mul_of_ne (hπ : Function.Surjective π) {H H' : Submodule F V}
     (hH : IsHyperplane H) (hH' : IsHyperplane H') (hne : H ≠ H') :
     etaComap π H * etaComap π H' = 0 := by
   have h1 : etaComap π H * etaComap π H' = epsComap π H * etaComap π H' -
-      epsComap π ⊤ * etaComap π H' := by
-    rw [etaComap, sub_mul]
+      epsComap π (⊤ : Submodule F V) * etaComap π H' := by
+    rw [etaComap, sub_mul, epsComap_top]
   rw [h1, epsComap_mul_etaComap_of_not_le hπ hH' (fun h => hne (hH.eq_of_le hH' h)),
     epsComap_mul_etaComap_of_not_le hπ hH' (fun h => hH'.ne_top (top_le_iff.1 h)), sub_self]
 
 /-- The coefficient of `η_H` at `1`. -/
 theorem etaComap_coeff_one (hπ : Function.Surjective π) {H : Submodule F V}
     (hH : IsHyperplane H) : (etaComap π H).coeff 1 = ((Nat.card F : ℚ) - 1) / Nat.card G := by
-  rw [etaComap, coeff_sub_apply, epsComap_coeff hπ, epsComap_coeff hπ, map_one, toAdd_one,
-    if_pos H.zero_mem, if_pos (Submodule.zero_mem _), hH.index_mulSub, mulSub_top,
-    Subgroup.index_top, ← sub_div, Nat.cast_one]
+  classical
+  rw [etaComap, ← epsComap_top π (F := F), coeff_sub_apply, epsComap_coeff hπ, epsComap_coeff hπ,
+    map_one, toAdd_one, ite_eq_left H.zero_mem, ite_eq_left (Submodule.zero_mem _), hH.index_mulSub,
+    mulSub_top, Subgroup.index_top, ← sub_div, Nat.cast_one]
 
 variable [Finite F]
 
@@ -460,28 +495,30 @@ variable [Finite V]
 
 /-- `ε(0) = ε(V) + Σ_H η_H`, by comparing coefficients. -/
 theorem epsComap_bot_eq_sum (hπ : Function.Surjective π) :
-    epsComap π ⊥ = epsComap π ⊤ + ∑ H ∈ hyperplanes F V, etaComap π H := by
+    epsComap π (⊥ : Submodule F V) = epsIdem ⊤ + ∑ H ∈ hyperplanes F V, etaComap π H := by
+  classical
   ext g
-  rw [coeff_add, Finsupp.add_apply, coeff_sum, Finsupp.finset_sum_apply]
-  simp only [etaComap, coeff_sub_apply, epsComap_coeff hπ]
+  rw [← epsComap_top π (F := F), coeff_add, Finsupp.add_apply, coeff_sum,
+    Finsupp.finsetSum_apply]
+  simp only [etaComap, ← epsComap_top π (F := F), coeff_sub_apply, epsComap_coeff hπ]
   rw [Finset.sum_congr rfl (fun H hH => by
     rw [(mem_hyperplanes.1 hH).index_mulSub])]
-  simp only [Submodule.mem_bot, Submodule.mem_top, if_true, index_mulSub_bot, mulSub_top,
+  simp only [Submodule.mem_bot, Submodule.mem_top, ite_true, index_mulSub_bot, mulSub_top,
     Subgroup.index_top, Nat.cast_one, ← sub_div, ← Finset.sum_div, ← add_div]
   congr 1
   exact sum_hyperplanes_indicator (π g).toAdd
 
 open scoped Classical in
 /-- **Lemma 4.2(b)**: `ε(K) = ε(V) + Σ_{H ⊇ K} η_H`, the sum over the hyperplanes containing
-`K`. -/
+`K`. Here `ε(V) = ε_G`. -/
 theorem epsComap_eq_sum (hπ : Function.Surjective π) (K : Submodule F V) :
-    epsComap π K = epsComap π ⊤ + ∑ H ∈ (hyperplanes F V).filter (K ≤ ·), etaComap π H := by
+    epsComap π K = epsIdem ⊤ + ∑ H ∈ (hyperplanes F V).filter (K ≤ ·), etaComap π H := by
   calc epsComap π K = epsComap π K * epsComap π ⊥ := by
         rw [epsComap_mul_of_ge π (bot_le : (⊥ : Submodule F V) ≤ K)]
-    _ = epsComap π K * (epsComap π ⊤ + ∑ H ∈ hyperplanes F V, etaComap π H) := by
+    _ = epsComap π K * (epsIdem ⊤ + ∑ H ∈ hyperplanes F V, etaComap π H) := by
         rw [epsComap_bot_eq_sum hπ]
-    _ = epsComap π ⊤ + ∑ H ∈ hyperplanes F V, epsComap π K * etaComap π H := by
-        rw [mul_add, Finset.mul_sum, epsComap_mul_of_le π le_top]
+    _ = epsIdem ⊤ + ∑ H ∈ hyperplanes F V, epsComap π K * etaComap π H := by
+        rw [mul_add, Finset.mul_sum, epsComap_mul_top]
     _ = _ := by
         rw [Finset.sum_filter]
         congr 1
@@ -503,10 +540,10 @@ theorem epsComap_sub_eq_sum (hπ : Function.Surjective π) {K L : Submodule F V}
     Finset.filter_congr fun H _ => ⟨fun h => h.2, fun h => ⟨hKL.trans h, h⟩⟩
   rw [h, add_sub_cancel_left]
 
-/-- The sum of all `η_H` is `ε(0) - ε(V)`. -/
+/-- The sum of all `η_H` is `ε(0) - ε(V) = ε_{ker π} - ε_G`. -/
 theorem sum_etaComap_eq (hπ : Function.Surjective π) :
-    ∑ H ∈ hyperplanes F V, etaComap π H = epsComap π ⊥ - epsComap π ⊤ := by
-  rw [epsComap_bot_eq_sum hπ, add_sub_cancel_left]
+    ∑ H ∈ hyperplanes F V, etaComap π H = epsIdem π.ker - epsIdem ⊤ := by
+  rw [← epsComap_bot π (F := F), epsComap_bot_eq_sum hπ, add_sub_cancel_left]
 
 end Surjective
 
@@ -520,17 +557,20 @@ variable {G : Type} [Group G] [Finite G]
 theorem epsIdem_bot : epsIdem (⊥ : Subgroup G) = 1 := by
   rw [epsIdem_eq_sum ⊥ (fun _ : Unit => (1 : G)) (fun _ _ _ => rfl)
     (fun x => by simp [Subgroup.mem_bot, eq_comm])]
-  simp
+  simp [one_def]
 
 /-- `ε(W) = ε_{ι(W)}` for a subspace `W` of `V`. -/
 def epsMap (ι : Multiplicative V →* G) (W : Submodule F V) : MonoidAlgebra ℚ G :=
   epsIdem ((mulSub W).map ι)
 
-/-- `η_H = ε(H) - ε(V)`. -/
+/-- `η_H = ε(H) - ε(V)`, where `ε(V) = ε_{ι(V)}`. -/
 def etaMap (ι : Multiplicative V →* G) (H : Submodule F V) : MonoidAlgebra ℚ G :=
-  epsMap ι H - epsMap ι ⊤
+  epsMap ι H - epsIdem ι.range
 
 variable (ι : Multiplicative V →* G)
+
+theorem epsMap_top : epsMap ι (⊤ : Submodule F V) = epsIdem ι.range := by
+  rw [epsMap, mulSub_top, MonoidHom.range_eq_map]
 
 theorem epsMap_bot : epsMap ι (⊥ : Submodule F V) = 1 := by
   rw [epsMap, mulSub_bot, Subgroup.map_bot, epsIdem_bot]
@@ -546,10 +586,16 @@ theorem epsMap_mul_of_ge {K L : Submodule F V} (h : K ≤ L) :
     epsMap ι L * epsMap ι K = epsMap ι L :=
   epsIdem_mul_of_ge _ _ (Subgroup.map_mono (mulSub_mono h))
 
+theorem epsMap_mul_range (W : Submodule F V) : epsMap ι W * epsIdem ι.range = epsIdem ι.range :=
+  epsIdem_mul_of_le_sub _ _ (Subgroup.map_le_range ι _)
+
+theorem range_mul_epsMap (W : Submodule F V) : epsIdem ι.range * epsMap ι W = epsIdem ι.range :=
+  epsIdem_mul_of_ge _ _ (Subgroup.map_le_range ι _)
+
+/-- `η_W` is idempotent (for every subspace `W`). -/
 theorem etaMap_idem (W : Submodule F V) : etaMap ι W * etaMap ι W = etaMap ι W := by
   unfold etaMap
-  rw [sub_mul, mul_sub, mul_sub, epsMap_idem, epsMap_idem, epsMap_mul_of_le ι le_top,
-    epsMap_mul_of_ge ι le_top]
+  rw [sub_mul, mul_sub, mul_sub, epsMap_idem, epsIdem_idem, epsMap_mul_range, range_mul_epsMap]
   abel
 
 /-- If `ι(V)` is central in `G`, then `ε(W)` is central in `ℚG`. -/
@@ -563,9 +609,11 @@ variable {ι}
 def rangeInv (hι : Function.Injective ι) : ι.range →* Multiplicative V :=
   (MonoidHom.ofInjective hι).symm.toMonoidHom
 
+omit [Finite G] in
 theorem rangeInv_surjective (hι : Function.Injective ι) : Function.Surjective (rangeInv hι) :=
   (MonoidHom.ofInjective hι).symm.surjective
 
+omit [Finite G] in
 theorem map_comap_rangeInv (hι : Function.Injective ι) (W : Submodule F V) :
     ((mulSub W).comap (rangeInv hι)).map ι.range.subtype = (mulSub W).map ι := by
   ext x
@@ -574,11 +622,12 @@ theorem map_comap_rangeInv (hι : Function.Injective ι) (W : Submodule F V) :
   · rintro ⟨y, hy, rfl⟩
     refine ⟨rangeInv hι y, hy, ?_⟩
     have h := MonoidHom.ofInjective_apply hι (x := rangeInv hι y)
-    rw [rangeInv, MulEquiv.toMonoidHom_eq_coe, MonoidHom.coe_coe, MulEquiv.apply_symm_apply] at h
+    rw [rangeInv, MulEquiv.toMonoidHom_eq_coe, MonoidHom.coe_ofClass,
+      MulEquiv.apply_symm_apply] at h
     exact h.symm
   · rintro ⟨v, hv, rfl⟩
     refine ⟨MonoidHom.ofInjective hι v, ?_, MonoidHom.ofInjective_apply hι⟩
-    rw [rangeInv, MulEquiv.toMonoidHom_eq_coe, MonoidHom.coe_coe, MulEquiv.symm_apply_apply]
+    rw [rangeInv, MulEquiv.toMonoidHom_eq_coe, MonoidHom.coe_ofClass, MulEquiv.symm_apply_apply]
     exact hv
 
 /-- Pushing forward along `ι(V) → G`. -/
@@ -586,6 +635,7 @@ abbrev pushRange (ι : Multiplicative V →* G) :
     MonoidAlgebra ℚ ι.range →ₐ[ℚ] MonoidAlgebra ℚ G :=
   mapDomainAlgHom ℚ ℚ ι.range.subtype
 
+omit [Finite G] in
 theorem pushRange_injective (ι : Multiplicative V →* G) : Function.Injective (pushRange ι) := by
   intro a b h
   simp only [pushRange, mapDomainAlgHom_apply] at h
@@ -596,9 +646,14 @@ theorem pushRange_epsComap (hι : Function.Injective ι) (W : Submodule F V) :
   rw [pushRange, mapDomainAlgHom_apply, epsComap,
     mapDomain_epsIdem _ Subtype.val_injective, map_comap_rangeInv, epsMap]
 
+theorem pushRange_epsIdem_top (ι : Multiplicative V →* G) :
+    pushRange ι (epsIdem ⊤) = epsIdem ι.range := by
+  rw [pushRange, mapDomainAlgHom_apply, mapDomain_epsIdem _ Subtype.val_injective,
+    ← MonoidHom.range_eq_map, Subgroup.range_subtype]
+
 theorem pushRange_etaComap (hι : Function.Injective ι) (H : Submodule F V) :
     pushRange ι (etaComap (rangeInv hι) H) = etaMap ι H := by
-  rw [etaComap, map_sub, pushRange_epsComap, pushRange_epsComap, etaMap]
+  rw [etaComap, map_sub, pushRange_epsComap, pushRange_epsIdem_top, etaMap]
 
 /-- The `ε(W)` commute with each other. -/
 theorem epsMap_commute (hι : Function.Injective ι) (K L : Submodule F V) :
@@ -631,11 +686,11 @@ variable [Finite V]
 
 open scoped Classical in
 /-- **Lemma 4.2(b)**: `ε(K) = ε(V) + Σ_{H ⊇ K} η_H`, the sum over the hyperplanes containing
-`K`. -/
+`K`. Here `ε(V) = ε_{ι(V)}`. -/
 theorem epsMap_eq_sum (hι : Function.Injective ι) (K : Submodule F V) :
-    epsMap ι K = epsMap ι ⊤ + ∑ H ∈ (hyperplanes F V).filter (K ≤ ·), etaMap ι H := by
+    epsMap ι K = epsIdem ι.range + ∑ H ∈ (hyperplanes F V).filter (K ≤ ·), etaMap ι H := by
   rw [← pushRange_epsComap hι, epsComap_eq_sum (rangeInv_surjective hι), map_add, map_sum,
-    pushRange_epsComap]
+    pushRange_epsIdem_top]
   simp only [pushRange_etaComap hι]
 
 open scoped Classical in
@@ -647,13 +702,73 @@ theorem epsMap_sub_eq_sum (hι : Function.Injective ι) {K L : Submodule F V} (h
     epsComap_sub_eq_sum (rangeInv_surjective hι) hKL, map_sum]
   simp only [pushRange_etaComap hι]
 
-/-- The sum of all `η_H` is `1 - ε(V)`. -/
+/-- The sum of all `η_H` is `1 - ε(V) = 1 - ε_{ι(V)}`. -/
 theorem sum_etaMap_eq (hι : Function.Injective ι) :
-    ∑ H ∈ hyperplanes F V, etaMap ι H = 1 - epsMap ι ⊤ := by
+    ∑ H ∈ hyperplanes F V, etaMap ι H = 1 - epsIdem ι.range := by
+  classical
   rw [← epsMap_bot ι (F := F), epsMap_eq_sum hι ⊥, add_sub_cancel_left]
-  simp
+  exact Finset.sum_congr (Finset.filter_true_of_mem fun H _ => bot_le).symm fun _ _ => rfl
 
 end Injective
+
+/-! ### Conjugation of `ε(W)` and `η_H` (used with Lemma 4.2(c)) -/
+
+section Conjugation
+
+variable {F V : Type*} [Field F] [AddCommGroup V] [Module F V]
+variable {G : Type} [Group G] [Finite G] (ι : Multiplicative V →* G)
+
+/-- If conjugation by `x` acts on `ι(V)` through a linear map `φ`, i.e.
+`x⁻¹ ι(v) x = ι(φ v)`, then `x⁻¹ ε(W) x = ε(φ W)`. -/
+theorem conj_epsMap (x : G) (φ : V →ₗ[F] V)
+    (hφ : ∀ v, x⁻¹ * ι (Multiplicative.ofAdd v) * x = ι (Multiplicative.ofAdd (φ v)))
+    (W : Submodule F V) :
+    MonoidAlgebra.of ℚ G x⁻¹ * epsMap ι W * MonoidAlgebra.of ℚ G x = epsMap ι (W.map φ) := by
+  have h1 : (MulAut.conj x⁻¹).toMonoidHom.comp ι =
+      ι.comp (AddMonoidHom.toMultiplicative φ.toAddMonoidHom) := by
+    ext v
+    simpa [MulAut.conj_apply] using hφ v
+  have h2 : (mulSub W).map (AddMonoidHom.toMultiplicative φ.toAddMonoidHom) =
+      mulSub (W.map φ) := by
+    ext u
+    simp only [Subgroup.mem_map, mem_mulSub, Submodule.mem_map]
+    constructor
+    · rintro ⟨a, ha, rfl⟩
+      exact ⟨a.toAdd, ha, rfl⟩
+    · rintro ⟨y, hy, hyu⟩
+      exact ⟨Multiplicative.ofAdd y, hy, by simp [hyu]⟩
+  rw [epsMap, conj_epsIdem, epsMap, Subgroup.map_map, h1, ← Subgroup.map_map, h2]
+
+/-- If conjugation by `x` acts on `ι(V)` through a linear automorphism `φ`, then
+`x⁻¹ η_H x = η_{φ H}`. -/
+theorem conj_etaMap (x : G) (φ : V ≃ₗ[F] V)
+    (hφ : ∀ v, x⁻¹ * ι (Multiplicative.ofAdd v) * x = ι (Multiplicative.ofAdd (φ v)))
+    (H : Submodule F V) :
+    MonoidAlgebra.of ℚ G x⁻¹ * etaMap ι H * MonoidAlgebra.of ℚ G x =
+      etaMap ι (H.map (φ : V →ₗ[F] V)) := by
+  rw [etaMap, etaMap, ← epsMap_top ι (F := F), mul_sub, sub_mul,
+    conj_epsMap ι x (φ : V →ₗ[F] V) hφ, conj_epsMap ι x (φ : V →ₗ[F] V) hφ, Submodule.map_top,
+    LinearEquiv.range]
+
+/-- The image of a hyperplane under a linear automorphism is a hyperplane. -/
+theorem IsHyperplane.map_linearEquiv {H : Submodule F V} (hH : IsHyperplane H)
+    (e : V ≃ₗ[F] V) : IsHyperplane (H.map (e : V →ₗ[F] V)) := by
+  obtain ⟨f, hf, rfl⟩ := hH
+  refine ⟨f ∘ₗ (e.symm : V →ₗ[F] V), fun h => hf (LinearMap.ext fun v => ?_), ?_⟩
+  · simpa using LinearMap.congr_fun h (e v)
+  · rw [LinearMap.ker_comp, Submodule.map_equiv_eq_comap_symm]
+
+variable {ι} [Finite F]
+
+/-- If `x` (acting on `ι(V)` as `φ`) fixes `η_H` under conjugation, then `φ H = H`. -/
+theorem map_eq_of_conj_etaMap_eq (hι : Function.Injective ι) (x : G) (φ : V ≃ₗ[F] V)
+    (hφ : ∀ v, x⁻¹ * ι (Multiplicative.ofAdd v) * x = ι (Multiplicative.ofAdd (φ v)))
+    {H : Submodule F V} (hH : IsHyperplane H)
+    (h : MonoidAlgebra.of ℚ G x⁻¹ * etaMap ι H * MonoidAlgebra.of ℚ G x = etaMap ι H) :
+    H.map (φ : V →ₗ[F] V) = H :=
+  etaMap_injective hι (hH.map_linearEquiv φ) hH (by rw [← conj_etaMap ι x φ hφ, h])
+
+end Conjugation
 
 /-! ### Lemma 4.2(c) and the companion on scalars -/
 
@@ -684,6 +799,21 @@ theorem IsHyperplane.sub_mem_of_pow_eq_one {H : Submodule (ZMod r) V} (hH : IsHy
   have hc1 : c = 1 := (mul_right_cancel₀ hw (h2.symm.trans (one_mul _).symm))
   rw [hc1, one_smul] at hc
   rw [LinearMap.mem_ker, map_sub, sub_eq_zero, ← LinearMap.comp_apply, hc]
+
+/-- **Lemma 4.2(c)**, group-ring form: let `x ∈ G` act on `ι(V)` by conjugation through a linear
+automorphism `φ` with `φ ^ (r ^ n) = 1` (e.g. `x` of `r`-power order). If `x⁻¹ η_H x = η_H`,
+then `[ι(V), x] ≤ ι(H)`, i.e. `φ v - v ∈ H` for all `v`. -/
+theorem sub_mem_of_conj_etaMap_eq {G : Type} [Group G] [Finite G] [Finite V]
+    {ι : Multiplicative V →* G} (hι : Function.Injective ι) (x : G) (φ : V ≃ₗ[ZMod r] V)
+    (hφ : ∀ v, x⁻¹ * ι (Multiplicative.ofAdd v) * x = ι (Multiplicative.ofAdd (φ v)))
+    {n : ℕ} (hφn : (φ : Module.End (ZMod r) V) ^ (r ^ n) = 1)
+    {H : Submodule (ZMod r) V} (hH : IsHyperplane H)
+    (h : MonoidAlgebra.of ℚ G x⁻¹ * etaMap ι H * MonoidAlgebra.of ℚ G x = etaMap ι H) (v : V) :
+    φ v - v ∈ H := by
+  have hmap := map_eq_of_conj_etaMap_eq hι x φ hφ hH h
+  refine hH.sub_mem_of_pow_eq_one (φ : Module.End (ZMod r) V) hφn (fun w hw => ?_) v
+  rw [← hmap]
+  exact Submodule.mem_map_of_mem hw
 
 end Stabilizer
 
