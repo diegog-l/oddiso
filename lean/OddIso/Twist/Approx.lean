@@ -57,8 +57,10 @@ section Class
 
 variable {S : Type*} [SetLike S A] [AddSubgroupClass S A] (M : S)
 
+omit hp [AddSubgroupClass S A] in
 lemma subset_invP : (M : Set A) ⊆ invP p M := fun x hx => ⟨0, by simpa using hx⟩
 
+omit [AddSubgroupClass S A] in
 lemma subset_locP : (M : Set A) ⊆ locP p M :=
   fun x hx => ⟨1, hp.out.not_dvd_one, by simpa using hx⟩
 
@@ -81,8 +83,10 @@ lemma mem_iff_invP_locP {x : A} : x ∈ M ↔ x ∈ invP p (M : Set A) ∧ x ∈
 
 end Class
 
+omit hp in
 lemma zero_mem_invP {M : AddSubgroup A} : (0 : A) ∈ invP p (M : Set A) := ⟨0, by simp⟩
 
+omit hp in
 lemma add_mem_invP {M : AddSubgroup A} {x y : A} (hx : x ∈ invP p (M : Set A))
     (hy : y ∈ invP p (M : Set A)) : x + y ∈ invP p (M : Set A) := by
   obtain ⟨n, hn⟩ := hx
@@ -94,6 +98,7 @@ lemma add_mem_invP {M : AddSubgroup A} {x y : A} (hx : x ∈ invP p (M : Set A))
   rw [h1, h2]
   exact add_mem (nsmul_mem hn _) (nsmul_mem hm _)
 
+omit hp in
 lemma neg_mem_invP {M : AddSubgroup A} {x : A} (hx : x ∈ invP p (M : Set A)) :
     -x ∈ invP p (M : Set A) := by
   obtain ⟨n, hn⟩ := hx
@@ -113,6 +118,7 @@ lemma add_mem_locP {M : AddSubgroup A} {x y : A} (hx : x ∈ locP p (M : Set A))
   rw [h1, h2]
   exact add_mem (nsmul_mem hcx _) (nsmul_mem hdy _)
 
+omit hp in
 lemma neg_mem_locP {M : AddSubgroup A} {x : A} (hx : x ∈ locP p (M : Set A)) :
     -x ∈ locP p (M : Set A) := by
   obtain ⟨c, hc, hcx⟩ := hx
@@ -132,6 +138,7 @@ def locPAddSubgroup (M : AddSubgroup A) : AddSubgroup A where
   add_mem' := add_mem_locP
   neg_mem' := neg_mem_locP
 
+omit hp in
 /-- `M[1/p]` is `p`-saturated. -/
 lemma mem_invP_of_pow_smul {M : Set A} {x : A} {k : ℕ} (h : p ^ k • x ∈ invP p M) :
     x ∈ invP p M := by
@@ -157,7 +164,7 @@ def invPSubring (Λ : Subring R) : Subring R where
   zero_mem' := zero_mem_invP (M := Λ.toAddSubgroup)
   add_mem' := add_mem_invP (M := Λ.toAddSubgroup)
   neg_mem' := neg_mem_invP (M := Λ.toAddSubgroup)
-  one_mem' := ⟨0, by simpa using Λ.one_mem⟩
+  one_mem' := ⟨0, by simp⟩
   mul_mem' := by
     rintro x y ⟨n, hn⟩ ⟨m, hm⟩
     refine ⟨n + m, ?_⟩
@@ -171,13 +178,14 @@ def locPSubring (Λ : Subring R) : Subring R where
   zero_mem' := zero_mem_locP (M := Λ.toAddSubgroup)
   add_mem' := add_mem_locP (M := Λ.toAddSubgroup)
   neg_mem' := neg_mem_locP (M := Λ.toAddSubgroup)
-  one_mem' := ⟨1, hp.out.not_dvd_one, by simpa using Λ.one_mem⟩
+  one_mem' := ⟨1, hp.out.not_dvd_one, by simp⟩
   mul_mem' := by
     rintro x y ⟨c, hc, hcx⟩ ⟨d, hd, hdy⟩
     refine ⟨c * d, fun h => (hp.out.dvd_mul.1 h).elim hc hd, ?_⟩
     rw [← smul_mul_smul_comm]
     exact Λ.mul_mem hcx hdy
 
+omit hp in
 @[simp] lemma mem_invPSubring {Λ : Subring R} {x : R} :
     x ∈ invPSubring p Λ ↔ x ∈ invP p (Λ : Set R) := Iff.rfl
 
@@ -196,11 +204,14 @@ def pL (L : Set A) (k : ℤ) : Set A := {x | ((p : ℚ) ^ (-k)) • x ∈ L}
 
 lemma p_ne_zero_rat : (p : ℚ) ≠ 0 := by exact_mod_cast hp.out.ne_zero
 
+omit hp in
 lemma mem_pL_zero {L : Subring A} {x : A} : x ∈ pL p L 0 ↔ x ∈ L := by
   simp [pL]
 
+omit hp in
 lemma one_mem_pL_zero {L : Subring A} : (1 : A) ∈ pL p L 0 := mem_pL_zero.2 L.one_mem
 
+omit hp in
 lemma zero_mem_pL {L : Subring A} {k : ℤ} : (0 : A) ∈ pL p L k := by
   simp [pL, L.zero_mem]
 
@@ -213,89 +224,101 @@ lemma pL_mono {L : Subring A} {k m : ℤ} (hkm : k ≤ m) {x : A} (hx : x ∈ pL
     rw [Nat.cast_pow, ← zpow_natCast, ← zpow_add₀ p_ne_zero_rat]
     congr 1
     omega
-  simp only [pL, Set.mem_setOf_eq] at hx ⊢
+  simp only [pL, Set.mem_ofPred_eq] at hx ⊢
   rw [hx']
   exact nsmul_mem hx _
 
+omit hp in
 lemma pL_congr {L : Set A} {k m : ℤ} (h : k = m) {x : A} (hx : x ∈ pL p L k) : x ∈ pL p L m :=
   h ▸ hx
 
+omit hp in
 lemma add_mem_pL {L : Subring A} {k : ℤ} {x y : A} (hx : x ∈ pL p L k) (hy : y ∈ pL p L k) :
     x + y ∈ pL p L k := by
-  simp only [pL, Set.mem_setOf_eq, smul_add] at hx hy ⊢
+  simp only [pL, Set.mem_ofPred_eq, smul_add] at hx hy ⊢
   exact L.add_mem hx hy
 
+omit hp in
 lemma neg_mem_pL {L : Subring A} {k : ℤ} {x : A} (hx : x ∈ pL p L k) : -x ∈ pL p L k := by
-  simp only [pL, Set.mem_setOf_eq, smul_neg] at hx ⊢
+  simp only [pL, Set.mem_ofPred_eq, smul_neg] at hx ⊢
   exact L.neg_mem hx
 
+omit hp in
 lemma sub_mem_pL {L : Subring A} {k : ℤ} {x y : A} (hx : x ∈ pL p L k) (hy : y ∈ pL p L k) :
     x - y ∈ pL p L k := by
   rw [sub_eq_add_neg]; exact add_mem_pL hx (neg_mem_pL hy)
 
 lemma mul_mem_pL {L : Subring A} {k m : ℤ} {x y : A} (hx : x ∈ pL p L k) (hy : y ∈ pL p L m) :
     x * y ∈ pL p L (k + m) := by
-  simp only [pL, Set.mem_setOf_eq] at hx hy ⊢
+  simp only [pL, Set.mem_ofPred_eq] at hx hy ⊢
   have : ((p : ℚ) ^ (-(k + m))) • (x * y) = (((p : ℚ) ^ (-k)) • x) * (((p : ℚ) ^ (-m)) • y) := by
     rw [smul_mul_smul_comm, ← zpow_add₀ p_ne_zero_rat, neg_add]
   rw [this]
   exact L.mul_mem hx hy
 
+omit hp in
 lemma zsmul_mem_pL {L : Subring A} {k : ℤ} {x : A} (z : ℤ) (hx : x ∈ pL p L k) :
     z • x ∈ pL p L k := by
-  simp only [pL, Set.mem_setOf_eq] at hx ⊢
+  simp only [pL, Set.mem_ofPred_eq] at hx ⊢
   rw [← Int.cast_smul_eq_zsmul ℚ, smul_smul, mul_comm, ← smul_smul, Int.cast_smul_eq_zsmul]
   exact zsmul_mem hx z
 
 lemma ppow_smul_mem_pL {L : Subring A} {k : ℤ} {x : A} (N : ℕ) (t : ℤ) (hx : x ∈ pL p L k) :
     (((p : ℤ) ^ N * t) • x) ∈ pL p L (k + N) := by
-  simp only [pL, Set.mem_setOf_eq] at hx ⊢
+  simp only [pL, Set.mem_ofPred_eq] at hx ⊢
+  have hp0 : (p : ℚ) ≠ 0 := p_ne_zero_rat
   have : ((p : ℚ) ^ (-(k + N))) • (((p : ℤ) ^ N * t) • x) = t • (((p : ℚ) ^ (-k)) • x) := by
-    rw [← Int.cast_smul_eq_zsmul ℚ, smul_smul, ← Int.cast_smul_eq_zsmul ℚ t, smul_smul]
+    simp only [← Int.cast_smul_eq_zsmul ℚ, smul_smul]
     congr 1
     push_cast
-    rw [neg_add, zpow_add₀ p_ne_zero_rat, zpow_neg, zpow_natCast]
+    rw [neg_add, zpow_add₀ hp0, zpow_neg (p : ℚ) (N : ℤ), zpow_natCast]
+    have hpN : (p : ℚ) ^ N ≠ 0 := pow_ne_zero N hp0
     field_simp
   rw [this]
   exact zsmul_mem hx t
 
-variable (p) in
 /-- The product `(1 + t • n₁) ⋯ (1 + t • n_r)`. -/
 def eprod (t : ℤ) (l : List A) : A := (l.map fun n => 1 + t • n).prod
 
-@[simp] lemma eprod_nil (t : ℤ) : eprod p t ([] : List A) = 1 := by simp [eprod]
+omit [Algebra ℚ A] in
+@[simp] lemma eprod_nil (t : ℤ) : eprod t ([] : List A) = 1 := by simp [eprod]
 
+omit [Algebra ℚ A] in
 lemma eprod_cons (t : ℤ) (n : A) (l : List A) :
-    eprod p t (n :: l) = (1 + t • n) * eprod p t l := by simp [eprod]
+    eprod t (n :: l) = (1 + t • n) * eprod t l := by simp [eprod]
 
+omit [Algebra ℚ A] in
 lemma eprod_append_singleton (t : ℤ) (n : A) (l : List A) :
-    eprod p t (l ++ [n]) = eprod p t l * (1 + t • n) := by simp [eprod]
+    eprod t (l ++ [n]) = eprod t l * (1 + t • n) := by simp [eprod]
 
+omit [Algebra ℚ A] in
 lemma elem_mul_elem {n : A} (hn : n * n = 0) (t : ℤ) : (1 + t • n) * (1 + (-t) • n) = 1 := by
   rw [mul_add, add_mul, add_mul, one_mul, mul_one, one_mul, smul_mul_smul_comm, hn, smul_zero,
     add_zero, neg_smul, add_neg_cancel_right]
 
+omit [Algebra ℚ A] in
 lemma eprod_mul_eprod_reverse {l : List A} (hl : ∀ n ∈ l, n * n = 0) (t : ℤ) :
-    eprod p t l * eprod p (-t) l.reverse = 1 := by
+    eprod t l * eprod (-t) l.reverse = 1 := by
   induction l with
   | nil => simp
   | cons n l ih =>
     rw [List.reverse_cons, eprod_cons, eprod_append_singleton]
     have h1 := ih (fun m hm => hl m (List.mem_cons_of_mem n hm))
     have h2 := elem_mul_elem (hl n List.mem_cons_self) t
-    calc (1 + t • n) * eprod p t l * (eprod p (-t) l.reverse * (1 + -t • n))
-        = (1 + t • n) * (eprod p t l * eprod p (-t) l.reverse) * (1 + -t • n) := by
+    calc (1 + t • n) * eprod t l * (eprod (-t) l.reverse * (1 + -t • n))
+        = (1 + t • n) * (eprod t l * eprod (-t) l.reverse) * (1 + -t • n) := by
           simp only [mul_assoc]
       _ = 1 := by rw [h1, mul_one, h2]
 
+omit [Algebra ℚ A] in
 lemma eprod_reverse_mul_eprod {l : List A} (hl : ∀ n ∈ l, n * n = 0) (t : ℤ) :
-    eprod p (-t) l.reverse * eprod p t l = 1 := by
-  have := eprod_mul_eprod_reverse (p := p) (l := l.reverse)
+    eprod (-t) l.reverse * eprod t l = 1 := by
+  have := eprod_mul_eprod_reverse (l := l.reverse)
     (fun n hn => hl n (List.mem_reverse.1 hn)) (-t)
   rwa [neg_neg, List.reverse_reverse] at this
 
 lemma eprod_mem_pL {L : Subring A} {e : ℤ} (he : 0 ≤ e) {l : List A}
-    (hl : ∀ n ∈ l, n ∈ pL p L (-e)) (t : ℤ) : eprod p t l ∈ pL p L (-(e * l.length)) := by
+    (hl : ∀ n ∈ l, n ∈ pL p L (-e)) (t : ℤ) : eprod t l ∈ pL p L (-(e * l.length)) := by
   induction l with
   | nil => simpa using one_mem_pL_zero
   | cons n l ih =>
@@ -310,16 +333,16 @@ lemma eprod_mem_pL {L : Subring A} {e : ℤ} (he : 0 ≤ e) {l : List A}
 
 lemma eprod_sub_mem_pL {L : Subring A} {e : ℤ} (he : 0 ≤ e) {l : List A}
     (hl : ∀ n ∈ l, n ∈ pL p L (-e)) (N : ℕ) {t₁ t₂ t : ℤ} (ht : t₁ - t₂ = (p : ℤ) ^ N * t) :
-    eprod p t₁ l - eprod p t₂ l ∈ pL p L (N - e * l.length) := by
+    eprod t₁ l - eprod t₂ l ∈ pL p L (N - e * l.length) := by
   induction l with
   | nil => simpa using zero_mem_pL
   | cons n l ih =>
     rw [eprod_cons, eprod_cons]
     have hn := hl n List.mem_cons_self
     have hl' : ∀ m ∈ l, m ∈ pL p L (-e) := fun m hm => hl m (List.mem_cons_of_mem n hm)
-    have key : (1 + t₁ • n) * eprod p t₁ l - (1 + t₂ • n) * eprod p t₂ l =
-        (1 + t₁ • n) * (eprod p t₁ l - eprod p t₂ l) + ((t₁ - t₂) • n) * eprod p t₂ l := by
-      rw [sub_smul, mul_sub, add_mul, add_mul, sub_mul, one_mul, one_mul]
+    have key : (1 + t₁ • n) * eprod t₁ l - (1 + t₂ • n) * eprod t₂ l =
+        (1 + t₁ • n) * (eprod t₁ l - eprod t₂ l) + ((t₁ - t₂) • n) * eprod t₂ l := by
+      simp only [sub_smul, add_mul, sub_mul, mul_sub, one_mul]
       abel
     rw [key, ht]
     have h1 : 1 + t₁ • n ∈ pL p L (-e) :=
@@ -347,8 +370,8 @@ theorem approx (Λ : Subring A) (Γ : AddSubgroup A)
       ∀ x, x ∈ Γ ↔ (↑a⁻¹ : A) * x * a ∈ Λ := by
   classical
   -- `W` and `W⁻¹` as products
-  have hW1 : (W : A) = eprod p 1 l := by rw [hW]; simp [eprod]
-  have hWinv : (↑W⁻¹ : A) = eprod p (-1) l.reverse :=
+  have hW1 : (W : A) = eprod 1 l := by rw [hW]; simp [eprod]
+  have hWinv : (↑W⁻¹ : A) = eprod (-1) l.reverse :=
     Units.inv_eq_of_mul_eq_one_right (by rw [hW1]; exact eprod_mul_eprod_reverse hl 1)
   -- a common denominator `p ^ e * c₀` for the `n_i`
   choose m hm0 hm using hspan
@@ -375,64 +398,64 @@ theorem approx (Λ : Subring A) (Γ : AddSubgroup A)
   -- the `n_i` lie in `p ^ (-e) Λ_(p)`
   have hnL : ∀ n ∈ l, n ∈ pL p (locPSubring p Λ : Set A) (-(e : ℤ)) := by
     intro n hn
-    simp only [pL, neg_neg, zpow_natCast, Set.mem_setOf_eq, SetLike.mem_coe, mem_locPSubring]
+    simp only [pL, neg_neg, zpow_natCast, Set.mem_ofPred_eq, SetLike.mem_coe, mem_locPSubring]
     refine ⟨c₀, hc₀, ?_⟩
     rw [← Nat.cast_pow, Nat.cast_smul_eq_nsmul, smul_smul, mul_comm, ← hMe]
     exact hMn n hn
   -- `c n_i ∈ Λ[1/p]`
-  have hcn : ∀ n ∈ l, (u * c₀) • n ∈ invPSubring p Λ := by
+  have hcn : ∀ n ∈ l, (u * (c₀ : ℤ)) • n ∈ invPSubring p Λ := by
     intro n hn
     refine ⟨e, ?_⟩
-    have : p ^ e • ((u * c₀) • n) = u • ((l.map m).prod • n) := by
+    have : p ^ e • ((u * (c₀ : ℤ)) • n) = u • ((l.map m).prod • n) := by
       rw [hMe, ← natCast_zsmul, ← natCast_zsmul, smul_smul, smul_smul]
       congr 1
       push_cast
       ring
     rw [this]
     exact zsmul_mem (hMn n hn) _
-  have ha : eprod p (u * c₀) l ∈ invPSubring p Λ := by
+  have ha : eprod (u * (c₀ : ℤ)) l ∈ invPSubring p Λ := by
     apply Subring.list_prod_mem
     intro x hx
     obtain ⟨n, hn, rfl⟩ := List.mem_map.1 hx
     exact add_mem (one_mem _) (hcn n hn)
-  have ha' : eprod p (-(u * c₀)) l.reverse ∈ invPSubring p Λ := by
+  have ha' : eprod (-(u * (c₀ : ℤ))) l.reverse ∈ invPSubring p Λ := by
     apply Subring.list_prod_mem
     intro x hx
     obtain ⟨n, hn, rfl⟩ := List.mem_map.1 hx
     rw [neg_smul]
     exact add_mem (one_mem _) (neg_mem (hcn n (List.mem_reverse.1 hn)))
-  have haa' : eprod p (u * c₀) l * eprod p (-(u * c₀)) l.reverse = 1 :=
+  have haa' : eprod (u * (c₀ : ℤ)) l * eprod (-(u * (c₀ : ℤ))) l.reverse = 1 :=
     eprod_mul_eprod_reverse hl _
-  have ha'a : eprod p (-(u * c₀)) l.reverse * eprod p (u * c₀) l = 1 :=
+  have ha'a : eprod (-(u * (c₀ : ℤ))) l.reverse * eprod (u * (c₀ : ℤ)) l = 1 :=
     eprod_reverse_mul_eprod hl _
   -- at `p`
   have he0 : (0 : ℤ) ≤ e := by positivity
   have hnL' : ∀ n ∈ l.reverse, n ∈ pL p (locPSubring p Λ : Set A) (-(e : ℤ)) :=
     fun n hn => hnL n (List.mem_reverse.1 hn)
   have hWm := eprod_mem_pL he0 hnL' (-1)
-  have ham := eprod_mem_pL he0 hnL' (-(u * c₀))
+  have ham := eprod_mem_pL he0 hnL' (-(u * (c₀ : ℤ)))
   have haW := eprod_sub_mem_pL he0 hnL (2 * e * l.length) hc1
   have hWa := eprod_sub_mem_pL he0 hnL (2 * e * l.length) hc2
   rw [List.length_reverse] at hWm ham
   have hidx : -((e : ℤ) * l.length) + (((2 * e * l.length : ℕ) : ℤ) - e * l.length) = 0 := by
     push_cast; ring
-  have hb : eprod p (-1) l.reverse * eprod p (u * c₀) l ∈ locPSubring p Λ := by
-    have : eprod p (-1) l.reverse * eprod p (u * c₀) l =
-        1 + eprod p (-1) l.reverse * (eprod p (u * c₀) l - eprod p 1 l) := by
+  have hb : eprod (-1) l.reverse * eprod (u * (c₀ : ℤ)) l ∈ locPSubring p Λ := by
+    have : eprod (-1) l.reverse * eprod (u * (c₀ : ℤ)) l =
+        1 + eprod (-1) l.reverse * (eprod (u * (c₀ : ℤ)) l - eprod 1 l) := by
       rw [mul_sub, eprod_reverse_mul_eprod hl 1]; abel
     rw [this]
     exact add_mem (one_mem _) (mem_pL_zero.1 (pL_congr hidx (mul_mem_pL hWm haW)))
-  have hb' : eprod p (-(u * c₀)) l.reverse * eprod p 1 l ∈ locPSubring p Λ := by
-    have : eprod p (-(u * c₀)) l.reverse * eprod p 1 l =
-        1 + eprod p (-(u * c₀)) l.reverse * (eprod p 1 l - eprod p (u * c₀) l) := by
+  have hb' : eprod (-(u * (c₀ : ℤ))) l.reverse * eprod 1 l ∈ locPSubring p Λ := by
+    have : eprod (-(u * (c₀ : ℤ))) l.reverse * eprod 1 l =
+        1 + eprod (-(u * (c₀ : ℤ))) l.reverse * (eprod 1 l - eprod (u * (c₀ : ℤ)) l) := by
       rw [mul_sub, ha'a]; abel
     rw [this]
     exact add_mem (one_mem _) (mem_pL_zero.1 (pL_congr hidx (mul_mem_pL ham hWa)))
   -- conclusion
-  refine ⟨⟨eprod p (u * c₀) l, eprod p (-(u * c₀)) l.reverse, haa', ha'a⟩, ha, ha', ?_⟩
+  refine ⟨⟨eprod (u * (c₀ : ℤ)) l, eprod (-(u * (c₀ : ℤ))) l.reverse, haa', ha'a⟩, ha, ha', ?_⟩
   intro x
   simp only [Units.inv_mk, Units.val_mk]
-  have hcancel : ∀ y, eprod p (u * c₀) l * (eprod p (-(u * c₀)) l.reverse * y) = y := by
+  have hcancel : ∀ y, eprod (u * (c₀ : ℤ)) l * (eprod (-(u * (c₀ : ℤ))) l.reverse * y) = y := by
     intro y; rw [← mul_assoc, haa', one_mul]
   constructor
   · intro hx
@@ -441,9 +464,9 @@ theorem approx (Λ : Subring A) (Γ : AddSubgroup A)
     · have := (h1 x).1 (subset_invP Γ hx)
       exact (invPSubring p Λ).mul_mem ((invPSubring p Λ).mul_mem ha' this) ha
     · have h := (h2 x).1 (subset_locP Γ hx)
-      have : eprod p (-(u * c₀)) l.reverse * x * eprod p (u * c₀) l =
-          (eprod p (-(u * c₀)) l.reverse * eprod p 1 l) * ((↑W⁻¹ : A) * x * W) *
-            (eprod p (-1) l.reverse * eprod p (u * c₀) l) := by
+      have : eprod (-(u * (c₀ : ℤ))) l.reverse * x * eprod (u * (c₀ : ℤ)) l =
+          (eprod (-(u * (c₀ : ℤ))) l.reverse * eprod 1 l) * ((↑W⁻¹ : A) * x * W) *
+            (eprod (-1) l.reverse * eprod (u * (c₀ : ℤ)) l) := by
         rw [← hW1, ← hWinv]
         simp only [mul_assoc, Units.mul_inv_cancel_left]
       rw [this]
@@ -451,16 +474,16 @@ theorem approx (Λ : Subring A) (Γ : AddSubgroup A)
   · intro hx
     apply mem_of_invP_locP Γ (p := p)
     · rw [h1]
-      have : x = eprod p (u * c₀) l * (eprod p (-(u * c₀)) l.reverse * x * eprod p (u * c₀) l) *
-          eprod p (-(u * c₀)) l.reverse := by
+      have : x = eprod (u * (c₀ : ℤ)) l * (eprod (-(u * (c₀ : ℤ))) l.reverse * x * eprod (u * (c₀ : ℤ)) l) *
+          eprod (-(u * (c₀ : ℤ))) l.reverse := by
         simp only [mul_assoc, haa', mul_one]
         rw [hcancel]
       rw [this]
       exact (invPSubring p Λ).mul_mem ((invPSubring p Λ).mul_mem ha (subset_invP Λ hx)) ha'
     · rw [h2]
-      have : (↑W⁻¹ : A) * x * W = (eprod p (-1) l.reverse * eprod p (u * c₀) l) *
-          (eprod p (-(u * c₀)) l.reverse * x * eprod p (u * c₀) l) *
-            (eprod p (-(u * c₀)) l.reverse * eprod p 1 l) := by
+      have : (↑W⁻¹ : A) * x * W = (eprod (-1) l.reverse * eprod (u * (c₀ : ℤ)) l) *
+          (eprod (-(u * (c₀ : ℤ))) l.reverse * x * eprod (u * (c₀ : ℤ)) l) *
+            (eprod (-(u * (c₀ : ℤ))) l.reverse * eprod 1 l) := by
         rw [← hW1, ← hWinv]
         simp only [mul_assoc, hcancel]
       rw [this]

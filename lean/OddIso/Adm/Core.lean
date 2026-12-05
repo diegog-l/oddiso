@@ -71,11 +71,10 @@ omit [Fact (p ≠ 2)] in
 theorem phi0_eq_one {x : ZMod p} (hx : x = 0 ∨ x = 1 ∨ (x = 2 ∧ p ≠ 3)) : phi0 p K x = 1 :=
   ite_eq_left hx
 
+variable (p K) in
 /-- `φ_η = δ₀ + δ₁ + η δ₂` (`δ₀ + η δ₁` if `p = 3`), the parameter of Theorem 7.7. -/
 def phiEta (η : K) : ZMod p → K := fun x =>
   if x = 0 then 1 else if x = 1 then (if p = 3 then η else 1) else if x = 2 ∧ p ≠ 3 then η else 0
-
-variable {p K}
 
 omit [Fact (p ≠ 2)] in
 theorem phiEta_ne_zero_iff {η : K} (hη : η ≠ 0) (x : ZMod p) :
@@ -84,11 +83,15 @@ theorem phiEta_ne_zero_iff {η : K} (hη : η ≠ 0) (x : ZMod p) :
   by_cases h0 : x = 0
   · simp [h0]
   by_cases h1 : x = 1
-  · simp only [h0, h1, if_false, if_true, true_or, or_true, iff_true]
-    split_ifs <;> simp [hη]
+  · rw [if_neg h0, if_pos h1]
+    exact ⟨fun _ => Or.inr (Or.inl h1), fun _ => by split_ifs <;> simp [hη]⟩
+  rw [if_neg h0, if_neg h1]
   by_cases h2 : x = 2 ∧ p ≠ 3
-  · simp [h0, h1, h2, hη]
-  · simp [h0, h1, h2]
+  · rw [if_pos h2]
+    exact ⟨fun _ => Or.inr (Or.inr h2), fun _ => hη⟩
+  · rw [if_neg h2]
+    simp only [ne_eq, not_true_eq_false, false_iff]
+    tauto
 
 omit [Fact (p ≠ 2)] in
 theorem phiEta_zero (η : K) : phiEta p K η 0 = 1 := by simp [phiEta]
@@ -102,8 +105,6 @@ theorem phiEta_two {η : K} (hp3 : p ≠ 3) : phiEta p K η 2 = η := by
   have h21 : (2 : ZMod p) ≠ 1 := fun h => one_ne_zero (show (1 : ZMod p) = 0 by
     linear_combination h)
   simp [phiEta, h2, h21, hp3]
-
-variable (p K)
 
 omit [Fact (p ≠ 2)] in
 theorem three_ne_zero_zmod (h3 : p ≠ 3) : (3 : ZMod p) ≠ 0 := by

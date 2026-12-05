@@ -69,7 +69,11 @@ lemma w_eq {E F : A} (hEE : E * E = 0) (hEFE : E * F * E = E) {c c' : R} (hc : c
     (1 + c • E) * (1 + (-c') • F) * (1 + c • E) = (1 - E * F - F * E) + c • E - c' • F := by
   simp only [mul_add, add_mul, one_mul, mul_one, smul_mul_smul_comm, hEE, hEFE, smul_zero,
     add_zero]
-  match_scalars <;> linear_combination (exp := 1) (0 : R)
+  match_scalars <;>
+    first
+    | linear_combination (0 : R) * hc
+    | linear_combination (-c) * hc
+    | linear_combination -hc
 
 /-- The `2 × 2` identity `h(c) = 1 + (c - 1) EF + (c' - 1) FE`. -/
 lemma two_by_two {E F : A} (hEE : E * E = 0) (hFF : F * F = 0) (hEFE : E * F * E = E)
@@ -92,13 +96,14 @@ lemma two_by_two {E F : A} (hEE : E * E = 0) (hFF : F * F = 0) (hEFE : E * F * E
     rw [hu, mul_sub, mul_sub, mul_one, ← mul_assoc, ← mul_assoc, hFEF, hFF, zero_mul, sub_self,
       sub_zero]
   have huu : u * u = u := by
-    conv_lhs => rw [hu]
+    nth_rewrite 2 [hu]
     rw [mul_sub, mul_sub, mul_one, ← mul_assoc, huE, zero_mul, ← mul_assoc, huF, zero_mul,
       sub_zero, sub_zero]
-  simp only [mul_add, add_mul, mul_sub, sub_mul, smul_mul_smul_comm, smul_mul_assoc,
-    mul_smul_comm, huE, hEu, huF, hFu, huu, hEE, hFF, smul_zero, add_zero, sub_zero, zero_add]
+  simp only [mul_add, add_mul, mul_sub, sub_mul, smul_mul_assoc,
+    mul_smul_comm, huE, hEu, huF, hFu, huu, hEE, hFF, smul_zero, add_zero, sub_zero, zero_add,
+    zero_sub]
   rw [hu]
-  match_scalars <;> ring
+  match_scalars <;> ring1
 
 end TwoByTwo
 
@@ -111,6 +116,7 @@ variable {A : Type*} [Ring A] {ι : Type*} [Fintype ι] [DecidableEq ι] (D : ι
 /-- The "diagonal" element `1 + Σ (λ_i - 1) D_i`. -/
 def diagE (lam : ι → A) : A := 1 + ∑ i, (lam i - 1) * D i
 
+omit [DecidableEq ι] in
 @[simp] lemma diagE_one : diagE D 1 = 1 := by simp [diagE]
 
 variable {D}
@@ -244,7 +250,8 @@ lemma Wel_mul_s (hθc : ∀ x, Commute θ x) (hθ : θ ^ p = 1) {s : Aˣ}
     simp only [mul_assoc]
   have h2 : ∑ i : ZMod p, (θ ^ (-i).val - 1) * D (i + 1) =
       ∑ j : ZMod p, (θ ^ (-(j - 1)).val - 1) * D j := by
-    rw [← (Equiv.addRight (1 : ZMod p)).sum_comp]
+    refine Eq.trans ?_ (Equiv.sum_comp (Equiv.addRight (1 : ZMod p))
+      (fun j => (θ ^ (-(j - 1)).val - 1) * D j))
     simp
   have key : ∀ j : ZMod p, (θ ^ (-(j - 1)).val - 1) * D j =
       θ * ((θ ^ (-j).val - 1) * D j) + (θ - 1) * D j := by
@@ -269,13 +276,13 @@ lemma Wel_mul_s (hθc : ∀ x, Commute θ x) (hθ : θ ^ p = 1) {s : Aˣ}
 lemma sum_zmod_eq_zero (hp2 : p ≠ 2) : ∑ i : ZMod p, i = 0 := by
   have h : ∑ i : ZMod p, i = -∑ i : ZMod p, i := by
     rw [← Finset.sum_neg_distrib]
-    exact ((Equiv.neg (ZMod p)).sum_comp (fun i => i)).symm
+    exact (Equiv.sum_comp (Equiv.neg (ZMod p)) (fun i => i)).symm
   have h2 : (2 : ZMod p) * ∑ i : ZMod p, i = 0 := by
     rw [two_mul]; nth_rewrite 2 [h]; exact add_neg_cancel _
   rcases mul_eq_zero.1 h2 with h2 | h2
   · exfalso
     have : ((2 : ℕ) : ZMod p) = 0 := by exact_mod_cast h2
-    rw [ZMod.natCast_eq_zero_iff_dvd] at this
+    rw [ZMod.natCast_eq_zero_iff] at this
     rcases Nat.prime_two.eq_one_or_self_of_dvd p this with h | h
     · exact hp.out.ne_one h
     · exact hp2 h
@@ -292,7 +299,7 @@ lemma sum_hexp (hp2 : p ≠ 2) :
   have h1 : ∑ j ∈ Finset.univ.erase (0 : ZMod p), (Pi.single j (-j) : ZMod p → ZMod p) i = -i := by
     rw [Finset.sum_eq_single i]
     · simp
-    · intro b _ hb; simp [Pi.single_apply, Ne.symm hb]
+    · intro b _ hb; simp [Ne.symm hb]
     · intro hi
       have : i = 0 := by simpa using hi
       simp [this]
@@ -300,9 +307,9 @@ lemma sum_hexp (hp2 : p ≠ 2) :
     by_cases hi : i = 0
     · subst hi
       simp only [Pi.single_eq_same]
-      rw [Finset.sum_erase _ rfl]
+      rw [Finset.sum_erase (f := fun x : ZMod p => x) (a := 0) Finset.univ rfl]
       exact sum_zmod_eq_zero hp2
-    · simp [Pi.single_apply, hi]
+    · simp [hi]
   rw [h1, h2, add_zero]
 
 /-- `h_j(θ^(-j))` is a product of elementary units. -/
@@ -319,8 +326,8 @@ lemma diagT_hexp_isElemProd (hθc : ∀ x, Commute θ x) (hθ : θ ^ p = 1) {s :
   have hD00' : ∀ x, D 0 * (D 0 * x) = D 0 * x := fun x => by rw [← mul_assoc, hD00]
   have hjk : ((j.val : ℕ) : ZMod p) = j := ZMod.natCast_zmod_val j
   have hmk : -((j.val : ℕ) : ZMod p) ≠ 0 := by rw [hjk]; exact neg_ne_zero.2 hj
-  have hDm0 : D (-((j.val : ℕ) : ZMod p)) * D 0 = 0 := by rw [hD]; simp [hmk]
-  have hD0m : D 0 * D (-((j.val : ℕ) : ZMod p)) = 0 := by rw [hD]; simp [Ne.symm hmk]
+  have hDm0 : D (-((j.val : ℕ) : ZMod p)) * D 0 = 0 := by simp only [hD, hmk, ite_false]
+  have hD0m : D 0 * D (-((j.val : ℕ) : ZMod p)) = 0 := by simp only [hD, Ne.symm hmk, ite_false]
   -- `u⁻¹ D_(-k) u = D_0`
   have hsh : (↑u⁻¹ : A) * D (-((j.val : ℕ) : ZMod p)) * ↑u = D 0 := by
     rw [hu, hshift]; simp
@@ -369,7 +376,7 @@ lemma diagT_hexp_isElemProd (hθc : ∀ x, Commute θ x) (hθ : θ ^ p = 1) {s :
       rw [h1, h2]
       rfl
     · intro x _ hx
-      have : hexp j x = 0 := by simp [hexp, Pi.single_apply, hx.1, hx.2]
+      have : hexp j x = 0 := by simp [hexp, hx.1, hx.2]
       simp [this]
     · simp
     · simp
@@ -385,7 +392,7 @@ lemma Wel_isElemProd (hp2 : p ≠ 2) (hθc : ∀ x, Commute θ x) (hθ : θ ^ p 
     (hs : ∀ i, (↑s⁻¹ : A) * D i * s = D (i + 1)) : IsElemProd (Wel θ D) := by
   have hW : Wel θ D =
       ((Finset.univ.erase (0 : ZMod p)).toList.map fun j => diagT θ D (hexp j)).prod := by
-    rw [diagT_list_prod hθc hθ hD, Finset.sum_toList, sum_hexp hp2, Wel_eq_diagT]
+    rw [diagT_list_prod hθc hθ hD, Finset.sum_map_toList, sum_hexp hp2, Wel_eq_diagT]
   rw [hW]
   apply isElemProd_list_prod
   intro x hx
