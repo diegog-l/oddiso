@@ -1,21 +1,25 @@
 module
 
 public import OddIso.Adm.Model
-public import OddIso.Field
+public import OddIso.Adm.SemiLin
 public import OddIso.HomH
 
 @[expose] public section
 
 /-!
-# M5: Lemma 4.6 (`lem:Abar`), Steps 2 and 3
+# Lemma 6.7 (`lem:Abar`), Steps 2 and 3
 
 Let `α ∈ Aut(Q)` with `α(g·x) = ρ(g)·α(x)` (Step 1, `abar_iff`, read on the model `PM`).
 
-* Step 2 (`hU`, `hM`): `α` induces additive bijections `f` of `U = Q/M` and `f_M` of
-  `M = Z(Q)` with `f_M(c(u,u')) = c(f u, f u')`, equivariant along `ρ`. This part is generic
-  in `Heis c` (it only uses `Z(Heis c) = M` and the commutator formula).
-* Field facts about `k = 𝔽_{q²}`: an element fixed by Frobenius lies in `𝔽_q`; `ζ ∉ 𝔽_q`;
-  every `λ ∈ k` is `x + yζ` with `x, y ∈ 𝔽_q`.
+* Step 2 (`hU`, `hM`): `α` induces additive bijections `f_U` of `U = Q/M` and `f_M` of
+  `M = Z(Q)` with `f_M(c(u,u')) = c(f_U u, f_U u')`, equivariant along `ρ`. This part is
+  generic in `Heis c` (it only uses `Z(Heis c) = M` and the commutator formula).
+* Step 3 (`step3`, `fM_zeta_sq`), for `k = 𝔽_{q^f}`: `ρ(ā) = ā^{q^m}` for some `m < f`, and
+  `f_U`, `f_M` are `Fr^m`-semilinear on `ζ` (hence on `k`, `SemiLin`). As `ρ(ā)` is central it
+  acts on `U₁`, `U₂` as scalars `λ₁`, `λ₂`; from `c(ζu, u') = c(u, ζu')` and the
+  surjectivity of `f_U` we get `c(Ax, y) = c(x, Ay)` (`A` = action of `ρ(ā)`), hence
+  `λ₁ = λ₂`; `λ₁` is a root of the minimal polynomial of `ζ` over `𝔽_q`, hence a Frobenius
+  conjugate `ζ^{q^m}`.
 -/
 
 noncomputable section
@@ -156,78 +160,6 @@ theorem fM_bijective [Finite K] : Function.Bijective (fM D hφ α) :=
 
 end StepQ
 
-/-! ### The field `k = 𝔽_{q²}` over `𝔽_q` -/
-
-section FieldFacts
-
-variable {q : ℕ} [hq : Fact q.Prime]
-
-/-- An element of `k` fixed by Frobenius lies in `𝔽_q`. -/
-theorem mem_range_of_pow_q {x : kF q} (hx : x ^ q = x) :
-    x ∈ Set.range (algebraMap (ZMod q) (kF q)) := by
-  classical
-  by_contra hne
-  set P : Polynomial (kF q) := Polynomial.X ^ q - Polynomial.X
-  have hq1 : 1 < q := hq.out.one_lt
-  have hP0 : P ≠ 0 := Polynomial.X_pow_sub_X_ne_zero hq1
-  have hroot : ∀ y : kF q, y ^ q = y → y ∈ P.roots.toFinset := fun y hy => by
-    rw [Multiset.mem_toFinset, Polynomial.mem_roots hP0]
-    simp [P, hy]
-  let S : Finset (kF q) := insert x (Finset.univ.image (algebraMap (ZMod q) (kF q)))
-  have hS : S ⊆ P.roots.toFinset := by
-    intro y hy
-    rcases Finset.mem_insert.1 hy with rfl | hy
-    · exact hroot _ hx
-    · obtain ⟨d, -, rfl⟩ := Finset.mem_image.1 hy
-      exact hroot _ (by rw [← map_pow, ZMod.pow_card])
-  have hcard : S.card = q + 1 := by
-    rw [Finset.card_insert_of_notMem, Finset.card_image_of_injective _
-      (algebraMap (ZMod q) (kF q)).injective, Finset.card_univ, ZMod.card]
-    intro hmem
-    obtain ⟨d, -, rfl⟩ := Finset.mem_image.1 hmem
-    exact hne ⟨d, rfl⟩
-  have h1 := (Finset.card_le_card hS).trans ((Multiset.toFinset_card_le _).trans
-    (Polynomial.card_roots' P))
-  rw [hcard, Polynomial.natDegree_X_pow_sub_X hq1] at h1
-  omega
-
-variable {p : ℕ} [hp : Fact p.Prime] [GammaP p] [Fact (p ≠ 2)]
-
-/-- `ζ ∉ 𝔽_q`. -/
-theorem zeta_not_mem (hpq : p ^ gammaP p ∣ q + 1) (d : ZMod q) :
-    zeta hpq ≠ algebraMap (ZMod q) (kF q) d := by
-  intro h
-  apply omg_not_mem hpq (d ^ p ^ (gammaP p - 1))
-  rw [omg, h, map_pow]
-
-/-- `{1, ζ}` spans `k` over `𝔽_q`: every `λ` is `x + yζ`. -/
-theorem exists_eq_add_mul_zeta (hpq : p ^ gammaP p ∣ q + 1) (l : kF q) :
-    ∃ x y : ZMod q, l = algebraMap (ZMod q) (kF q) x + algebraMap (ZMod q) (kF q) y * zeta hpq := by
-  let F : ZMod q × ZMod q → kF q := fun xy =>
-    algebraMap (ZMod q) (kF q) xy.1 + algebraMap (ZMod q) (kF q) xy.2 * zeta hpq
-  have hinj : Function.Injective F := by
-    rintro ⟨x, y⟩ ⟨x', y'⟩ h
-    simp only [F] at h
-    by_cases hy : y = y'
-    · subst hy
-      have : algebraMap (ZMod q) (kF q) x = algebraMap (ZMod q) (kF q) x' := by
-        linear_combination h
-      rw [(algebraMap (ZMod q) (kF q)).injective this]
-    · exfalso
-      have hy' : (y - y' : ZMod q) ≠ 0 := sub_ne_zero.2 hy
-      apply zeta_not_mem hpq ((x' - x) / (y - y'))
-      have hne : algebraMap (ZMod q) (kF q) (y - y') ≠ 0 := by
-        rwa [map_ne_zero]
-      rw [map_div₀, eq_div_iff hne, map_sub, map_sub]
-      linear_combination h
-  have hcard : Nat.card (ZMod q × ZMod q) = Nat.card (kF q) := by
-    rw [Nat.card_prod, Nat.card_zmod, card_kF]; ring
-  have hsurj := (Function.Injective.bijective_of_nat_card_le hinj hcard.ge).2
-  obtain ⟨⟨x, y⟩, h⟩ := hsurj l
-  exact ⟨x, y, h.symm⟩
-
-end FieldFacts
-
 /-! ### Central elements of `PM` -/
 
 section Centre
@@ -278,111 +210,92 @@ end Centre
 
 /-! ### Step 3 -/
 
-section Step3
+theorem pow_natCast_val {n : ℕ} [NeZero n] {M : Type*} [Monoid M] {x : M} (hx : x ^ n = 1)
+    (N : ℕ) : x ^ ((N : ZMod n)).val = x ^ N := by
+  rw [ZMod.val_natCast, ← pow_eq_pow_mod _ hx]
 
-variable {p q : ℕ} [hp : Fact p.Prime] [GammaP p] [Fact (p ≠ 2)] [hq : Fact q.Prime]
+section RepCentral
 
-/-- Additive maps are `𝔽_q`-linear. -/
-theorem addHom_algebraMap_smul {V W : Type} [AddCommGroup V] [Module (kF q) V] [AddCommGroup W]
-    [Module (kF q) W] (f : V →+ W) (d : ZMod q) (v : V) :
-    f (algebraMap (ZMod q) (kF q) d • v) = algebraMap (ZMod q) (kF q) d • f v := by
-  rw [← ZMod.natCast_zmod_val d, map_natCast, Nat.cast_smul_eq_nsmul, map_nsmul,
-    Nat.cast_smul_eq_nsmul]
-
-theorem frob_algebraMap (d : ZMod q) :
-    (algebraMap (ZMod q) (kF q) d) ^ q = algebraMap (ZMod q) (kF q) d := by
-  rw [← map_pow, ZMod.pow_card]
-
-variable (hpq : p ^ gammaP p ∣ q + 1)
-
-omit [Fact (p ≠ 2)] in
-theorem zeta_ne_zero : zeta hpq ≠ 0 :=
-  (zeta_prim hpq).ne_zero (pow_ne_zero _ hp.out.ne_zero)
-
-omit [Fact (p ≠ 2)] in
-/-- `τ = ζ + ζ⁻¹ ∈ 𝔽_q`. -/
-theorem exists_trace : ∃ d : ZMod q, algebraMap (ZMod q) (kF q) d = zeta hpq + (zeta hpq)⁻¹ := by
-  obtain ⟨d, hd⟩ := mem_range_of_pow_q (x := zeta hpq + (zeta hpq)⁻¹) (by
-    rw [add_pow_char, inv_pow, zeta_pow_q, inv_inv, add_comm])
-  exact ⟨d, hd⟩
-
-omit [Fact (p ≠ 2)] in
-/-- A root of `X² - τX + 1` is `ζ` or `ζ⁻¹`. -/
-theorem eq_zeta_or_inv {l : kF q}
-    (h : l ^ 2 - (zeta hpq + (zeta hpq)⁻¹) * l + 1 = 0) : l = zeta hpq ∨ l = (zeta hpq)⁻¹ := by
-  have h0 := zeta_ne_zero hpq
-  have : (l - zeta hpq) * (l - (zeta hpq)⁻¹) = 0 := by
-    rw [← h]; field_simp; ring
-  rcases mul_eq_zero.1 this with h1 | h1
-  · exact Or.inl (sub_eq_zero.1 h1)
-  · exact Or.inr (sub_eq_zero.1 h1)
-
-omit [Fact (p ≠ 2)] in
-theorem zeta_eq_pow_one : zeta hpq = zeta hpq ^ ((1 : ZMod (p ^ gammaP p)).val) := by
-  rw [val_one_of_one_lt (one_lt_pow_gammaP p), pow_one]
-
-omit [Fact (p ≠ 2)] in
-theorem zeta_inv_eq : (zeta hpq)⁻¹ = zeta hpq ^ ((-1 : ZMod (p ^ gammaP p)).val) := by
-  have hz := zeta_prim hpq
-  rw [eq_comm, ← mul_eq_one_iff_eq_inv₀ (zeta_ne_zero hpq)]
-  have e : zeta hpq ^ ((-1 : ZMod (p ^ gammaP p)).val) * zeta hpq ^ ((1 : ZMod (p ^ gammaP p)).val)
-      = 1 := by rw [← pow_val_add hz.pow_eq_one, neg_add_cancel, ZMod.val_zero, pow_zero]
-  rwa [← zeta_eq_pow_one hpq] at e
-
-omit [Fact (p ≠ 2)] in
-/-- `ζ^n ∈ {ζ, ζ⁻¹}` forces `n = ±1`. -/
-theorem eq_one_or_neg_one {n : ZMod (p ^ gammaP p)}
-    (h : zeta hpq ^ n.val = zeta hpq ∨ zeta hpq ^ n.val = (zeta hpq)⁻¹) : n = 1 ∨ n = -1 := by
-  rcases h with h | h
-  · left
-    exact pow_val_inj (zeta_prim hpq) (h.trans (zeta_eq_pow_one hpq))
-  · right
-    exact pow_val_inj (zeta_prim hpq) (h.trans (zeta_inv_eq hpq))
-
-/-- `ω^k ≠ ζ^{±2}`. -/
-theorem omg_pow_ne (k : ZMod p) (h : omg p (zeta hpq) ^ k.val = zeta hpq ^ 2 ∨
-    omg p (zeta hpq) ^ k.val = ((zeta hpq)⁻¹) ^ 2) : False := by
-  have hz := zeta_prim hpq
-  have hw : omg p (zeta hpq) ^ p = 1 := omg_pow_p p hz.pow_eq_one
-  have h1 : zeta hpq ^ (2 * p) = 1 := by
-    rcases h with h | h
-    · rw [pow_mul, ← h, ← pow_mul, mul_comm, pow_mul, hw, one_pow]
-    · have : ((zeta hpq)⁻¹) ^ (2 * p) = 1 := by
-        rw [pow_mul, ← h, ← pow_mul, mul_comm, pow_mul, hw, one_pow]
-      rwa [inv_pow, inv_eq_one] at this
-  have hd := hz.pow_eq_one_iff_dvd _ |>.1 h1
-  have h3 : 3 ≤ p := three_le_p p
-  have hle := Nat.le_of_dvd (by positivity) hd
-  have : p ^ 2 ≤ p ^ gammaP p := Nat.pow_le_pow_right hp.out.pos (two_le_gammaP p)
-  nlinarith
+variable {p : ℕ} [hp : Fact p.Prime] [GammaP p] [Fact (p ≠ 2)] {K : Type} [Field K]
+  (D : QParams p K)
 
 theorem aM_central (x : PM p) : aM * x = x * aM := by
   refine PM.ext (add_comm _ _) ?_ (by simp [aM])
   simp [aM, eAct_zero, eAct_map_zero]
 
-variable {hpq} (D : QParams p (kF q)) (hD : D.ζ = zeta hpq) (hφ : ∃ x, D.φ x ≠ 0)
-  (ρ : PM p ≃* PM p) (α : Q D ≃* Q D)
-  (hα : ∀ (g : PM p) (x : Q D), α (actM D g x) = actM D (ρ g) (α x))
-
 theorem rhoUM_central (g : PM p) (he : g.e = 0) (h0 : g.a.1 = 0) (h1 : g.a.2.1 = 0)
-    (u : UQ p (kF q)) :
+    (u : UQ p K) :
     rhoUM D g u = (D.ζ ^ g.n.val • u.1, (D.ζ ^ g.n.val * omg p D.ζ ^ g.a.2.2.val) • u.2) := by
   rw [rhoUM_apply, repM_dU_central _ g he h0 h1, repM_dV_central _ 1 1 g he h0 h1, one_mul,
     one_mul]
 
-include hD in
-theorem rhoUM_aM (u : UQ p (kF q)) : rhoUM D aM u = zeta hpq • u := by
-  rw [rhoUM_central D aM rfl rfl rfl, aM_n, val_one_of_one_lt (one_lt_pow_gammaP p), pow_one,
-    hD]
+theorem rhoMM_central (g : PM p) (he : g.e = 0) (h0 : g.a.1 = 0) (h1 : g.a.2.1 = 0)
+    (x : MQ p K) :
+    rhoMM D g x = ((D.ζ ^ (2 * g.n.val) * omg p D.ζ ^ (1 * g.a.2.2).val) • x.1,
+      (D.ζ ^ (2 * g.n.val) * omg p D.ζ ^ (2 * g.a.2.2).val) • x.2) := by
+  rw [rhoMM_apply, repM_dV_central _ 1 2 g he h0 h1, repM_dV_central _ 2 2 g he h0 h1]
+
+/-- `ā` acts on `U` as `ζ`. -/
+theorem rhoUM_aM (u : UQ p K) : rhoUM D aM u = D.ζ • u := by
+  rw [rhoUM_central D aM rfl rfl rfl, aM_n, val_one_of_one_lt (one_lt_pow_gammaP p), pow_one]
   refine Prod.ext rfl ?_
-  show (zeta hpq * omg p (zeta hpq) ^ (0 : ZMod p).val) • u.2 = _
+  show (D.ζ * omg p D.ζ ^ (0 : ZMod p).val) • u.2 = _
   rw [ZMod.val_zero, pow_zero, mul_one]
   rfl
 
+/-- `ā` acts on `M` as `ζ²`. -/
+theorem rhoMM_aM (x : MQ p K) : rhoMM D aM x = D.ζ ^ 2 • x := by
+  rw [rhoMM_central D aM rfl rfl rfl, aM_n, val_one_of_one_lt (one_lt_pow_gammaP p), mul_one]
+  refine Prod.ext ?_ ?_
+  · show (D.ζ ^ 2 * omg p D.ζ ^ (1 * (0 : ZMod p)).val) • x.1 = _
+    rw [mul_zero, ZMod.val_zero, pow_zero, mul_one]
+    rfl
+  · show (D.ζ ^ 2 * omg p D.ζ ^ (2 * (0 : ZMod p)).val) • x.2 = _
+    rw [mul_zero, ZMod.val_zero, pow_zero, mul_one]
+    rfl
+
+end RepCentral
+
+section Step3
+
+variable {p q : ℕ} [hp : Fact p.Prime] [GammaP p] [Fact (p ≠ 2)] [hq : Fact q.Prime]
+
+omit [Fact (p ≠ 2)] in
+/-- `ζ^(q^m)` only depends on `m mod f`. -/
+theorem zeta_pow_q_pow_mod (hpq : p ≠ q) (m : ℕ) :
+    zeta p q hpq ^ q ^ m = zeta p q hpq ^ q ^ (m % fOrd p q) := by
+  have hfix : ∀ a : ℕ, zeta p q hpq ^ q ^ (fOrd p q * a) = zeta p q hpq := by
+    intro a
+    induction a with
+    | zero => simp
+    | succ a ih => rw [mul_add, mul_one, pow_add, pow_mul, ih, zeta_pow_q_pow_fOrd]
+  conv_lhs => rw [← Nat.div_add_mod m (fOrd p q), pow_add, pow_mul, hfix]
+
+variable {hpq : p ≠ q} (D : QParams p (kF p q)) (hD : D.ζ = zeta p q hpq) (hφ : ∃ x, D.φ x ≠ 0)
+  (ρ : PM p ≃* PM p) (α : Q D ≃* Q D)
+  (hα : ∀ (g : PM p) (x : Q D), α (actM D g x) = actM D (ρ g) (α x))
+
+omit [Fact (p ≠ 2)] hq in
+/-- `c((f₁, 0), (a, 0)) = 0`. -/
+theorem cQ_fst_fst {K : Type} [Field K] (D : QParams p K) (f₁ a : ZMod p → K) :
+    cQ D (f₁, 0) (a, 0) = 0 := by
+  rw [cQ_apply]
+  simp only [map_zero, sub_zero]
+  rfl
+
+omit [Fact (p ≠ 2)] hq in
+/-- `c((f₁, 0), u) = c((f₁, 0), (0, u₂))`. -/
+theorem cQ_fst_eq {K : Type} [Field K] (D : QParams p K) (f₁ : ZMod p → K) (u : UQ p K) :
+    cQ D (f₁, 0) u = cQ D (f₁, 0) (0, u.2) := by
+  have e : u = (u.1, 0) + (0, u.2) := by simp
+  conv_lhs => rw [e]
+  rw [map_add, cQ_fst_fst, zero_add]
+
 include hD hα in
-/-- Lemma 4.6, Step 3: `ρ(ā) = ā^ε` with `ε = ±1`, and `f(ζ u) = ζ^ε f(u)`. -/
-theorem step3 [Finite (kF q)] : ∃ n : ZMod (p ^ gammaP p), (n = 1 ∨ n = -1) ∧ ρ aM = ⟨n, 0, 0⟩ ∧
-    ∀ u, fU D hφ α (zeta hpq • u) = zeta hpq ^ n.val • fU D hφ α u := by
+/-- Lemma 6.7, Step 3: `ρ(ā) = ā^{q^m}` for some `m < f`, and `f_U(ζ u) = ζ^{q^m} f_U(u)`. -/
+theorem step3 : ∃ m < fOrd p q,
+    ρ aM = ⟨((q ^ m : ℕ) : ZMod (p ^ gammaP p)), 0, 0⟩ ∧
+    ∀ u, fU D hφ α (zeta p q hpq • u) = zeta p q hpq ^ q ^ m • fU D hφ α u := by
   set g := ρ aM with hg
   have hcen : ∀ x : PM p, g * x = x * g := fun x => by
     obtain ⟨y, rfl⟩ := ρ.surjective x
@@ -390,65 +303,83 @@ theorem step3 [Finite (kF q)] : ∃ n : ZMod (p ^ gammaP p), (n = 1 ∨ n = -1) 
   obtain ⟨he, h0, h1⟩ := central_PM hcen
   set n := g.n
   set k := g.a.2.2
-  have hL : ∀ u, fU D hφ α (zeta hpq • u) = rhoUM D g (fU D hφ α u) := fun u => by
-    rw [← rhoUM_aM D hD, fU_equivariant D hφ ρ α hα]
-  obtain ⟨d, hd⟩ := exists_trace hpq
-  have hz0 := zeta_ne_zero hpq
-  -- the quadratic relation
-  have hq0 : ∀ u : UQ p (kF q),
-      rhoUM D g (rhoUM D g (fU D hφ α u)) - (zeta hpq + (zeta hpq)⁻¹) • rhoUM D g (fU D hφ α u)
-        + fU D hφ α u = 0 := fun u => by
-    have h3 : zeta hpq * zeta hpq - (zeta hpq + (zeta hpq)⁻¹) * zeta hpq + 1 = 0 := by
-      field_simp; ring
-    have e : (zeta hpq * zeta hpq - (zeta hpq + (zeta hpq)⁻¹) * zeta hpq + 1) • u = 0 := by
-      rw [h3, zero_smul]
-    rw [add_smul, sub_smul, one_smul, ← smul_smul, ← smul_smul] at e
-    have := congrArg (fU D hφ α) e
-    rw [map_add, map_sub, ← hd, addHom_algebraMap_smul, hd, hL, hL, map_zero] at this
-    exact this
+  set ζ := zeta p q hpq with hζdef
+  set l1 : kF p q := ζ ^ n.val
+  set l2 : kF p q := ζ ^ n.val * omg p ζ ^ k.val
+  have hA : ∀ u : UQ p (kF p q), rhoUM D g u = (l1 • u.1, l2 • u.2) := fun u => by
+    rw [rhoUM_central D g he h0 h1, hD]
+  have hL : ∀ u, fU D hφ α (ζ • u) = rhoUM D g (fU D hφ α u) := fun u => by
+    rw [← hD, ← rhoUM_aM D, fU_equivariant D hφ ρ α hα]
   have hsurj := (fU_bijective D hφ α).2
-  -- eigenvalue on `U₁`
-  have hl1 : (zeta hpq ^ n.val) ^ 2 - (zeta hpq + (zeta hpq)⁻¹) * zeta hpq ^ n.val + 1 = 0 := by
-    obtain ⟨u, hu⟩ := hsurj (Pi.single 0 1, 0)
-    have := congrArg (fun w : UQ p (kF q) => w.1 0) (hq0 u)
-    simp only [hu, rhoUM_central D g he h0 h1, Prod.smul_mk, Prod.fst_add, Prod.fst_sub,
-      Pi.add_apply, Pi.sub_apply, Pi.smul_apply, Pi.single_eq_same, smul_eq_mul,
-      mul_one, Prod.fst_zero, Pi.zero_apply, hD] at this
-    linear_combination this
-  have hl2 : (zeta hpq ^ n.val * omg p (zeta hpq) ^ k.val) ^ 2 - (zeta hpq + (zeta hpq)⁻¹) *
-      (zeta hpq ^ n.val * omg p (zeta hpq) ^ k.val) + 1 = 0 := by
-    obtain ⟨u, hu⟩ := hsurj (0, Pi.single 0 1)
-    have := congrArg (fun w : UQ p (kF q) => w.2 0) (hq0 u)
-    simp only [hu, rhoUM_central D g he h0 h1, Prod.smul_mk, Prod.snd_add, Prod.snd_sub,
-      Pi.add_apply, Pi.sub_apply, Pi.smul_apply, Pi.single_eq_same, smul_eq_mul,
-      mul_one, Prod.snd_zero, Pi.zero_apply, hD] at this
-    linear_combination this
-  have e1 := eq_zeta_or_inv hpq hl1
-  have e2 := eq_zeta_or_inv hpq hl2
+  -- `c(Ax, y) = c(x, Ay)`
+  have hcomm : ∀ x y : UQ p (kF p q), cQ D (rhoUM D g x) y = cQ D x (rhoUM D g y) := by
+    intro x y
+    obtain ⟨u, rfl⟩ := hsurj x
+    obtain ⟨u', rfl⟩ := hsurj y
+    rw [← hL, ← hL, ← fM_c, ← fM_c, LinearMap.map_smul₂, map_smul (cQ D u) ζ u']
+  -- `λ₁ = λ₂`
+  have hl : l1 = l2 := by
+    have hne : ((Pi.single 0 1 : ZMod p → kF p q), (0 : ZMod p × ZMod p → kF p q)) ≠ 0 := by
+      intro h
+      have := congrArg (fun u : UQ p (kF p q) => u.1 0) h
+      simp at this
+    obtain ⟨u', hu'⟩ : ∃ u', cQ D (Pi.single 0 1, 0) u' ≠ 0 := by
+      by_contra hcon
+      simp only [not_exists, not_not] at hcon
+      exact hne (cQ_radical D hφ _ hcon)
+    have e := hcomm (Pi.single 0 1, 0) (0, u'.2)
+    have e1 : rhoUM D g (Pi.single 0 1, 0) = l1 • ((Pi.single 0 1, 0) : UQ p (kF p q)) := by
+      rw [hA]; simp
+    have e2 : rhoUM D g (0, u'.2) = l2 • ((0, u'.2) : UQ p (kF p q)) := by
+      rw [hA]; simp
+    rw [e1, e2, LinearMap.map_smul₂, map_smul, ← cQ_fst_eq] at e
+    by_contra hne'
+    apply hu'
+    have e3 : (l1 - l2) • cQ D (Pi.single 0 1, 0) u' = 0 := by rw [sub_smul, e, sub_self]
+    exact (smul_eq_zero.1 e3).resolve_left (sub_ne_zero.2 hne')
   have hk : k = 0 := by
-    have hw : IsPrimitiveRoot (omg p (zeta hpq)) p := omg_isPrimitiveRoot (zeta_prim hpq)
-    have hzn : zeta hpq ^ n.val ≠ 0 := pow_ne_zero _ hz0
-    rcases e1 with e1 | e1 <;> rcases e2 with e2 | e2
-    · rw [e1] at e2
-      exact (pow_val_eq_one_iff hw k).1 (by
-        have := e2.trans (mul_one _).symm; exact mul_left_cancel₀ hz0 this)
-    · exfalso; apply omg_pow_ne hpq k; right
-      rw [e1] at e2
-      field_simp at e2 ⊢
-      linear_combination e2
-    · exfalso; apply omg_pow_ne hpq k; left
-      rw [e1] at e2
-      field_simp at e2 ⊢
-      linear_combination e2
-    · rw [e1] at e2
-      exact (pow_val_eq_one_iff hw k).1 (by
-        have := e2.trans (mul_one _).symm; exact mul_left_cancel₀ (inv_ne_zero hz0) this)
-  have hgeq : g = ⟨n, 0, 0⟩ := PM.ext rfl (Prod.ext h0 (Prod.ext h1 hk)) he
-  refine ⟨n, eq_one_or_neg_one hpq e1, hgeq, fun u => ?_⟩
-  rw [hL, hgeq, rhoUM_central D _ rfl rfl rfl, hD]
-  refine Prod.ext rfl ?_
-  show ((zeta hpq) ^ n.val * omg p (zeta hpq) ^ (0 : ZMod p).val) • (fU D hφ α u).2 = _
-  rw [ZMod.val_zero, pow_zero, mul_one]
+    have hw : IsPrimitiveRoot (omg p ζ) p := omg_isPrimitiveRoot (zeta_prim hpq)
+    have hz0 : ζ ^ n.val ≠ 0 := pow_ne_zero _ (zeta_ne_zero hpq)
+    refine (pow_val_eq_one_iff hw k).1 ?_
+    have : ζ ^ n.val * omg p ζ ^ k.val = ζ ^ n.val * 1 := by rw [mul_one]; exact hl.symm
+    exact mul_left_cancel₀ hz0 this
+  -- `λ₁` is a root of the minimal polynomial of `ζ`
+  have hroot : Polynomial.aeval l1 (minpoly (ZMod q) ζ) = 0 := by
+    obtain ⟨u, hu⟩ := hsurj (Pi.single 0 1, 0)
+    let F : UQ p (kF p q) →+ kF p q :=
+      { toFun := fun v => (fU D hφ α v).1 0
+        map_zero' := by simp
+        map_add' := fun v w => by simp }
+    have hF : ∀ v, F (ζ • v) = l1 • F v := fun v => by
+      show (fU D hφ α (ζ • v)).1 0 = l1 • (fU D hφ α v).1 0
+      rw [hL, hA]; rfl
+    have := map_aeval_smul F hF (minpoly (ZMod q) ζ) u
+    rw [minpoly.aeval, zero_smul, map_zero] at this
+    have hFu : F u = 1 := by show (fU D hφ α u).1 0 = 1; rw [hu]; simp
+    rw [hFu, smul_eq_mul, mul_one] at this
+    exact this.symm
+  obtain ⟨m', hm'⟩ := exists_pow_q_of_minpoly hpq hroot
+  rw [zeta_pow_q_pow_mod hpq] at hm'
+  set m := m' % fOrd p q
+  have hn : n = ((q ^ m : ℕ) : ZMod (p ^ gammaP p)) := by
+    apply pow_val_inj (zeta_prim hpq)
+    rw [pow_natCast_val (zeta_prim hpq).pow_eq_one]
+    exact hm'
+  have hgeq : g = ⟨((q ^ m : ℕ) : ZMod (p ^ gammaP p)), 0, 0⟩ :=
+    PM.ext hn (Prod.ext h0 (Prod.ext h1 hk)) he
+  refine ⟨m, Nat.mod_lt _ (fOrd_pos hpq), hgeq, fun u => ?_⟩
+  rw [hL, hA, ← hl, hm']
+  rfl
+
+include hD hα in
+/-- Step 3 for `f_M`: if `ρ(ā) = ā^{q^m}`, then `f_M(ζ² x) = (ζ²)^{q^m} f_M(x)`. -/
+theorem fM_zeta_sq {m : ℕ} (hm : ρ aM = ⟨((q ^ m : ℕ) : ZMod (p ^ gammaP p)), 0, 0⟩)
+    (x : MQ p (kF p q)) :
+    fM D hφ α (zeta p q hpq ^ 2 • x) = (zeta p q hpq ^ 2) ^ q ^ m • fM D hφ α x := by
+  rw [← hD, ← rhoMM_aM D, fM_equivariant D hφ ρ α hα, hm, rhoMM_central D _ rfl rfl rfl]
+  have hv : D.ζ ^ (2 * (((q ^ m : ℕ) : ZMod (p ^ gammaP p))).val) = (D.ζ ^ 2) ^ q ^ m := by
+    rw [mul_comm, pow_mul, pow_natCast_val D.hζ, ← pow_mul, ← pow_mul, mul_comm]
+  simp only [Prod.snd_zero, mul_zero, ZMod.val_zero, pow_zero, mul_one, hv]
   rfl
 
 end Step3
