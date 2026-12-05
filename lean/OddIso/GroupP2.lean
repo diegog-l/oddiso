@@ -542,6 +542,43 @@ theorem zA_vA_mem_imC (c : C p) (hc : (Multiplicative.toAdd c).2.1 ≠ 0) :
     rw [e]
     exact add_mem ⟨g, rfl⟩ (hu z)
 
+/-- Prop. 3.2(d), in the form used for the idempotents `D_i` (Lemma 4.6): for `c` with
+`φ(c) ≠ 0`, `z₀ ∈ (1 - c)(R₅u)` and `v ∈ (1 - c)(R₅u ⊕ R₃w)`. -/
+theorem zA_vA_mem_imC_sub (c : C p) (hc : (Multiplicative.toAdd c).2.1 ≠ 0) :
+    (∃ α : R p 5, zA p = (1 - actEnd p c : Module.End (ZMod p)[X] (At p)) (α, 0, 0)) ∧
+    (∃ (α : R p 5) (γ : R p 3),
+      vA p = (1 - actEnd p c : Module.End (ZMod p)[X] (At p)) (α, 0, γ)) := by
+  obtain ⟨q, r, h⟩ := exists_mul_eq p _ (not_X_cube_dvd p c hc)
+  have hu : ∀ z : R p 5, (((X : (ZMod p)[X]) ^ 2 • z, 0, 0) : At p) =
+      (1 - actEnd p c : Module.End (ZMod p)[X] (At p)) (q • z, 0, 0) := by
+    intro z
+    symm
+    change ((q • z, 0, 0) : At p) - actEnd p c (q • z, 0, 0) = _
+    rw [actEnd_u, ← smul_of_eq p le_rfl h z, sub_smul, one_smul]
+    simp
+    rfl
+  constructor
+  · refine ⟨q • T p 5 ^ 2, ?_⟩
+    have : zA p = (((X : (ZMod p)[X]) ^ 2 • T p 5 ^ 2, 0, 0) : At p) := by
+      rw [X_smul_R, ← pow_add]; rfl
+    rw [this, hu]
+  · let g : At p := (0, 0, q • (1 : R p 3))
+    obtain ⟨⟨z, hz⟩, hy⟩ := actEnd_presW p c g ⟨0, by simp [g]⟩ rfl
+    have hw : (actEnd p c g).2.2 = actPoly p c • q • (1 : R p 3) := wc_actEnd p c g
+    have e : vA p = ((1 - actEnd p c : Module.End (ZMod p)[X] (At p)) g) +
+        ((X : (ZMod p)[X]) ^ 2 • z, 0, 0) := by
+      change vA p = (g - actEnd p c g) + _
+      refine Prod.ext ?_ (Prod.ext ?_ ?_)
+      · change (0 : R p 5) = (0 - (actEnd p c g).1) + _
+        rw [hz]; simp
+      · change (0 : R p 2) = (0 - (actEnd p c g).2.1) + 0
+        rw [hy]; simp
+      · change T p 3 ^ 2 = (q • (1 : R p 3) - (actEnd p c g).2.2) + 0
+        rw [hw, T_pow_eq_smul, ← smul_of_eq p (by norm_num) h, sub_smul, one_smul, add_zero]
+    refine ⟨q • z, q • (1 : R p 3), ?_⟩
+    rw [e, hu, ← map_add]
+    rfl
+
 theorem mul_ofA (x : P p) (δ : At p) : x * ofA p δ = ofA p (actEnd p x.right δ) * x := by
   refine SemidirectProduct.ext ?_ ?_
   · change x.left * actP p x.right (Multiplicative.ofAdd δ) =

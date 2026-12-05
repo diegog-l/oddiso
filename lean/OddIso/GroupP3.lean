@@ -380,7 +380,7 @@ theorem piBar_surjective : Function.Surjective (piBar p) := by
   rw [piBar_a_pow, ZMod.natCast_zmod_val]; rfl
 
 theorem card_W₀ : Nat.card (W₀ p) = p ^ 5 := by
-  have h1 : Nat.card (Pbar p) * Nat.card (N p) = p ^ (10 + 2 * gammaP p) := by
+  have h1 : Nat.card (Pbar p) * Nat.card (N p) = p ^ (11 + tauP p + gammaP p) := by
     rw [← card_P]; exact (Subgroup.card_eq_card_quotient_mul_card_subgroup (N p)).symm
   rw [card_N] at h1
   have h2 : (W₀ p).index = p ^ gammaP p := by
@@ -392,7 +392,7 @@ theorem card_W₀ : Nat.card (W₀ p) = p ^ 5 := by
   rw [← h3] at h1
   apply Nat.eq_of_mul_eq_mul_right
     (Nat.mul_pos (pow_pos hp.out.pos (gammaP p)) (pow_pos hp.out.pos (6 + tauP p)))
-  rw [← mul_assoc, h1, gammaP_eq_tauP_add_one]
+  rw [← mul_assoc, h1]
   ring
 
 /-- The exponent of `W₀` divides `p^τ = p^{β-1}`. -/

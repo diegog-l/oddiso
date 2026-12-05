@@ -107,10 +107,10 @@ def Abar : Set (Pbar p ≃* Pbar p) :=
 /-- `def:adm`: the pair is admissible if `Ā = Inn(P̄)`. (`Inn(P̄) ⊆ Ā` always holds.) -/
 def Admissible : Prop := ∀ ρ ∈ Abar p act, ∃ g : Pbar p, ρ = MulAut.conj g
 
-theorem card_XG : Nat.card (XG p act) = Nat.card Qg * p ^ (10 + 2 * gammaP p) := by
+theorem card_XG : Nat.card (XG p act) = Nat.card Qg * p ^ (11 + tauP p + gammaP p) := by
   rw [card_semidirect, card_P]
 
-theorem card_YG : Nat.card (YG p act) = Nat.card Qg * p ^ (10 + 2 * gammaP p) := by
+theorem card_YG : Nat.card (YG p act) = Nat.card Qg * p ^ (11 + tauP p + gammaP p) := by
   rw [card_semidirect, card_P]
 
 /-- `Inn(P̄) ⊆ Ā`. -/
@@ -298,7 +298,7 @@ omit [Finite Qg] in
 theorem card_N₂ : Nat.card (N₂ p act) = Nat.card (N p) := by
   rw [N₂, Subgroup.card_map_of_injective SemidirectProduct.inr_injective]
 
-theorem index_N₁ : (N₁ p act).index = p ^ (10 + 2 * gammaP p) := by
+theorem index_N₁ : (N₁ p act).index = p ^ (11 + tauP p + gammaP p) := by
   have h := (N₁ p act).card_mul_index
   rw [card_N₁, card_XG] at h
   have : Nat.card Qg ≠ 0 := Nat.card_pos.ne'
@@ -309,7 +309,7 @@ Sylow `q`-subgroup. -/
 theorem hker₁ (hQ : Nat.card Qg = q ^ b) (hpq : p ≠ q) :
     ∀ f : XG p act →* XG p act ⧸ N₁ p act, Function.Surjective f → f.ker = N₁ p act := by
   intro f hf
-  have hquot : Nat.card (XG p act ⧸ N₁ p act) = p ^ (10 + 2 * gammaP p) := by
+  have hquot : Nat.card (XG p act ⧸ N₁ p act) = p ^ (11 + tauP p + gammaP p) := by
     rw [Nat.card_congr (e₁ p act).toEquiv, card_P]
   have hcard : Nat.card f.ker = q ^ b := by
     have h1 := f.ker.card_mul_index

@@ -6,6 +6,7 @@
   the [Palomar registry](https://palomar-registry.org/how-to-submit) with project path `lean`:
   `lean/Challenge.lean` states Theorem A using Mathlib only, `lean/Solution.lean` will prove
   the same statements.
+* `docs/AGENTS.md` — instructions for agents working on the formalization (start here);
 * `docs/PLAN.md` — the map from the paper to the Lean modules and the status of each part;
   `docs/DEVELOPMENT_LOG.md` — what has been done and what is open.
 

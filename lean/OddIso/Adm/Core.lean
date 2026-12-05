@@ -7,8 +7,8 @@ public import OddIso.Adm.Schur
 /-!
 # M5: the core of Theorem 5.8
 
-Let `A` be intertwining data for `ρ` (with `ρ(ā) = ā`) carrying `(φ₀, Φ₀)` to `(φ₀, Φ₁)`, where
-`φ₀ = δ₀ + δ₁ + δ₂` (`δ₀ + δ₁` if `p = 3`). By the shape lemma and `peel`, `ρ` composed with the
+Let `A` be intertwining data for `ρ` (with `ρ(ā) = ā`) carrying `(φ, Φ₀)` to `(φ', Φ₁)`, where
+`φ`, `φ'` have the support `J = {0, 1, 2}` (`{0, 1}` if `p = 3`) of `φ_η` (Theorem 7.7). By the shape lemma and `peel`, `ρ` composed with the
 explicit chain is the identity. Composing `A` with the chain's intertwining data and applying
 Schur's lemma, the `θ`-image of `(φ₀, Φ₁)` is proportional to `(φ₀, Φ₀)`.
 
@@ -70,6 +70,40 @@ theorem phi0_ne_zero_iff (x : ZMod p) :
 omit [Fact (p ≠ 2)] in
 theorem phi0_eq_one {x : ZMod p} (hx : x = 0 ∨ x = 1 ∨ (x = 2 ∧ p ≠ 3)) : phi0 p K x = 1 :=
   ite_eq_left hx
+
+/-- `φ_η = δ₀ + δ₁ + η δ₂` (`δ₀ + η δ₁` if `p = 3`), the parameter of Theorem 7.7. -/
+def phiEta (η : K) : ZMod p → K := fun x =>
+  if x = 0 then 1 else if x = 1 then (if p = 3 then η else 1) else if x = 2 ∧ p ≠ 3 then η else 0
+
+variable {p K}
+
+omit [Fact (p ≠ 2)] in
+theorem phiEta_ne_zero_iff {η : K} (hη : η ≠ 0) (x : ZMod p) :
+    phiEta p K η x ≠ 0 ↔ (x = 0 ∨ x = 1 ∨ (x = 2 ∧ p ≠ 3)) := by
+  unfold phiEta
+  by_cases h0 : x = 0
+  · simp [h0]
+  by_cases h1 : x = 1
+  · simp only [h0, h1, if_false, if_true, true_or, or_true, iff_true]
+    split_ifs <;> simp [hη]
+  by_cases h2 : x = 2 ∧ p ≠ 3
+  · simp [h0, h1, h2, hη]
+  · simp [h0, h1, h2]
+
+omit [Fact (p ≠ 2)] in
+theorem phiEta_zero (η : K) : phiEta p K η 0 = 1 := by simp [phiEta]
+
+theorem phiEta_one (η : K) : phiEta p K η 1 = if p = 3 then η else 1 := by
+  have : (1 : ZMod p) ≠ 0 := one_ne_zero
+  simp [phiEta]
+
+theorem phiEta_two {η : K} (hp3 : p ≠ 3) : phiEta p K η 2 = η := by
+  have h2 := two_ne_zero_zmod p
+  have h21 : (2 : ZMod p) ≠ 1 := fun h => one_ne_zero (show (1 : ZMod p) = 0 by
+    linear_combination h)
+  simp [phiEta, h2, h21, hp3]
+
+variable (p K)
 
 omit [Fact (p ≠ 2)] in
 theorem three_ne_zero_zmod (h3 : p ≠ 3) : (3 : ZMod p) ≠ 0 := by
@@ -157,12 +191,22 @@ def E1 (k1 k2 k3 k6 x : ZMod p) : ZMod p :=
   -k2 * x - 2 * k2 + k3 * (x - k1) + k6 * tri p (x - k1)
 
 include hζ in
-theorem core {ρ : PM p ≃* PM p} (ha : ρ aM = aM) {Φ₀ Φ₁ : ZMod p × ZMod p → K}
-    (A : Inter ζ ρ (phi0 p K) (phi0 p K) Φ₀ Φ₁) :
-    ∃ (k3 k4 k5 : ZMod p) (c' : K), c' ≠ 0 ∧
-      (∀ y, ω ^ (-k3 * y.2 ^ 2 / 4 + y.1 * (k4 * y.2) + -(k5 * y.1 ^ 2)).val * four ω Φ₁ y =
-        c' * four ω Φ₀ y) ∧
-      (k3 = 0 → k4 = 0 → k5 = 0 → ∃ g, ρ = MulAut.conj g) := by
+/-- The core of Theorem 7.7 (for `Γ₁`): intertwining data for `ρ` (with `ρ(ā) = ā`) carrying
+`(φ, Φ₀)` to `(φ', Φ₁)`, where `φ` and `φ'` have support `J = {0, 1, 2}` (`{0, 1}` if `p = 3`).
+Then `ω^{E(x)} φ'(x) = c φ(x)` for an explicit `E`; if `E` is constant on `J`, the `θ`-image
+of `Φ₁` is proportional to `Φ₀` in Fourier coordinates (with the quadratic form
+`Q(n, b) = -k₃ b²/4 + n k₄ b - k₅ n²`), and `ρ` is inner if `k₃ = k₄ = k₅ = 0`. -/
+theorem core {ρ : PM p ≃* PM p} (ha : ρ aM = aM) {φ φ' : ZMod p → K}
+    {Φ₀ Φ₁ : ZMod p × ZMod p → K}
+    (hφ : ∀ x, φ x ≠ 0 ↔ (x = 0 ∨ x = 1 ∨ (x = 2 ∧ p ≠ 3)))
+    (hφ' : ∀ x, φ' x ≠ 0 ↔ (x = 0 ∨ x = 1 ∨ (x = 2 ∧ p ≠ 3)))
+    (A : Inter ζ ρ φ φ' Φ₀ Φ₁) :
+    ∃ (E : ZMod p → ZMod p) (c : K), c ≠ 0 ∧ (∀ x, ω ^ (E x).val * φ' x = c * φ x) ∧
+      ((E 0 = E 1 ∧ (p ≠ 3 → E 1 = E 2)) →
+        ∃ (k3 k4 k5 : ZMod p) (c' : K), c' ≠ 0 ∧
+          (∀ y, ω ^ (-k3 * y.2 ^ 2 / 4 + y.1 * (k4 * y.2) + -(k5 * y.1 ^ 2)).val *
+            four ω Φ₁ y = c' * four ω Φ₀ y) ∧
+          (k3 = 0 → k4 = 0 → k5 = 0 → ∃ g, ρ = MulAut.conj g)) := by
   have hω := omg_prim hζ
   have hp0 := p_ne_zero_K hζ
   have : NeZero p := ⟨hp.out.ne_zero⟩
@@ -176,11 +220,11 @@ theorem core {ρ : PM p ≃* PM p} (ha : ρ aM = aM) {Φ₀ Φ₁ : ZMod p × ZM
     (interTw2 hζ k2 _ _)
   obtain ⟨c, c', hc, hc', h1, h2'⟩ := prop_of_inter_refl hζ (B.cast hpeel)
   -- `H₁`
-  have hE : ∀ x, ω ^ (E1 k1 k2 k3 k6 x).val * phi0 p K (x + (k4 - k1)) = c * phi0 p K x := by
+  have hE : ∀ x, ω ^ (E1 k1 k2 k3 k6 x).val * φ' (x + (k4 - k1)) = c * φ x := by
     intro x
     rw [← h1 x, E1, pow_val_add' hω, pow_val_add' hω, show x + (k4 - k1) = x - k1 + k4 by ring]
     ring
-  have hsupp : ∀ x, phi0 p K (x + (k4 - k1)) ≠ 0 ↔ phi0 p K x ≠ 0 := by
+  have hsupp : ∀ x, φ' (x + (k4 - k1)) ≠ 0 ↔ φ x ≠ 0 := by
     intro x
     rw [not_iff_not]
     constructor
@@ -193,23 +237,16 @@ theorem core {ρ : PM p ≃* PM p} (ha : ρ aM = aM) {Φ₀ Φ₁ : ZMod p × ZM
       rw [h0, mul_zero] at this
       exact (mul_eq_zero.1 this).resolve_left (ew_ne_zero hζ _)
   have hd : k4 - k1 = 0 := shift_eq_zero _ fun x => by
-    rw [← phi0_ne_zero_iff (K := K), ← phi0_ne_zero_iff (K := K)]; exact hsupp x
-  have hc1 : ∀ x, (x = 0 ∨ x = 1 ∨ (x = 2 ∧ p ≠ 3)) → ω ^ (E1 k1 k2 k3 k6 x).val = c := by
-    intro x hx
-    have := hE x
-    rwa [hd, add_zero, phi0_eq_one hx, mul_one, mul_one] at this
-  have e01 : E1 k1 k2 k3 k6 0 = E1 k1 k2 k3 k6 1 :=
-    pow_val_inj hω ((hc1 0 (Or.inl rfl)).trans (hc1 1 (Or.inr (Or.inl rfl))).symm)
+    rw [← hφ' (x + (k4 - k1)), ← hφ x]; exact hsupp x
+  refine ⟨E1 k1 k2 k3 k6, c, hc, fun x => by rw [← hE x, hd, add_zero], ?_⟩
+  rintro ⟨e01, e12⟩
   have hk6z : k6 = 0 := by
     by_cases hp3 : p = 3
     · exact hk6 hp3
-    · have e12 : E1 k1 k2 k3 k6 1 = E1 k1 k2 k3 k6 2 :=
-        pow_val_inj hω ((hc1 1 (Or.inr (Or.inl rfl))).trans
-          (hc1 2 (Or.inr (Or.inr ⟨rfl, hp3⟩))).symm)
-      have key : E1 k1 k2 k3 k6 0 - 2 * E1 k1 k2 k3 k6 1 + E1 k1 k2 k3 k6 2 = k6 * (2 / 2) := by
+    · have key : E1 k1 k2 k3 k6 0 - 2 * E1 k1 k2 k3 k6 1 + E1 k1 k2 k3 k6 2 = k6 * (2 / 2) := by
         simp only [E1, tri]; ring
       rw [div_self h2, mul_one] at key
-      linear_combination -key + e01 - e12
+      linear_combination -key + e01 - e12 hp3
   subst hk6z
   have hk32 : k3 = k2 := by
     have key : E1 k1 k2 k3 0 1 - E1 k1 k2 k3 0 0 = k3 - k2 := by simp only [E1]; ring

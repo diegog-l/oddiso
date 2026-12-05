@@ -130,12 +130,20 @@ theorem quad (k3 k4 k5 : ZMod p) (hA : Qf k3 k4 k5 (1, 0) = Qf k3 k4 k5 (0, 1))
   · linear_combination -hA + hu
 
 include hζ in
-/-- Case `ε = 1`: `ρ` is inner. -/
-theorem inner_of_inter {ρ : PM p ≃* PM p} (ha : ρ aM = aM)
-    (A : Inter ζ ρ (phi0 p K) (phi0 p K) (Phi0 ζ) (Phi0 ζ)) : ∃ g, ρ = MulAut.conj g := by
+/-- The elements of `Γ₁` fixing the point are inner: intertwining data for `ρ` (`ρ(ā) = ā`)
+from `(φ, Φ₀)` to itself, with `φ` supported on `J`. -/
+theorem inner_of_inter {ρ : PM p ≃* PM p} (ha : ρ aM = aM) {φ : ZMod p → K}
+    (hφ : ∀ x, φ x ≠ 0 ↔ (x = 0 ∨ x = 1 ∨ (x = 2 ∧ p ≠ 3)))
+    (A : Inter ζ ρ φ φ (Phi0 ζ) (Phi0 ζ)) : ∃ g, ρ = MulAut.conj g := by
   have hω := omg_prim hζ
   have : NeZero p := ⟨hp.out.ne_zero⟩
-  obtain ⟨k3, k4, k5, c', -, hQ, hinner⟩ := core hζ ha A
+  obtain ⟨E, c, -, hE, hrest⟩ := core hζ ha hφ hφ A
+  have hconst : ∀ x, (x = 0 ∨ x = 1 ∨ (x = 2 ∧ p ≠ 3)) → ω ^ (E x).val = c := fun x hx =>
+    mul_right_cancel₀ ((hφ x).2 hx) (hE x)
+  obtain ⟨k3, k4, k5, c', -, hQ, hinner⟩ := hrest
+    ⟨pow_val_inj hω ((hconst 0 (Or.inl rfl)).trans (hconst 1 (Or.inr (Or.inl rfl))).symm),
+      fun hp3 => pow_val_inj hω ((hconst 1 (Or.inr (Or.inl rfl))).trans
+        (hconst 2 (Or.inr (Or.inr ⟨rfl, hp3⟩))).symm)⟩
   have hval : ∀ y : ZMod p × ZMod p, Psi K y = 1 → ω ^ (Qf k3 k4 k5 y).val = c' := by
     intro y hy
     have := hQ y
@@ -148,40 +156,33 @@ theorem inner_of_inter {ρ : PM p ≃* PM p} (ha : ρ aM = aM)
   exact hinner h3 h4 h5
 
 include hζ in
-/-- Case `ε = -1`: impossible. -/
-theorem false_of_inter_frob (h2K : (2 : K) ≠ 0) {ρ : PM p ≃* PM p} (ha : ρ aM = aM)
-    {Φ₁ : ZMod p × ZMod p → K} (hΦ₁ : ∀ y, four ω Φ₁ y = Psi K (-y.1, y.2))
-    (A : Inter ζ ρ (phi0 p K) (phi0 p K) (Phi0 ζ) Φ₁) : False := by
+/-- The relation on `H₁` for data from `(φ_η, Φ₀)` to `(φ_{η'}, Φ₁)` forces
+`(η'/η)^p = 1`. -/
+theorem pow_p_of_inter {ρ : PM p ≃* PM p} (ha : ρ aM = aM) {η η' : K} (hη : η ≠ 0)
+    (hη' : η' ≠ 0) {Φ₀ Φ₁ : ZMod p × ZMod p → K}
+    (A : Inter ζ ρ (phiEta p K η) (phiEta p K η') Φ₀ Φ₁) : (η' / η) ^ p = 1 := by
   have hω := omg_prim hζ
   have : NeZero p := ⟨hp.out.ne_zero⟩
-  obtain ⟨k3, k4, k5, c', -, hQ, -⟩ := core hζ ha A
-  have e01 : ω ^ (Qf k3 k4 k5 (0, 1)).val * four ω Φ₁ (0, 1) =
-      c' * four ω (Phi0 ζ) (0, 1) := hQ (0, 1)
-  rw [hΦ₁, four_Phi0 hζ] at e01
-  dsimp only at e01
-  rw [neg_zero, Psi_01, mul_one, mul_one] at e01
-  have e10 : ω ^ (Qf k3 k4 k5 (1, 0)).val * four ω Φ₁ (1, 0) =
-      c' * four ω (Phi0 ζ) (1, 0) := hQ (1, 0)
-  rw [hΦ₁, four_Phi0 hζ] at e10
-  dsimp only at e10
-  rw [Psi_m10, Psi_10, mul_one, mul_neg_one] at e10
-  -- `ω^{Q(1,0)} = -ω^{Q(0,1)}`
-  set m := Qf k3 k4 k5 (1, 0) - Qf k3 k4 k5 (0, 1)
-  have hm : ω ^ m.val = -1 := by
-    have h := pow_val_add' hω m (Qf k3 k4 k5 (0, 1))
-    rw [sub_add_cancel] at h
-    have hne := ew_ne_zero hζ (Qf k3 k4 k5 (0, 1))
-    have : ω ^ m.val * ω ^ (Qf k3 k4 k5 (0, 1)).val = -1 * ω ^ (Qf k3 k4 k5 (0, 1)).val := by
-      rw [← h]; linear_combination -e10 + e01
-    exact mul_right_cancel₀ hne this
-  have h2m : ω ^ (m + m).val = ω ^ (0 : ZMod p).val := by
-    rw [pow_val_add' hω, hm, ZMod.val_zero, pow_zero]; ring
-  have hm0 : m = 0 := by
-    have := pow_val_inj hω h2m
-    have h2 := two_ne_zero_zmod p
-    exact (mul_eq_zero.1 (show 2 * m = 0 by linear_combination this)).resolve_left h2
-  rw [hm0, ZMod.val_zero, pow_zero] at hm
-  exact h2K (by linear_combination hm)
+  obtain ⟨E, c, hc, hE, -⟩ := core hζ ha (phiEta_ne_zero_iff hη) (phiEta_ne_zero_iff hη') A
+  have e0 := hE 0
+  rw [phiEta_zero, phiEta_zero, mul_one, mul_one] at e0
+  -- `ω^{E x - E 0} φ_{η'}(x) = φ_η(x)`, so `η'/η` is a power of `ω`
+  have key : ∀ x, ω ^ (E x).val * phiEta p K η' x = ω ^ (E 0).val * phiEta p K η x := by
+    intro x; rw [hE x, e0]
+  have hpow : ∀ m : ZMod p, (ω ^ m.val) ^ p = 1 := fun m => by
+    rw [← pow_mul, mul_comm, pow_mul, (hω.pow_eq_one), one_pow]
+  have hne : ∀ m : ZMod p, ω ^ m.val ≠ 0 := fun m => ew_ne_zero hζ m
+  by_cases hp3 : p = 3
+  · have e1 := key 1
+    rw [phiEta_one, phiEta_one, if_pos hp3, if_pos hp3] at e1
+    have : η' / η = ω ^ (E 0).val / ω ^ (E 1).val := by
+      rw [div_eq_div_iff hη (hne _)]; linear_combination e1
+    rw [this, div_pow, hpow, hpow, div_one]
+  · have e2 := key 2
+    rw [phiEta_two hp3, phiEta_two hp3] at e2
+    have : η' / η = ω ^ (E 0).val / ω ^ (E 2).val := by
+      rw [div_eq_div_iff hη (hne _)]; linear_combination e2
+    rw [this, div_pow, hpow, hpow, div_one]
 
 end Explicit
 
