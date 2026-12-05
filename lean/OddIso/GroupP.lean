@@ -70,7 +70,7 @@ variable (p : ℕ) [hp : Fact p.Prime]
 
 instance neZero_p : NeZero p := ⟨hp.out.ne_zero⟩
 
-instance neZero_pow_gammaP : NeZero (p ^ gammaP p) := ⟨pow_ne_zero _ hp.out.ne_zero⟩
+instance neZero_pow_gammaP [GammaP p] : NeZero (p ^ gammaP p) := ⟨pow_ne_zero _ hp.out.ne_zero⟩
 
 instance neZero_pow_tauP : NeZero (p ^ tauP p) := ⟨pow_ne_zero _ hp.out.ne_zero⟩
 
@@ -103,10 +103,9 @@ noncomputable def T (k : ℕ) : R p k := Ideal.Quotient.mk _ X
 /-- `Ã = R₅u ⊕ R₂y ⊕ R₃w`. -/
 abbrev At : Type := R p 5 × R p 2 × R p 3
 
-variable [GammaP p]
 
 /-- `C = ⟨a⟩ × ⟨s⟩ × ⟨t⟩ ≅ C_{p^γ} × C_p × C_{p^e}`. -/
-abbrev C : Type := Multiplicative (ZMod (p ^ gammaP p) × ZMod p × ZMod (p ^ tauP p))
+abbrev C [GammaP p] : Type := Multiplicative (ZMod (p ^ gammaP p) × ZMod p × ZMod (p ^ tauP p))
 
 /-! ### The action of `C` on `Ã` -/
 
@@ -226,6 +225,8 @@ theorem pow_eq_one_of_dvd' {M : Type*} [Monoid M] {x : M} {n m : ℕ} (hx : x ^ 
     (h : n ∣ m) : x ^ m = 1 := by
   obtain ⟨k, rfl⟩ := h
   rw [pow_mul, hx, one_pow]
+
+variable [GammaP p]
 
 theorem aEnd_pow_gammaP : aEnd p ^ (p ^ gammaP p) = 1 :=
   pow_eq_one_of_dvd' (aEnd_pow p) (dvd_pow_self p (gammaP_pos p).ne')

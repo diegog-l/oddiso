@@ -577,7 +577,8 @@ theorem zA_vA_mem_imC_sub (c : C p) (hc : (Multiplicative.toAdd c).2.1 ≠ 0) :
         rw [hw, T_pow_eq_smul, ← smul_of_eq p (by norm_num) h, sub_smul, one_smul, add_zero]
     refine ⟨q • z, q • (1 : R p 3), ?_⟩
     rw [e, hu, ← map_add]
-    rfl
+    congr 1
+    simp [g]
 
 theorem mul_ofA (x : P p) (δ : At p) : x * ofA p δ = ofA p (actEnd p x.right δ) * x := by
   refine SemidirectProduct.ext ?_ ?_

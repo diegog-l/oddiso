@@ -45,10 +45,9 @@ theorem isUnit_q (hpq : p ≠ q) : IsUnit (q : ZMod (p ^ gammaP p)) := by
 
 omit [Fact (p ≠ 2)] in
 theorem fOrd_pos (hpq : p ≠ q) : 0 < fOrd p q := by
-  have := (isUnit_q (p := p) hpq).unit.isOfFinOrder
   unfold fOrd
-  rw [← (isUnit_q (p := p) hpq).unit_spec, ← Units.coe_hom_apply]
-  exact orderOf_pos_iff.2 ((Units.isOfFinOrder _).map (Units.coeHom _)) |>.trans_le le_rfl
+  rw [← (isUnit_q (p := p) hpq).unit_spec, orderOf_units]
+  exact (isOfFinOrder_of_finite _).orderOf_pos
 
 omit [Fact (p ≠ 2)] in
 theorem card_kF (hpq : p ≠ q) : Nat.card (kF p q) = q ^ fOrd p q :=
@@ -58,7 +57,7 @@ omit [Fact (p ≠ 2)] in
 theorem pow_gammaP_dvd (hpq : p ≠ q) : p ^ gammaP p ∣ q ^ fOrd p q - 1 := by
   have h : (q : ZMod (p ^ gammaP p)) ^ fOrd p q = 1 := pow_orderOf_eq_one _
   have h1 : 1 ≤ q ^ fOrd p q := Nat.one_le_pow _ _ hq.out.pos
-  rw [← ZMod.natCast_zmod_eq_zero_iff_dvd, Nat.cast_sub h1, Nat.cast_pow, h, Nat.cast_one,
+  rw [← ZMod.natCast_eq_zero_iff, Nat.cast_sub h1, Nat.cast_pow, h, Nat.cast_one,
     sub_self]
 
 omit [Fact (p ≠ 2)] in
@@ -108,7 +107,7 @@ theorem fOrd_dvd_of_zeta_pow (hpq : p ≠ q) {d : ℕ} (h : zeta p q hpq ^ q ^ d
   have h3 : p ^ gammaP p ∣ q ^ d - 1 := (zeta_prim hpq).pow_eq_one_iff_dvd _ |>.1 h2
   unfold fOrd
   apply orderOf_dvd_of_pow_eq_one
-  rw [← ZMod.natCast_zmod_eq_zero_iff_dvd, Nat.cast_sub h1] at h3
+  rw [← ZMod.natCast_eq_zero_iff, Nat.cast_sub h1] at h3
   rw [← Nat.cast_pow]
   exact sub_eq_zero.1 (by simpa using h3)
 
@@ -128,9 +127,9 @@ omit [Fact (p ≠ 2)] in
 theorem adjoin_zeta_eq_top (hpq : p ≠ q) :
     IntermediateField.adjoin (ZMod q) {zeta p q hpq} = ⊤ := by
   set F := IntermediateField.adjoin (ZMod q) {zeta p q hpq} with hF
-  have hle : Module.finrank (ZMod q) F ≤ fOrd p q := by
-    rw [← finrank_kF hpq, ← IntermediateField.finrank_top']
-    exact IntermediateField.finrank_le_of_le_right le_top
+  have hle : Module.finrank (ZMod q) F ≤ fOrd p q :=
+    (IntermediateField.finrank_le_of_le_right le_top).trans_eq
+      (IntermediateField.finrank_top'.trans (finrank_kF hpq))
   have hge : fOrd p q ≤ Module.finrank (ZMod q) F := by
     have hpos : 0 < Module.finrank (ZMod q) F := Module.finrank_pos
     apply Nat.le_of_dvd hpos
@@ -143,8 +142,8 @@ theorem adjoin_zeta_eq_top (hpq : p ≠ q) :
     rw [hcard] at e
     exact congrArg Subtype.val e
   apply IntermediateField.eq_of_le_of_finrank_eq le_top
-  rw [IntermediateField.finrank_top', finrank_kF hpq]
-  omega
+  rw [IntermediateField.finrank_top']
+  exact (le_antisymm hle hge).trans (finrank_kF hpq).symm
 
 omit [Fact (p ≠ 2)] in
 /-- `k = 𝔽_q[ζ]`: every element of `k` is a polynomial in `ζ` over `𝔽_q`. -/
@@ -153,7 +152,7 @@ theorem exists_aeval_zeta (hpq : p ≠ q) (x : kF p q) :
   have hint : IsIntegral (ZMod q) (zeta p q hpq) := Algebra.IsIntegral.isIntegral _
   have hx : x ∈ (IntermediateField.adjoin (ZMod q) {zeta p q hpq}).toSubalgebra := by
     rw [adjoin_zeta_eq_top]; trivial
-  rw [IntermediateField.adjoin_simple_toSubalgebra_of_integral hint,
+  rw [IntermediateField.adjoin_simple_toSubalgebra_of_isAlgebraic hint.isAlgebraic,
     Algebra.adjoin_singleton_eq_range_aeval] at hx
   obtain ⟨g, hg⟩ := hx
   exact ⟨g, hg⟩
@@ -171,7 +170,9 @@ theorem exists_pow_q_of_minpoly (hpq : p ≠ q) {lam : kF p q}
   obtain ⟨n, hn⟩ :=
     (FiniteField.bijective_frobeniusAlgEquivOfAlgebraic_pow (ZMod q) (kF p q)).2 σ
   refine ⟨n.val, ?_⟩
-  rw [← hσ, ← hn, AlgEquiv.smul_def, AlgEquiv.coe_pow,
+  rw [← hσ, ← hn]
+  dsimp only
+  rw [AlgEquiv.smul_def, AlgEquiv.coe_pow,
     FiniteField.coe_frobeniusAlgEquivOfAlgebraic_iterate, ZMod.card]
 
 omit hp [GammaP p] [Fact (p ≠ 2)] in
@@ -179,7 +180,7 @@ theorem two_ne_zero_kF (n : ℕ) (hq2 : q ≠ 2) : (2 : GaloisField q n) ≠ 0 :
   have h : ((2 : ℕ) : GaloisField q n) ≠ 0 := by
     rw [Ne, CharP.cast_eq_zero_iff (GaloisField q n) q]
     intro hd
-    exact hq2 ((Nat.prime_dvd_prime_iff_eq hq.out Nat.prime_two).1 hd).symm
+    exact hq2 ((Nat.prime_dvd_prime_iff_eq hq.out Nat.prime_two).1 hd)
   exact_mod_cast h
 
 omit [GammaP p] [Fact (p ≠ 2)] in
@@ -192,21 +193,32 @@ omit hp [GammaP p] [Fact (p ≠ 2)] in
 /-- An element `x` of a field of characteristic `q` with `x ^ q = x` lies in `𝔽_q`. -/
 theorem mem_range_of_pow_q {K : Type} [Field K] [Algebra (ZMod q) K] {x : K} (hx : x ^ q = x) :
     ∃ d : ZMod q, algebraMap (ZMod q) K d = x := by
-  have hroot : x ∈ (Polynomial.X ^ q - Polynomial.X : Polynomial K).roots := by
-    rw [Polynomial.mem_roots (FiniteField.X_pow_card_sub_X_ne_zero K hq.out.one_lt)]
-    simp [hx]
-  have hmap : (Polynomial.X ^ q - Polynomial.X : Polynomial K) =
-      Polynomial.map (algebraMap (ZMod q) K)
-        ((Polynomial.X ^ q - Polynomial.X : Polynomial (ZMod q))) := by
-    simp [Polynomial.map_sub, Polynomial.map_pow, Polynomial.map_X]
-  have hsplit : (Polynomial.X ^ q - Polynomial.X : Polynomial (ZMod q)).Splits
-      (RingHom.id (ZMod q)) := by
-    have := FiniteField.splits_X_pow_card_sub_X (ZMod q)
-    rwa [ZMod.card] at this
-  have hsplit' := Polynomial.splits_of_splits_id (algebraMap (ZMod q) K) hsplit
-  rw [hmap, Polynomial.roots_map _ hsplit, Multiset.mem_map] at hroot
-  obtain ⟨d, -, hd⟩ := hroot
-  exact ⟨d, hd⟩
+  classical
+  by_contra hne
+  push_neg at hne
+  set P : Polynomial K := Polynomial.X ^ q - Polynomial.X
+  have hq1 : 1 < q := hq.out.one_lt
+  have hP0 : P ≠ 0 := Polynomial.X_pow_sub_X_ne_zero hq1
+  have hroot : ∀ y : K, y ^ q = y → y ∈ P.roots.toFinset := fun y hy => by
+    rw [Multiset.mem_toFinset, Polynomial.mem_roots hP0]
+    simp [P, hy]
+  let S : Finset K := insert x (Finset.univ.image (algebraMap (ZMod q) K))
+  have hS : S ⊆ P.roots.toFinset := by
+    intro y hy
+    rcases Finset.mem_insert.1 hy with rfl | hy
+    · exact hroot _ hx
+    · obtain ⟨d, -, rfl⟩ := Finset.mem_image.1 hy
+      exact hroot _ (by rw [← map_pow, ZMod.pow_card])
+  have hcard : S.card = q + 1 := by
+    rw [Finset.card_insert_of_notMem, Finset.card_image_of_injective _
+      (algebraMap (ZMod q) K).injective, Finset.card_univ, ZMod.card]
+    intro hmem
+    obtain ⟨d, -, hd⟩ := Finset.mem_image.1 hmem
+    exact hne d hd
+  have h1 := (Finset.card_le_card hS).trans ((Multiset.toFinset_card_le _).trans
+    (Polynomial.card_roots' P))
+  rw [hcard, Polynomial.natDegree_X_pow_sub_X hq1] at h1
+  omega
 
 omit hp [GammaP p] [Fact (p ≠ 2)] in
 theorem pow_q_eq_of_mem {K : Type} [Field K] [Algebra (ZMod q) K] (d : ZMod q) :
@@ -293,18 +305,20 @@ theorem not_dvd_p_mul {p q f j : ℕ} (hq2 : 2 ≤ q) (hp2 : p ^ 2 ∣ q ^ f - 1
     apply not_dvd_p_mul_aux hq2 hp2 (j := f - j) (by omega) (by omega)
     have hcop : Nat.Coprime (q ^ f - 1) (q ^ j) := by
       apply Nat.Coprime.pow_right
-      have hf : 0 < f := by omega
       have hqf : 1 ≤ q ^ f := Nat.one_le_pow _ _ (by omega)
-      rw [Nat.coprime_comm, Nat.Coprime, ← Nat.gcd_sub_self_right hqf]
-      · simp
+      have h1 : Nat.gcd (q ^ f - 1) q ∣ q ^ f :=
+        (Nat.gcd_dvd_right _ _).trans (dvd_pow_self q (by omega))
+      have h2 : Nat.gcd (q ^ f - 1) q ∣ q ^ f - 1 := Nat.gcd_dvd_left _ _
+      have h1' : Nat.gcd (q ^ f - 1) q ∣ q ^ f - 1 + 1 := by rwa [Nat.sub_add_cancel hqf]
+      exact Nat.dvd_one.mp ((Nat.dvd_add_right h2).mp h1')
     have hqj : 1 ≤ q ^ j := Nat.one_le_pow _ _ (by omega)
     have hqfj : 1 ≤ q ^ (f - j) := Nat.one_le_pow _ _ (by omega)
     have key : q ^ j * (p * (q ^ (f - j) - 1)) + p * (q ^ j - 1) = p * (q ^ f - 1) := by
       have e : q ^ j * q ^ (f - j) = q ^ f := by rw [← pow_add, Nat.add_sub_cancel' hjf.le]
       have hqf : q ^ j ≤ q ^ f := Nat.pow_le_pow_right (by omega) hjf.le
       zify [hqj, hqfj, hqf, Nat.one_le_pow f q (by omega)]
-      push_cast [← e]
-      ring
+      have e' : (q : ℤ) ^ j * (q : ℤ) ^ (f - j) = (q : ℤ) ^ f := by exact_mod_cast e
+      linear_combination (p : ℤ) * e'
     have h2 : q ^ f - 1 ∣ q ^ j * (p * (q ^ (f - j) - 1)) := by
       have h3 : q ^ f - 1 ∣ q ^ j * (p * (q ^ (f - j) - 1)) + p * (q ^ j - 1) := by
         rw [key]; exact dvd_mul_left _ _
