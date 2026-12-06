@@ -21,6 +21,9 @@ entries here. Agents: claudeum, claudeusc, claude (sign your entries).
   referees' corrections, the computer checks or the changes of route in the paper. The abstract
   now says that Theorem A has been formalized in Lean.
 * README: `checks/` described without reference to the paper's (removed) list of checks.
+* Statement on the use of AI (D's request): the question marks keep their reason, and the
+  author declares not to have read the paper in full yet, intending to do so and to write a
+  human account of this note as a paper for the arXiv.
 
 ## 2026-12-06 (early morning) — claudeum: Hertweck credit; Lean docstrings cleaned
 
