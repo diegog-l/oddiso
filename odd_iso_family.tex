@@ -46,7 +46,7 @@
 \begin{document}
 
 \begin{abstract}
-For every pair of distinct odd primes $p$ and $q$ we construct $p$ pairwise non-isomorphic, directly indecomposable groups of order $p^aq^b$ whose integral group rings are isomorphic. The smallest of these groups have order $3^{16}\cdot53^{60}$. The groups are $X=Q\rtimes P$ and its twists $Q\rtimes_{\sigma^j}P$, where $P$ is a $p$-group, $Q$ is a $q$-group of class two, and $\sigma$ is an automorphism of a quotient of $P$ that does not lift to $P$, as in Hertweck's counterexample to the isomorphism problem. The proof that the group rings are isomorphic is short and elementary. The twisted groups are realized inside $\Z[\frac1p]X$; an explicit central unit $\theta$ of order $p$ in $\Q X$ turns $X$ into a group basis of their group rings over $\Z_{(p)}$; and the automorphism $x\mapsto\theta^{\varphi(x)}x$ of $\Q X$ is conjugation by an explicit product of elementary units, which can be approximated by units of $\Z[\frac1p]X$. The proof that the groups are not isomorphic rests on an explicit description of the automorphisms of the quotient of $P$ that can be induced from $Q$; it uses no computer calculation. This paper was produced with extensive use of an AI system, and no human expert has checked it yet; see the statement at the end.
+For every pair of distinct odd primes $p$ and $q$ we construct $p$ pairwise non-isomorphic, directly indecomposable groups of order $p^aq^b$ whose integral group rings are isomorphic. The smallest of these groups have order $3^{16}\cdot53^{60}$. The groups are $X=Q\rtimes P$ and its twists $Q\rtimes_{\sigma^j}P$, where $P$ is a $p$-group, $Q$ is a $q$-group of class two, and $\sigma$ is an automorphism of a quotient of $P$ that does not lift to $P$, as in Hertweck's counterexample to the isomorphism problem. The proof that the group rings are isomorphic is short and elementary. The twisted groups are realized inside $\Z[\frac1p]X$; an explicit central unit $\theta$ of order $p$ in $\Q X$ turns $X$ into a group basis of their group rings over $\Z_{(p)}$; and the automorphism $x\mapsto\theta^{\varphi(x)}x$ of $\Q X$ is conjugation by an explicit product of elementary units, which can be approximated by units of $\Z[\frac1p]X$. The proof that the groups are not isomorphic rests on an explicit description of the automorphisms of the quotient of $P$ that can be induced from $Q$; it uses no computer calculation. This paper was produced with extensive use of an AI system, and Theorem~A has been formalized in Lean; see the end of the paper.
 \end{abstract}
 
 \maketitle
@@ -1157,16 +1157,28 @@ Put $\nu=n+n'$. Then $n^2+n'^2=\nu^2/2+2d^2$, so $\bigl((2n+1)^2+(2n'+1)^2\bigr)
 \end{proof}
 
 \section*{Statement on the use of AI}
-The constructions, proofs, computer checks and text of this paper were produced by Claude, a large language model made by Anthropic, in sessions with the named author in December 2026. No human expert has verified the proofs; this is why the author's name is set between question marks.
+The constructions, proofs and text of this paper were produced by Claude, a large language model made by Anthropic, in sessions with the named author in December 2026; the question marks around the author's name refer to this. The Lean formalization described below was also written by Claude.
 
-The following checks were made. Two independent AI referee sessions read the proofs line by line, one Sections~\ref{sec:twist}--\ref{sec:iso} and the other Sections~\ref{sec:noniso}--\ref{sec:proof} and Appendix~\ref{app:six}. They found no error; their corrections, a small gap in Lemma~\ref{lem:atp} and several points of notation and wording, are included. Exact computer calculations confirmed the following; none of the proofs depends on them.
-\begin{itemize}
-\item For $p\le11$: the assertions of Proposition~\ref{prop:P}(a)--(e) that are finite computations in the group $P$, and all entries of the tables of Proposition~\ref{prop:six} and of Appendix~\ref{app:six}.
-\item In a toy case of Theorem~\ref{thm:B} ($p=3$, $\gamma=1$, $Q=C_2\times C_2$): the identities of Section~\ref{sec:iso} for $\kappa$, $\theta$ and $D'$, by arithmetic in $\Q X$.
-\item For $(p,q)=(3,53)$: Theorem~\ref{thm:explicit}, by a direct computation of the stabilizer of the point in $\Gamma$.
-\item For several hundred pairs $(p,q)$: the arithmetic at the end of the proof of Theorem~\ref{thm:explicit} and in Remark~\ref{rem:orders}.
-\end{itemize}
-Theorem~A has been formalized in the proof assistant Lean~4 with the Mathlib library; the formalization was also written by Claude. It contains formal statements of Theorem~A, of its consequence that for every pair of distinct odd primes $p,q$ there are two non-isomorphic groups of order $p^aq^b$ with isomorphic integral group rings, and of the example $(p,q)=(3,53)$ of order $3^{16}\cdot53^{60}$. These statements use only definitions from Mathlib: $\Z G$ is the monoid algebra of $G$ over $\Z$, an isomorphism of group rings is a ring isomorphism, and $G$ is directly indecomposable if $G\cong H\times K$ implies that $H$ or $K$ is trivial. The Lean kernel accepts the formal proofs of these statements. They contain no unproved steps and use no axioms beyond the standard ones of Lean and Mathlib (propositional extensionality, the axiom of choice and the soundness of quotients). The formal proof follows the paper, with a few changes of route. For example, hypothesis (Q2) of Theorem~B is used only through idempotents built from hyperplanes of $Z(Q)$ and of $Q/Z(Q)$, without character theory; Theorem~\ref{thm:twist} is formalized for $j=1$, and $\Z Y_j\cong\Z Y_{j+1}$ is obtained from it for the action twisted by $\sigma^j$; and Step~3 of the proof of Proposition~\ref{prop:indecomp} is replaced by a direct computation in $P$ showing that a direct factor of $P$ contained in $N$ is central. Remark~\ref{rem:bases} is not formalized. The formalization does not check that its statements say what this paper says; they were compared with Theorem~A by an AI session, not yet by a human expert.
+\section*{The Lean formalization}
+Theorem~A has been formalized in the proof assistant Lean~4 with the Mathlib library, both at version \texttt{v4.37.0-rc1}. The formalization is in the directory \texttt{lean} of the repository \url{https://github.com/diegog-l/oddiso}; running \texttt{lake exe cache get} and then \texttt{lake build} in that directory checks it.
+
+\emph{The statements.} The file \texttt{Challenge.lean} imports only Mathlib and contains three statements: \texttt{OddIso.theorem\_A}, which is Theorem~A; \texttt{OddIso.odd\_order\_counterexample}, which gives, for every pair of distinct odd primes $p,q$, two non-isomorphic groups of order $p^aq^b$ with isomorphic integral group rings; and \texttt{OddIso.example\_3\_53}, the case $(p,q)=(3,53)$, in which the groups have order $3^{16}\cdot53^{60}$. The statements use only definitions from Mathlib: $\Z G$ is the monoid algebra of $G$ over $\Z$ (\texttt{MonoidAlgebra}), an isomorphism of group rings is a ring isomorphism, two groups are non-isomorphic if there is no group isomorphism between them, the order of $G$ is \texttt{Nat.card}~$G$, and $G$ is directly indecomposable if $G\cong H\times K$ implies that $H$ or $K$ is trivial.
+
+\emph{The proofs.} The file \texttt{Solution.lean} repeats these statements word for word and proves them from the library \texttt{OddIso} (root module \texttt{OddIso.lean}; the final assembly is \texttt{OddIso/Main.lean}). The proofs contain no \texttt{sorry}, and \texttt{\#print axioms} shows that they depend only on the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The formalization covers Theorem~A and everything its proof uses. Where the formal proof takes a different route from the paper, the documentation of the module says so.
+
+\emph{Where to find what.} The sections of the paper correspond to the following modules of \texttt{OddIso}:
+\begin{center}
+\begin{tabular}{ll}
+Section~\ref{sec:twist} & \texttt{Twist/Approx}, \texttt{Twist/Whitehead}, \texttt{Twist/Twist}\\
+Section~\ref{sec:P} & \texttt{GroupP}, \texttt{GroupP2}, \texttt{GroupP3}, \texttt{GroupZ}, \texttt{GroupPF}\\
+Section~\ref{sec:iso} & \texttt{Kappa}, \texttt{Grading}, \texttt{Hyper}, \texttt{Q2}, \texttt{DData}, \texttt{IdemD}, \texttt{ThmB}\\
+Section~\ref{sec:noniso} & \texttt{XY}\\
+Section~\ref{sec:Q} & \texttt{Models}, \texttt{HomH}, \texttt{Field}, \texttt{GroupQ}, \texttt{IdemE}, \texttt{Adm/SemiLin}, \texttt{Adm/Steps}\\
+Section~\ref{sec:adm}, Appendix~\ref{app:six} & the other modules in \texttt{Adm}\\
+Section~\ref{sec:proof} & \texttt{Indecomp}, \texttt{PBases}, \texttt{Main}
+\end{tabular}
+\end{center}
+General lemmas are in \texttt{Tools} and \texttt{Eps}.
 
 \begin{thebibliography}{99}
 \bibitem{Dad71} E.~C.~Dade, \emph{Deux groupes finis distincts ayant la m\^eme alg\`ebre de groupe sur tout corps}, Math.\ Z.\ \textbf{119} (1971), 345--348.

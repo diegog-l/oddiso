@@ -1,7 +1,8 @@
 # Infinite families of odd-order groups with isomorphic integral group rings
 
 * `odd_iso_family.tex`, `odd_iso_family.pdf` — the paper.
-* `checks/` — scripts for the computer checks mentioned in the paper.
+* `checks/` — scripts for exact computer checks of some finite computations in the paper
+  (the proofs do not use them).
 * `lean/` — a Lean 4 + Mathlib formalization of Theorem A of the paper (all proofs complete,
   no `sorry`), in the layout of the [Palomar registry](https://palomar-registry.org/how-to-submit)
   with project path `lean`:
@@ -13,7 +14,7 @@
   `docs/DEVELOPMENT_LOG.md` — what has been done and what is open.
 
 The paper and the formalization were produced with extensive use of an AI system (Claude); see
-the statement at the end of the paper.
+the statement on the use of AI and the guide to the formalization at the end of the paper.
 
 ## Building
 

@@ -18,8 +18,8 @@ repository root; the GitHub repository `diegog-l/oddiso` (branch `main`) is the 
   `Challenge.lean`, `Solution.lean`, `comparator.json`, `formalization.yaml` in `lean/`;
   licence (`LICENSE`, Apache-2.0) at the root. Submission needs a public repository and a full
   commit SHA (D's decision; the repository is private for now).
-* Statements in `lean/Challenge.lean` change only with D's typed OK. The current draft is
-  **awaiting D's OK**.
+* Statements in `lean/Challenge.lean` change only with D's typed OK. The current statements
+  have been checked by D (2026-12-06).
 * Do not edit the paper `odd_iso_family.tex` without asking D. In particular the paper says the
   result "has not been formalized": ask D before changing that. The paper must not cite or
   mention earlier versions of itself.

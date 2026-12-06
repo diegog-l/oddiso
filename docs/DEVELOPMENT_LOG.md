@@ -6,8 +6,21 @@ entries here. Agents: claudeum, claudeusc, claude (sign your entries).
 
 ## Open items
 
-* `Challenge.lean` statements: draft, **awaiting D's OK**.
 * Repository public + full commit SHA for the Palomar submission (D: private for now).
+
+## 2026-12-06 (morning) — claudeum: AI statement and Lean guide; statements checked
+
+* D: the statements have now been checked by a human ("they are now"), so every sentence saying
+  that no human has checked the paper or the statements is gone (abstract, statement on the use
+  of AI, `formalization.yaml`: review status `author-verified`). The `Challenge.lean` open item
+  is closed.
+* Paper: the end of the paper is now a short "Statement on the use of AI" (who produced what;
+  the question marks around the author's name refer to this) and a section "The Lean
+  formalization" (versions, repository, how to build, the three statements and how they are
+  modelled, `Solution.lean`, axioms, a section → module table). D: do not list the AI
+  referees' corrections, the computer checks or the changes of route in the paper. The abstract
+  now says that Theorem A has been formalized in Lean.
+* README: `checks/` described without reference to the paper's (removed) list of checks.
 
 ## 2026-12-06 (early morning) — claudeum: Hertweck credit; Lean docstrings cleaned
 

@@ -28,11 +28,11 @@ sources:
     location: "odd_iso_family.tex and odd_iso_family.pdf at the root of this repository (Theorem A)"
     relationship: "formalizes"
     note: >-
-      From the paper's statement on the use of AI: "The constructions, proofs, computer checks
-      and text of this paper were produced by Claude, a large language model made by
-      Anthropic, in sessions with the named author in December 2026. No human expert has
-      verified the proofs; this is why the author's name is set between question marks."
-      (The paper's byline is "¿Diego García-Lucas?".)
+      From the paper's statement on the use of AI: "The constructions, proofs and text of this
+      paper were produced by Claude, a large language model made by Anthropic, in sessions with
+      the named author in December 2026; the question marks around the author's name refer to
+      this. The Lean formalization described below was also written by Claude." (The paper's
+      byline is "¿Diego García-Lucas?".)
     license: "unknown"
     author_endorsement: "participated"
   - title: "A counterexample to the isomorphism problem for integral group rings"
@@ -72,19 +72,19 @@ related_formalizations: []
 
 status:
   scope: >-
-    Complete, pending the author's approval of the statements. The statements in
-    Challenge.lean (OddIso.theorem_A, OddIso.odd_order_counterexample and
-    OddIso.example_3_53) are a draft awaiting the author's approval; Solution.lean restates
-    them word for word and proves them from OddIso/Main.lean with no sorry and no axiom
-    beyond propext, Classical.choice and Quot.sound (#print axioms, 2026-12-06). See
-    docs/PLAN.md and docs/DEVELOPMENT_LOG.md.
+    Complete. The statements in Challenge.lean (OddIso.theorem_A,
+    OddIso.odd_order_counterexample and OddIso.example_3_53) have been checked against
+    Theorem A of the paper by the author; Solution.lean restates them word for word and
+    proves them from OddIso/Main.lean with no sorry and no axiom beyond propext,
+    Classical.choice and Quot.sound (#print axioms, 2026-12-06). See docs/PLAN.md and
+    docs/DEVELOPMENT_LOG.md.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
 
 review:
-  status: "unchecked"
-  notes: "Not yet reviewed by a human expert."
+  status: "author-verified"
+  notes: "The statements in Challenge.lean were checked against Theorem A of the paper by the author."
 
 automation:
   methods:

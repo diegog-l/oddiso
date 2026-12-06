@@ -1,6 +1,6 @@
 # Formalization plan
 
-Target: the statements of `lean/Challenge.lean` (draft of 2026-12-05, **to be confirmed by D**):
+Target: the statements of `lean/Challenge.lean` (checked by D on 2026-12-06):
 
 * `OddIso.theorem_A` — Theorem A of `odd_iso_family.tex`: for distinct odd primes `p`, `q`,
   with `e`, `γ = e + 1 + val_p(q-1)` and `f = ord_{p^γ}(q)`, there are `p` pairwise
@@ -61,7 +61,7 @@ called "old" below.
 | §8 Prop. 8.2 | direct indecomposability of `Q ⋊_τ P` | `Indecomp` (`indecomposable`) | done |
 | §8 Thm 8.1 | `Y_i ≇ Y_j`, `ℤY_i ≅ ℤY_j` | `PBases` (`group_bases_of`) | done |
 | Theorem A | assembly | `Main` (`Main.theorem_A`, `odd_order_counterexample`, `example_3_53`) | done |
-| Palomar | `OddIso.lean`, `Solution.lean`, `comparator.json`, `formalization.yaml` | `lean/` | done (statements await D's OK; repository to be made public) |
+| Palomar | `OddIso.lean`, `Solution.lean`, `comparator.json`, `formalization.yaml` | `lean/` | done (statements checked by D; repository to be made public) |
 
 Deviation (planned): (Q2) is used only through the idempotents `E_k`. Instead of primitive
 idempotents of `Z(ℚQ)` (character theory), the formalization takes the idempotents
