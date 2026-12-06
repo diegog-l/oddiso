@@ -23,7 +23,7 @@ A direct decomposition is recorded as a pair of commuting idempotent endomorphis
   `c(U₁, U₂) ≠ 0` forces `l₁ = l₂ ∈ {0, 1}`. If `U'₂ = 0`, then `π₂(Q) ≤ Z(Q) = Q'`, so
   `π₂(Q) = π₂(π₂(Q)) = 1`.
   This replaces the paper's appeal to the irreducibility of `U₁`, `U₂` by Schur's lemma for
-  endomorphisms (already formalized for Theorem 7.5).
+  endomorphisms (already formalized in `Adm/Schur.lean`).
 * **Step 2.** If `π₂(Q) = 1`, then `π₂(P) ≤ P` (a `p`-element commuting with `Q`) and
   `π₂(P) ≤ C_P(Q) = N`; restricting gives a direct factor of `P` inside `N`.
 * **Step 3** (`P` has no non-trivial direct factor inside `N`): the hypothesis `NoFactorInN p`,

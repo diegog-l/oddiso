@@ -5,7 +5,7 @@ public import OddIso.Adm.Inter
 @[expose] public section
 
 /-!
-# M5: monomial intertwiners for `ρ₁, ρ₂, ρ₃, ρ₄, ρ₆` (Proposition 5.4)
+# Monomial intertwiners for `ρ₁, ρ₂, ρ₃, ρ₄, ρ₆` (Proposition 7.3)
 
 `monoB w π` maps `δ_x ↦ w(x) δ_{π x}`. With `w = ω^W`, the criteria `monoB_inter_dU`,
 `monoB_inter_dV` reduce intertwining to an identity of exponents in `𝔽_p`, and

@@ -5,9 +5,9 @@ public import OddIso.GroupP3
 @[expose] public section
 
 /-!
-# Section 4.1: explicit models of the modules (Lemma 4.2, `lem:models`)
+# Subsection 6.2: explicit models of the modules (Lemma 6.2, `lem:models`)
 
-The modules `U` and `V_c` of Lemma 4.2 are monomial: `P` (through `P̄ = P/N`) permutes the
+The modules `U` and `V_c` of Lemma 6.2 are monomial: `P` (through `P̄ = P/N`) permutes the
 basis vectors up to scalars. We encode a vector by its coordinate function `ι → K`
 (`ι = 𝔽_p` for `U`, `ι = 𝔽_p²` for `V_c`), and the action by an explicit formula
 (`monoRep`), from three data:
@@ -201,7 +201,7 @@ def monoRepBar (hζ : ζ ^ p ^ gammaP p = 1) : Representation K (Pbar p) (ι →
 theorem monoRepBar_mk (hζ : ζ ^ p ^ gammaP p = 1) (g : P p) :
     monoRepBar D hζ (g : Pbar p) = monoRep D hζ g := rfl
 
-/-! ### The models `U` and `V_c` (Lemma 4.2) -/
+/-! ### The models `U` and `V_c` (Lemma 6.2) -/
 
 section Models
 
@@ -219,7 +219,7 @@ omit [Fact (p ≠ 2)] in
 theorem ell_apply (x : ZMod p × ZMod p) (a : ZMod p × ZMod p × ZMod p) :
     ell p x a = a.2.2 - x.2 * a.2.1 + (Bf p x.2 - x.1) * a.1 := rfl
 
-/-- The model `U` of Lemma 4.2(a), with `ā` acting as `ζ`: basis `(u_m)_{m ∈ 𝔽_p}`,
+/-- The model `U` of Lemma 6.2(a), with `ā` acting as `ζ`: basis `(u_m)_{m ∈ 𝔽_p}`,
 `u_m α = ω^{a₁ - m a₀} u_m`, `u_m s̄ = u_m`, `u_m t̄ = u_{m+1}`. -/
 def dU : MonoData p (ZMod p) where
   shift := AddMonoidHom.snd _ _
@@ -229,7 +229,7 @@ def dU : MonoData p (ZMod p) where
   compat x e a := by
     simp only [AddMonoidHom.mk'_apply, AddMonoidHom.coe_snd, eAct]; ring
 
-/-- The model `V_c[n]` of Lemma 4.2(b), with `ā` acting as `ζ^n`: basis `(e_{ij})`,
+/-- The model `V_c[n]` of Lemma 6.2(b), with `ā` acting as `ζ^n`: basis `(e_{ij})`,
 `e_{ij} α = ω^{c ℓ_{ij}(α)} e_{ij}`, `e_{ij} s̄ = e_{i+1,j}`, `e_{ij} t̄ = e_{i,j+1}`. -/
 def dV (c : ZMod p) (n : ℕ) : MonoData p (ZMod p × ZMod p) where
   shift := AddMonoidHom.id _
@@ -262,7 +262,7 @@ theorem monoCoef_mul_eq (hζ : ζ ^ p ^ gammaP p = 1) (D₁ : MonoData p ι₁) 
   simp only [monoCoef, hw, pow_val_add hw', hn, add_mul, pow_add]
   ring
 
-/-! ### The maps `π_φ` and `σ_Φ` (§4.2) -/
+/-! ### The maps `π_φ` and `σ_Φ` (Subsection 6.2) -/
 
 section Maps
 
@@ -356,7 +356,7 @@ theorem sigmaMap_self (h2 : (2 : K) ≠ 0) {Φ : ZMod p × ZMod p → K} (hΦ : 
 
 end Maps
 
-/-! ### Equivariance of `π_φ` and `σ_Φ` (the converse half of Lemma 4.3) -/
+/-! ### Equivariance of `π_φ` and `σ_Φ` (the converse half of Lemma 6.3) -/
 
 theorem Bf_succ (j : ZMod p) : Bf p (j + 1) = Bf p j + (j + 1) := by
   have h2 := two_ne_zero_zmod p

@@ -16,7 +16,7 @@ public import OddIso.GroupP3
   pairwise trivially is not formalized; it is not needed.) `Zi_sup`: any two distinct `Z_i`
   generate `Z`;
 * `sum_lines`: `Σ_i Σ_{n ∈ 𝔽_p} f(n · coZ i) = p f(0) + Σ_{c ∈ 𝔽_p²} f(c)`. In `ℚX` this gives
-  `Σ_i ε_{Z_i} = 1 + p ε_Z`, used for the idempotents of `κ` (Lemma 4.7).
+  `Σ_i ε_{Z_i} = 1 + p ε_Z`, used for the idempotents in the definition of `κ` (Subsection 4.1).
 -/
 
 noncomputable section

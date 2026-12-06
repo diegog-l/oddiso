@@ -11,8 +11,8 @@ public import OddIso.Eps
 * `psiP : P → 𝔽_p`, the exponent of `a` modulo `p` (`ψ(a) = 1`, `ψ(Ã) = ψ(s) = ψ(t) = 0`),
   `P1 = ker ψ`, and `psiBar` on `P̄`.
 * `Q2Data act`: the idempotents `E_0, …, E_{p-1}` of `ℚQ` used to build `θ` (paper,
-  §4, equation (E)). The paper takes `E_k` to be the sum of the primitive central idempotents
-  `≠ ε_Q` of grade `k`; any family with the properties below works for the proof of Theorem B
+  Subsection 4.2, equation (3), `eq:E`). The paper takes `E_k` to be the sum of the primitive
+  central idempotents `≠ ε_Q` of grade `k`; any family with the properties below works for the proof of Theorem B
   (`ThmB.lean`). For the explicit `Q` they are built from hyperplane idempotents
   (`IdemE.lean`).
 

@@ -5,7 +5,7 @@ public import OddIso.Adm.Bound
 @[expose] public section
 
 /-!
-# M5: explicit automorphisms of `PM` (Proposition 5.4, `prop:six`) and the peeling argument
+# Explicit automorphisms of `PM` (Proposition 7.3, `prop:six`) and the peeling argument
 
 All of these fix `ā`. In the coordinates `(n, a, (s, t))` of `PM`, with `z = ā^{p^{β-1}}`
 (`zEmb h` is the exponent of `z^h`):
@@ -17,9 +17,9 @@ All of these fix `ā`. In the coordinates `(n, a, (s, t))` of `PM`, with `z = ā
 * `f6 k` (`p ≥ 5`): `n ↦ n − zEmb (k s)`, `a ↦ a + k (t, tri t + s, C₃ t + t s)`
   (`ρ₆^k`: `s̄ ↦ s̄ w̄₁ z⁻¹`, `t̄ ↦ t̄ w̄₀`, for `k = 1`).
 
-`peel`: if `ρ` has the shape of Lemma 5.3, then composing `ρ` with
+`peel`: if `ρ` has the shape of Lemma 7.2, then composing `ρ` with
 `f5, f4, f6`, two inner automorphisms and `tw3, tw1, tw2` (with suitable exponents) gives the
-identity. This replaces the counting in Theorem 5.6(a).
+identity. This replaces the counting in Theorem 7.5(a) (`thm:Gamma1`).
 -/
 
 noncomputable section
@@ -273,7 +273,7 @@ section Peel
 variable {K : Type} [Field K] {ζ : K} (hζ : IsPrimitiveRoot ζ (p ^ gammaP p)) {ρ : PM p ≃* PM p}
 
 include hζ in
-/-- Every `ρ` with the shape of Lemma 5.3 becomes the identity after composing with explicit
+/-- Every `ρ` with the shape of Lemma 7.2 becomes the identity after composing with explicit
 automorphisms: `f5, f4, f6`, conjugation by `inE e` and `inA b`, then `tw3, tw1, tw2`. -/
 theorem peel (h : Shape ζ ρ) :
     ∃ (k5 k4 k6 : ZMod p) (hk6 : p = 3 → k6 = 0) (e : ZMod p × ZMod p)

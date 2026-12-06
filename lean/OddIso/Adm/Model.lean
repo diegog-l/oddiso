@@ -6,7 +6,7 @@ public import OddIso.XY
 @[expose] public section
 
 /-!
-# M5: a concrete model of `P̄`
+# A concrete model of `P̄`
 
 `P̄ = P/N ≅ ⟨ā⟩ × W₀` with `W₀ = A₀ ⋊ E`, `A₀ = R₃w̄ ≅ 𝔽_p³`, `E = ⟨s̄, t̄⟩ ≅ 𝔽_p²`.
 `PM p` is this group in coordinates `(n, a, e) ∈ ℤ/p^β × 𝔽_p³ × 𝔽_p²`, with the product of

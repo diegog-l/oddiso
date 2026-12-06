@@ -5,7 +5,7 @@ public import OddIso.Adm.InterF5
 @[expose] public section
 
 /-!
-# M5: Schur's lemma for the monomial modules
+# Schur's lemma for the monomial modules
 
 A `K`-linear endomorphism of a monomial module that commutes with `PM` is a scalar, provided the
 `A₀`-weights of the basis vectors are pairwise distinct and the shifts act transitively

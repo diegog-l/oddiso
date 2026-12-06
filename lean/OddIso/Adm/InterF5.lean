@@ -5,7 +5,7 @@ public import OddIso.Adm.InterFam
 @[expose] public section
 
 /-!
-# M5: intertwining data for `ρ₅^k = ν₃^k`
+# Intertwining data for `ρ₅^k = ν₃^k`
 
 `ρ₅^k` acts trivially on `U₁`. On `V_c` (`c = 1, 2`) the intertwiner is diagonal in the Fourier
 basis `ê_{n,j}`: `F ê_{n,j} = ω^{d_c(n)} ê_{n,j}` with `d_c(n) = k n (n - c) / (2c)`

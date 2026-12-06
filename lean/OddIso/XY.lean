@@ -6,30 +6,29 @@ public import OddIso.Tools
 @[expose] public section
 
 /-!
-# §4.3–4.4: the groups `X`, `Y`, `Ā`, and Theorem 4.9 (`thm:noniso`)
+# The groups `X`, `Y`, `Ā`, and non-isomorphism (Section 5 of the paper)
 
 Everything here is generic in the group `Q` and the action `act : P̄ →* Aut Q`. The only
 inputs about `Q` are:
 * `Q` is finite of order `q^b` for a prime `q ≠ p` (`hQ`);
 * `P̄` acts faithfully (`hfaith`), so `C_P(Q) = N`.
 
-M8 instantiates `Q = Q D` and `act = actQ D` (`GroupQ.lean`).
+The main theorem instantiates `Q = Q D` and `act = actQ D` (`GroupQ.lean`).
 
 Contents:
 * `XG = Q ⋊ P` (`P` acting through `P̄`), `YG = Q ⋊_σ P` (through `σ̄`), `XbarG = Q ⋊ P̄`;
 * `Abar`, the automorphisms of `P̄ ≅ (Q ⋊ P̄)/Q` induced by automorphisms of `Q ⋊ P̄`, and
-  `Admissible` (`def:adm`: `Ā = Inn(P̄)`);
-* `abar_iff`: Lemma 4.6 (`lem:Abar`), Step 1;
-* `Yτ_equiv_pullback`, `Y_equiv_pullback`: `Q ⋊_τ P ≅ H_τ`, so `Y ≅ H` (Lemma 4.7(d));
-* `hker₁`, `hker₂`: the kernel conditions in the proof of Theorem 4.9;
-* `thm_noniso_tau`, `thm_noniso`: Theorem 4.9, `X ≇ Q ⋊_τ P` for admissible pairs and `τ` not
-  induced by an automorphism of `P` preserving `N`; in particular `X ≇ Y` (`τ = σ`).
-
-The proofs follow `diegog-l/odd-iso-lean` (`Proof/S4Noniso.lean`, `Proof/S4Comp45.lean`),
-with `3`, `53` replaced by `p`, `q`.
+  `Admissible` (Definition 5.2, `def:adm`: `Ā = Inn(P̄)`);
+* `abar_iff`: Lemma 5.5 (`lem:induced`);
+* `Yτ_equiv_pullback`, `Y_equiv_pullback`: `Q ⋊_τ P ≅ H_τ`, the twisted pullback of
+  `hertweck_16_14`; so `Y ≅ H`;
+* `hker₁`, `hker₂`: the kernel conditions of `hertweck_16_14`;
+* `thm_noniso_tau`, `thm_noniso`: Proposition 5.1 (`prop:crit`) for `X` and `Q ⋊_τ P`:
+  `X ≇ Q ⋊_τ P` for admissible pairs and `τ` not induced by an automorphism of `P` preserving
+  `N`; in particular `X ≇ Y` (`τ = σ`; Corollary 5.3, `cor:noniso`).
 
 `Y` here is the abstract group `Q ⋊_σ P`; the unit group `⟨Q, S, d⟩ ≤ (ℚX)ˣ` of the paper
-and the isomorphism with it (Lemma 4.7(a), (b), (d)) are in `Kappa.lean`.
+and the isomorphism with it (Lemmas 4.3 and 4.4) are in `Kappa.lean`.
 
 Conventions. Lean's `P` is the opposite of the paper's group (`GroupP.lean`), and the paper's
 right action `x ↦ x^g` of `P̄` on `Q` becomes the left action `act g`. Lean's
@@ -92,7 +91,8 @@ variable (p : ℕ) [hp : Fact p.Prime] [GammaP p] [Fact (p ≠ 2)] {Qg : Type} [
 /-- `X = Q ⋊ P`, with `P` acting through `P̄`. -/
 abbrev XG : Type := SemidirectProduct Qg (P p) (act.comp (QuotientGroup.mk' (N p)))
 
-/-- `Y = Q ⋊_σ P`: `x ∈ P` acts on `Q` as `σ(x̄)`. By Lemma 4.7(d) this is the paper's `Y`. -/
+/-- `Y = Q ⋊_σ P`: `x ∈ P` acts on `Q` as `σ(x̄)`. By Lemma 4.4 it is isomorphic
+to the paper's `Y_1`. -/
 abbrev YG : Type :=
   SemidirectProduct Qg (P p) ((act.comp (sigmaBar p).toMonoidHom).comp (QuotientGroup.mk' (N p)))
 
@@ -104,7 +104,8 @@ def Abar : Set (Pbar p ≃* Pbar p) :=
   {ρ | ∃ β : XbarG p act ≃* XbarG p act, ∀ x : XbarG p act,
       SemidirectProduct.rightHom (β x) = ρ (SemidirectProduct.rightHom x)}
 
-/-- `def:adm`: the pair is admissible if `Ā = Inn(P̄)`. (`Inn(P̄) ⊆ Ā` always holds.) -/
+/-- Definition 5.2 (`def:adm`): the pair is admissible if `Ā = Inn(P̄)`.
+(`Inn(P̄) ⊆ Ā` always holds.) -/
 def Admissible : Prop := ∀ ρ ∈ Abar p act, ∃ g : Pbar p, ρ = MulAut.conj g
 
 theorem card_XG : Nat.card (XG p act) = Nat.card Qg * p ^ (11 + tauP p + gammaP p) := by
@@ -223,8 +224,7 @@ theorem e_compat₂ (y : XG p act ⧸ N₂ p act) :
 def στ' (τ : Pbar p ≃* Pbar p) : (XG p act ⧸ (N₁ p act ⊔ N₂ p act)) ≃* (XG p act ⧸ (N₁ p act ⊔ N₂ p act)) :=
   (e₀ p act).trans (τ.trans (e₀ p act).symm)
 
-/-- `Q ⋊_τ P` is the twisted pullback along `τ` (Lemma 4.7(d) for `τ`;
-`Y_equiv_pullback` is the case `τ = σ`). -/
+/-- `Q ⋊_τ P` is the twisted pullback along `τ` (`Y_equiv_pullback` is the case `τ = σ`). -/
 theorem Yτ_equiv_pullback (τ : Pbar p ≃* Pbar p) :
     Nonempty (XG p (act.comp τ.toMonoidHom) ≃*
       twistedPullback (N₁ p act) (N₂ p act) (στ' p act τ)) := by
@@ -271,12 +271,12 @@ theorem Yτ_equiv_pullback (τ : Pbar p ≃* Pbar p) :
       exact SemidirectProduct.ext rfl hr.symm
   exact ⟨MulEquiv.ofBijective F ⟨hinj, hsurj⟩⟩
 
-/-- Lemma 4.7(d) (with Hertweck's Remark 16.15(2)): `Y ≅ H`, the twisted pullback. -/
+/-- `Y ≅ H`, the twisted pullback (Hertweck's Remark 16.15(2)). -/
 theorem Y_equiv_pullback :
     Nonempty (YG p act ≃* twistedPullback (N₁ p act) (N₂ p act) (στ' p act (sigmaBar p))) :=
   Yτ_equiv_pullback p act (sigmaBar p)
 
-/-! ### Kernels of surjections (proof of Theorem 4.9) -/
+/-! ### Kernels of surjections (for `hertweck_16_14`) -/
 
 variable {q b : ℕ} [hq : Fact q.Prime] [Finite Qg]
 
@@ -393,7 +393,7 @@ theorem hker₂ (hQ : Nat.card Qg = q ^ b) (hpq : p ≠ q) (hfaith : Function.In
     exact SemidirectProduct.inl_injective h2
   exact Subgroup.eq_of_le_of_card_ge hLN (by rw [hLcard])
 
-/-! ### Lemma 4.6, Step 1 -/
+/-! ### Lemma 5.5 (`lem:induced`) -/
 
 /-- An automorphism `β` of `Q ⋊ P̄` over `ρ` can be composed with conjugation by an element
 of `Q` so that it maps `P̄` onto itself (`β(P̄)` and `P̄` are Sylow `p`-subgroups). -/
@@ -455,7 +455,7 @@ theorem abar_normalise (hQ : Nat.card Qg = q ^ b) (hpq : p ≠ q) (ρ : Pbar p �
     rwa [SemidirectProduct.rightHom_inr, hr, SemidirectProduct.rightHom_inr] at this
   rw [← hh, this]
 
-/-- Lemma 4.6 (`lem:Abar`), Step 1: `ρ ∈ Ā` iff some `α ∈ Aut(Q)` satisfies
+/-- Lemma 5.5 (`lem:induced`): `ρ ∈ Ā` iff some `α ∈ Aut(Q)` satisfies
 `α(g · x) = ρ(g) · α(x)`. -/
 theorem abar_iff (hQ : Nat.card Qg = q ^ b) (hpq : p ≠ q) (ρ : Pbar p ≃* Pbar p) :
     ρ ∈ Abar p act ↔
@@ -501,10 +501,10 @@ theorem abar_iff (hQ : Nat.card Qg = q ^ b) (hpq : p ≠ q) (ρ : Pbar p ≃* Pb
       (by ext <;> simp [F, G]) (by ext <;> simp [F, G])
     exact ⟨β, fun x => SemidirectProduct.map_right α.toMonoidHom ρ.toMonoidHom h₁ x⟩
 
-/-! ### Theorem 4.9 -/
+/-! ### Non-isomorphism (Proposition 5.1, Corollary 5.3) -/
 
-/-- Theorem 4.9 with `σ` replaced by any `τ` not induced by an automorphism of `P` preserving
-`N`: if the pair is admissible, then `X ≇ Q ⋊_τ P`. -/
+/-- Proposition 5.1 (`prop:crit`) for `X` and `Q ⋊_τ P`, with `τ` not induced by an
+automorphism of `P` preserving `N`: if the pair is admissible, then `X ≇ Q ⋊_τ P`. -/
 theorem thm_noniso_tau (τ : Pbar p ≃* Pbar p) (hQ : Nat.card Qg = q ^ b) (hpq : p ≠ q)
     (hfaith : Function.Injective act) (hadm : Admissible p act)
     (hτ : ¬ ∃ β : P p ≃* P p, (N p).map β.toMonoidHom = N p ∧
@@ -561,7 +561,7 @@ theorem thm_noniso_tau (τ : Pbar p ≃* Pbar p) (hQ : Nat.card Qg = q ^ b) (hpq
       QuotientGroup.mk_inv, h3]
   exact hτ ⟨β, hβN, hβτ⟩
 
-/-- Theorem 4.9 (`thm:noniso`): if the pair is admissible, then `X ≇ Y`. -/
+/-- Corollary 5.3 (`cor:noniso`) for `j = 0, 1`: if the pair is admissible, then `X ≇ Y`. -/
 theorem thm_noniso (hQ : Nat.card Qg = q ^ b) (hpq : p ≠ q) (hfaith : Function.Injective act)
     (hadm : Admissible p act) : IsEmpty (XG p act ≃* YG p act) :=
   thm_noniso_tau p act (sigmaBar p) hQ hpq hfaith hadm (prop_P_e p)

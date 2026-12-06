@@ -15,7 +15,7 @@ public import OddIso.DData
 # Lemma 4.6 (`lem:D`): the idempotents `D_i`
 
 Construction of `XY.dData : XY.DData p act` (for every `Q` and every action `act`), following
-§4.5 of the paper.
+Subsection 4.3 of the paper.
 
 * `M₁ = R₅u` and `M₂ = R₅u ⊕ R₃w` are `C`-stable `𝔽_p`-subspaces of `Ã` (`IdemD.M₁`,
   `IdemD.M₂`), embedded in `X` by `δ ↦ ofA δ` (`IdemD.iota`, injective). For `x ∈ P`,

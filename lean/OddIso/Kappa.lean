@@ -6,27 +6,26 @@ public import OddIso.GroupZ
 @[expose] public section
 
 /-!
-# §4.4: `κ`, `d`, Lemma 4.7(a), (b), (d), and `⟨Q, S, d⟩ ≅ Y`
+# Subsection 4.1: `κ`, `d`, Lemma 4.3 (`lem:kappa`), and `⟨Q, S, d⟩ ≅ Y` (Lemma 4.4)
 
 Generic in `Q` and the action `act` (as `XY.lean`).
 
 * the idempotents `ε_{Z_i}`, `ε_Z`, `f_i = ε_{Z_i} - ε_Z` of `ℚX`; `ε_{Z₀}` and the `p`
   idempotents `f_i` (`i ≠ 0`) are orthogonal with sum `1` (`idem_sum`, from `sum_lines`);
-* `κ = ε_{Z₀} + Σ_{i ≠ 0} f_i n_i` and Lemma 4.7(a) (`lem_Y_a`):
+* `κ = ε_{Z₀} + Σ_{i ≠ 0} f_i n_i` and Lemma 4.3 (`lem_Y_a`):
   `κ^p = 1`, `aug κ = 1`, `κ` commutes with `Q` and `s`, `κ⁻¹ x κ = v x v⁻¹`;
 * `yHom : Y = Q ⋊_σ P → (ℚX)ˣ`, injective (`yHom_injective`) with range
   `Yunits = ⟨Q, S, d⟩`, `d = κ s` (`yHom_range`); hence `Yunits ≅ Y` (`Yunits_equiv`).
 
-Route (as in `diegog-l/odd-iso-lean`, `Proof/S4Kappa.lean`, `Proof/S4Y.lean`): put
+Route: put
 `ζ₀ = vκ`. It commutes with `P` and `ζ₀^p = 1`, so `x ↦ ζ₀^{φ(x)} x` is a homomorphism
 `P → (ℚX)ˣ`; conjugation by it acts on `Q` as `σ(x̄)`. This gives `yHom` by the universal
 property of `Q ⋊_σ P`, and `yHom (v⁻¹ s) = κ s = d`.
 
-Lemma 4.7(b) is implicit in `Yunits_equiv` (`d` is the image of `v⁻¹s`). Lemma 4.7(c) is
-**not** proved here. The old formalization proved the parts it needs later, and they are
-M6/M7 obligations: the `ℚ`-linear independence of `Yunits` (old `S5PropPhi`,
-`Yunits_linearIndependent`) and the `ℓ`-local integrality of `κ` (old `S6Global`, where
-`9 • κ ∈ ℤX` becomes `p² • κ ∈ ℤX`).
+Lemma 4.4 (`lem:Yj`) for `j = 1` is `Yunits_equiv`; as in its proof, `d` is the image of
+`v⁻¹s`. That `⟨Q, S, d⟩` is a group basis of `ℤ[1/p]X` (Lemma 2.5(a), applied after Lemma 4.3)
+is not proved here: `ThmB.lean` identifies `Yunits` with the group `Y` of the twisting
+principle (`Twist/Twist.lean`, `Y_eq_Yunits`), which is a group basis of `ℤ[1/p]X`.
 
 Conventions: see `XY.lean`. All formulas here are stated and checked in Lean's convention.
 -/
@@ -236,7 +235,7 @@ theorem fi_idem (i : Option (ZMod p)) : fi p act i * fi p act i = fi p act i := 
   simp only [fi, sub_mul, mul_sub, epsZi_idem, epsZi_mul_epsZ, epsZ_mul_epsZi, epsZ_idem]
   abel
 
-/-! ### Lemma 4.7(a) -/
+/-! ### Lemma 4.3 -/
 
 omit [Finite Qg] in
 /-- `n ∈ N` commutes with `Q` in `X`. -/
@@ -304,7 +303,7 @@ theorem kpow_eps (k : ℕ) : kappa p act ^ k * epsZi p act (some 0) = epsZi p ac
   | zero => rw [pow_zero, one_mul]
   | succ k ih => rw [pow_succ (kappa p act) k, mul_assoc, kappa_mul_eps0, ih]
 
-/-- Lemma 4.7(a) (`lem:Y`). -/
+/-- Lemma 4.3 (`lem:kappa`). -/
 theorem lem_Y_a :
     kappa p act ^ p = 1 ∧ augX p act (kappa p act) = 1 ∧
     (∀ q : Qg, kappa p act * ofX (SemidirectProduct.inl q) =
@@ -662,7 +661,7 @@ theorem yHom_range : (yHom p act).range = Yunits p act := by
     · rw [Set.mem_singleton_iff] at hu
       exact ⟨SemidirectProduct.inr ((v p)⁻¹ * s p), (hyr _).trans hu.symm⟩
 
-/-- Lemma 4.7(d) (with (b) implicit): `⟨Q, S, d⟩ ≅ Y`. -/
+/-- Lemma 4.4 (`lem:Yj`) for `j = 1`: `⟨Q, S, d⟩ ≅ Y`. -/
 theorem Yunits_equiv : Nonempty (Yunits p act ≃* YG p act) :=
   ⟨((MonoidHom.ofInjective (yHom_injective p act)).trans
     (MulEquiv.subgroupCongr (yHom_range p act))).symm⟩

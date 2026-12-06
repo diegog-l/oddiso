@@ -8,15 +8,12 @@ public import Mathlib
 # Section 3 of the paper: the `p`-group `P` (core definitions)
 
 Construction 3.1 (`con:P`) for an odd prime `p`: `R_k = 𝔽_p[T]/(T^k)`,
-`Ã = R₅u ⊕ R₂y ⊕ R₃w`, `C = ⟨a⟩ × ⟨s⟩ × ⟨t⟩` with `|a| = p^β`, `|s| = p`, `|t| = p^τ`, and
-`P = Ã ⋊ C`, of order `p^(10 + 2β)`. Here `β = 3`, `τ = 2` if `p = 3` and `β = 2`, `τ = 1`
-if `p ≥ 5` (`gammaP`, `tauP`).
+`Ã = R₅u ⊕ R₂y ⊕ R₃w`, `C = ⟨a⟩ × ⟨s⟩ × ⟨t⟩` with `|a| = p^γ`, `|s| = p`, `|t| = p^e`, and
+`P = Ã ⋊ C`, of order `p^(11 + e + γ)`. Here `e = 2` if `p = 3` and `e = 1` if `p ≥ 5`
+(`tauP`), and `γ > e` is the class parameter `gammaP p`. The index set
+`I = {0, ∞} ∪ 𝔽_p^×` is encoded as `Option (ZMod p)` (`none = ∞`).
 
-Ported from `odd-iso-lean` `OddIso/GroupP.lean` (the case `p = 3`), lines 1–519, with
-`ZMod 3 → ZMod p`, `27 → p^β`, `9 → p^τ`, `t³ → t^p`, and the index set
-`I = {0, ∞} ∪ 𝔽_p^×` encoded as `Option (ZMod p)` (`none = ∞`).
-
-Encoding (as in the old file):
+Encoding:
 * `Ã` is the additive group `R 5 × R 2 × R 3`, so `u = (1,0,0)`, `y = (0,1,0)`, `w = (0,0,1)`;
 * `C` is `Multiplicative (ZMod (p^β) × ZMod p × ZMod (p^τ))`, coordinates `(a, s, t)`;
 * `P` is Mathlib's `SemidirectProduct` with a *left* action. The paper uses a *right* action

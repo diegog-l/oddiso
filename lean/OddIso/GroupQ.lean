@@ -5,10 +5,10 @@ public import OddIso.Models
 @[expose] public section
 
 /-!
-# Section 4.2: the `q`-group `Q` (Construction 4.4, Lemma 4.5(a))
+# Subsection 6.3: the `q`-group `Q` (Construction 6.4, Lemma 6.5(a))
 
 * `Heis c`: the generic class-two group `U × M` with `(u,x)(u',x') = (u+u', x+x'+½c(u,u'))`
-  for an alternating bilinear `c` (from the old `GroupQBase`/`S4Heis`, unchanged).
+  for an alternating bilinear `c`.
 * `QParams`: the data `ζ`, `φ`, `Φ` (with `Φ` odd) over a field `K`.
 * `cQ`: the commutator map. We take `M = T₁ ⊕ T₂` directly, and
   `c((u₁,u₂),(u₁',u₂')) = (π_φ(u₁,u₂') - π_φ(u₁',u₂), σ_Φ(u₂,u₂'))`.
@@ -16,7 +16,7 @@ public import OddIso.Models
   `∧²U/𝓡 ≅ T₁ ⊕ T₂` induced by `(π₁, π₂)`: `𝓡 = ∧²U₁ ⊕ ker π₁ ⊕ ker π₂`, and `π₁`, `π₂` are
   onto.
 * `actQ`: the action of `P̄` on `Q`, `(u, x)^g = (ug, xg)`.
-* Lemma 4.5(a): `|Q| = q^(2p + 6p²)`, `x^q = 1`, `Z(Q) = Q' = M` (if `φ ≠ 0`, `Φ ≠ 0`; for
+* Lemma 6.5(a): `|Q| = q^(2p + 6p²)`, `x^q = 1`, `Z(Q) = Q' = M` (if `φ ≠ 0`, `Φ ≠ 0`; for
   `φ = 0` or `Φ = 0`, `Q D` is not the paper's `Q`).
 -/
 
@@ -299,7 +299,7 @@ def actQ : Pbar p →* MulAut (Q D) where
 
 theorem actQ_apply (g : Pbar p) (q : Q D) : actQ D g q = ⟨rhoU D g q.u, rhoM D g q.x⟩ := rfl
 
-/-! ### Lemma 4.5(a): order and exponent -/
+/-! ### Lemma 6.5(a): order and exponent -/
 
 omit [Fact (p ≠ 2)] in
 theorem card_Q {q f : ℕ} (hK : Nat.card K = q ^ f) :
@@ -316,7 +316,7 @@ theorem pow_char_Q {q : ℕ} [CharP K q] (x : Q D) : x ^ q = 1 := by
     rw [← Nat.cast_smul_eq_nsmul K, CharP.cast_eq_zero K q, zero_smul]
   exact Heis.ext (hq x.u) (hq x.x)
 
-/-! ### Lemma 4.5(a): `Z(Q) = Q' = M` -/
+/-! ### Lemma 6.5(a): `Z(Q) = Q' = M` -/
 
 section Single
 
@@ -481,17 +481,17 @@ theorem cQ_span (hφ : ∃ x, D.φ x ≠ 0) (hΦ : ∃ ab, D.Φ ab ≠ 0) :
     (S.sum_mem fun y _ => S.smul_mem _ (h2 y))
 
 omit [Fact (p ≠ 2)] in
-/-- Lemma 4.5(a): `Z(Q) = M`. -/
+/-- Lemma 6.5(a): `Z(Q) = M`. -/
 theorem center_Q (hφ : ∃ x, D.φ x ≠ 0) :
     (Subgroup.center (Q D) : Set (Q D)) = {x | x.u = 0} :=
   Heis.center_eq D.h2 (cQ_radical D hφ)
 
-/-- Lemma 4.5(a): `Q' = M`. -/
+/-- Lemma 6.5(a): `Q' = M`. -/
 theorem commutator_Q (hφ : ∃ x, D.φ x ≠ 0) (hΦ : ∃ ab, D.Φ ab ≠ 0) :
     ((commutator (Q D) : Subgroup (Q D)) : Set (Q D)) = {x | x.u = 0} :=
   Heis.commutator_eq_set D.h2 (cQ_span D hφ hΦ)
 
-/-! ### Lemma 4.5(b): faithfulness, and the action of `z = ā^(p^(β-1))` -/
+/-! ### Lemma 6.5(b): faithfulness; the action of `z = ā^(p^(β-1))` (Subsection 7.2) -/
 
 section Faithful
 
@@ -551,7 +551,7 @@ theorem shift_eq_zero (hζ : IsPrimitiveRoot ζ (p ^ gammaP p)) (Dm : MonoData p
     Pi.single_eq_of_ne hne] at h
   exact monoCoef_ne_zero hζ Dm x _ h
 
-/-- Lemma 4.5(b), on `P`: if `x ∈ P` acts trivially on `U₁` and on `U₂`, then `x ∈ N`. -/
+/-- Lemma 6.5(b), on `P`: if `x ∈ P` acts trivially on `U₁` and on `U₂`, then `x ∈ N`. -/
 theorem mem_N_of_trivial (hζ : IsPrimitiveRoot ζ (p ^ gammaP p)) {x : P p}
     (hU : monoRep (dU p) hζ.pow_eq_one x = 1) (hV : monoRep (dV p 1 1) hζ.pow_eq_one x = 1) :
     x ∈ N p := by
@@ -589,7 +589,7 @@ theorem mem_N_of_trivial (hζ : IsPrimitiveRoot ζ (p ^ gammaP p)) {x : P p}
   refine ⟨?_, hA, congrArg Prod.fst hδ, congrArg Prod.snd hδ⟩
   exact congrArg Multiplicative.ofAdd (wco_eq_zero ha)
 
-/-- Lemma 4.5(b): `P̄` acts faithfully on `U`. -/
+/-- Lemma 6.5(b): `P̄` acts faithfully on `U`. -/
 theorem rhoU_injective (hζ : IsPrimitiveRoot D.ζ (p ^ gammaP p)) {g : Pbar p}
     (hg : rhoU D g = 1) : g = 1 := by
   induction g using QuotientGroup.induction_on with
@@ -605,7 +605,7 @@ theorem rhoU_injective (hζ : IsPrimitiveRoot D.ζ (p ^ gammaP p)) {g : Pbar p}
     simpa [rhoU, repProd_apply, monoRepBar_mk] using this
   exact mem_N_of_trivial hζ h1 h2
 
-/-- Lemma 4.5(b): `P̄` acts faithfully on `Q`. -/
+/-- Lemma 6.5(b): `P̄` acts faithfully on `Q`. -/
 theorem actQ_injective (hζ : IsPrimitiveRoot D.ζ (p ^ gammaP p)) :
     Function.Injective (actQ D) := by
   rw [injective_iff_map_eq_one]
@@ -645,7 +645,7 @@ def zbar : Pbar p := (a p : Pbar p) ^ p ^ (gammaP p - 1)
 theorem zbar_eq : (zbar (p := p)) = ((a p ^ p ^ (gammaP p - 1) : P p) : Pbar p) := by
   rw [zbar, QuotientGroup.mk_pow]
 
-/-- Lemma 4.5(b): `z` acts on `U` as `ω`. -/
+/-- `z` acts on `U` as `ω` (paper, start of Subsection 7.2). -/
 theorem rhoU_zbar (u : UQ p K) : rhoU D (zbar (p := p)) u = omg p D.ζ • u := by
   rw [zbar_eq]
   refine Prod.ext ?_ ?_
@@ -654,7 +654,7 @@ theorem rhoU_zbar (u : UQ p K) : rhoU D (zbar (p := p)) u = omg p D.ζ • u := 
   · show monoRep (dV p 1 1) D.hζ (a p ^ p ^ (gammaP p - 1)) u.2 = _
     rw [monoRep_a_pow, show (dV p 1 1).n = 1 from rfl, pow_one]; rfl
 
-/-- Lemma 4.5(b): `z` acts on `M` as `ω²`. -/
+/-- `z` acts on `M` as `ω²` (paper, start of Subsection 7.2). -/
 theorem rhoM_zbar (x : MQ p K) : rhoM D (zbar (p := p)) x = omg p D.ζ ^ 2 • x := by
   rw [zbar_eq]
   have e : (D.ζ ^ 2) ^ p ^ (gammaP p - 1) = omg p D.ζ ^ 2 := by

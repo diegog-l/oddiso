@@ -5,7 +5,7 @@ public import OddIso.Adm.InterMono
 @[expose] public section
 
 /-!
-# M5: intertwining data for `ρ₁^k, ρ₂^k, ρ₃^k, ρ₄^k, ρ₆^k`
+# Intertwining data for `ρ₁^k, ρ₂^k, ρ₃^k, ρ₄^k, ρ₆^k`
 
 See the table in `InterMono`. `interMono` assembles the data from the criteria; the families
 are `interTw1`, `interTw2`, `interTw3`, `interF4`, `interF6`.

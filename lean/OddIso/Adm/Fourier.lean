@@ -5,7 +5,7 @@ public import OddIso.Adm.Families
 @[expose] public section
 
 /-!
-# M5: the Fourier transform in the first coordinate
+# The Fourier transform in the first coordinate
 
 For `ω` a primitive `p`-th root of unity in `K` (with `p ≠ 0` in `K`) and
 `f : 𝔽_p × 𝔽_p → K`:

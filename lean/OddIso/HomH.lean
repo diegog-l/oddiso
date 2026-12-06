@@ -5,15 +5,15 @@ public import OddIso.GroupQ
 @[expose] public section
 
 /-!
-# Lemma 4.3 (`lem:H`): the multiplicity spaces `H₁`, `H₂`
+# Lemma 6.3 (`lem:H`): the multiplicity spaces `H₁`, `H₂`
 
 * `H1_classify`: every `P`-equivariant bilinear map `U₁ × U₂ → T₁` is `π_φ` for some
   `φ : 𝔽_p → k` (`φ(x) = B(u_x, e_{00})_{(x, -1)}`); `φ` is unique (`piMap_inj`).
 * `H2_classify`: every `P`-equivariant alternating bilinear map `U₂ × U₂ → T₂` is `σ_Φ` for an
   odd `Φ`; `Φ` is unique (`sigmaMap_inj`).
 
-Not formalized (Reviews E, F of M3; M5 turned out not to need them, it uses Schur's lemma for
-the monomial modules, `Adm/Schur`): absolute irreducibility of `U`, `V_c`; the
+Not formalized (not needed: the admissibility proof uses Schur's lemma for the monomial
+modules, `Adm/Schur`): absolute irreducibility of `U`, `V_c`; the
 decompositions `U₁ ⊗ U₂ ≅ T₁^p`, `∧²U₂ ≅ T₂^((p²-1)/2)` (only their consequence, the
 classification of `H₁`, `H₂`, is proved; the converse halves are `piMap_equivariant`,
 `sigmaMap_equivariant`). Equivariance is under `P`; it is the same as under `P̄` because the
@@ -137,7 +137,7 @@ theorem B_shift (hζ : ζ ^ p ^ gammaP p = 1)
 
 end Generic
 
-/-! ### Lemma 4.3: `H₁ = {π_φ}` -/
+/-! ### Lemma 6.3: `H₁ = {π_φ}` -/
 
 section H1
 
@@ -155,7 +155,7 @@ theorem Bf_sub_one (j : ZMod p) : Bf p j - Bf p (j - 1) = j := by
   rw [sub_add_cancel] at h
   rw [h]; ring
 
-/-- Lemma 4.3, first half: every equivariant bilinear map `U₁ × U₂ → T₁` is `π_φ`. -/
+/-- Lemma 6.3, first half: every equivariant bilinear map `U₁ × U₂ → T₁` is `π_φ`. -/
 theorem H1_classify (hζ : IsPrimitiveRoot ζ (p ^ gammaP p))
     (B : (ZMod p → K) →ₗ[K] (ZMod p × ZMod p → K) →ₗ[K] (ZMod p × ZMod p → K))
     (hB : IsEquivariant (dU p) (dV p 1 1) (dV p 1 2) hζ.pow_eq_one B) :
@@ -190,7 +190,7 @@ theorem H1_classify (hζ : IsPrimitiveRoot ζ (p ^ gammaP p))
 
 end H1
 
-/-! ### Lemma 4.3: `H₂ = {σ_Φ}` -/
+/-! ### Lemma 6.3: `H₂ = {σ_Φ}` -/
 
 section H2
 
@@ -230,7 +230,7 @@ theorem eq_xp_xm_of_wt {x x' y : ZMod p × ZMod p}
   · linear_combination 2 * w0
   · ring
 
-/-- Lemma 4.3, second half: every equivariant alternating bilinear map `U₂ × U₂ → T₂` is
+/-- Lemma 6.3, second half: every equivariant alternating bilinear map `U₂ × U₂ → T₂` is
 `σ_Φ` for an odd `Φ`. -/
 theorem H2_classify (hζ : IsPrimitiveRoot ζ (p ^ gammaP p))
     (B : (ZMod p × ZMod p → K) →ₗ[K] (ZMod p × ZMod p → K) →ₗ[K] (ZMod p × ZMod p → K))

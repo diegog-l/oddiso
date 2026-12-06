@@ -11,8 +11,9 @@ public import OddIso.Adm.Steps
 The parameters (`Deta`) over `k = 𝔽_{q^f}`: `ζ` of order `p^γ`, `φ_η = δ₀ + δ₁ + η δ₂`
 (`δ₀ + η δ₁` if `p = 3`) with `η` a generator of `kˣ`, and `Φ₀ = fourInv Ψ`.
 
-Given `ρ ∈ Aut(PM)` and `α ∈ Aut(Q)` with `α(g·x) = ρ(g)·α(x)`, Step 3 (`step3`) gives
-`ρ(ā) = ā^{q^m}` with `m < f`, and `f_U`, `f_M` are `Fr^m`-semilinear. Compose them with the
+Given `ρ ∈ Aut(PM)` and `α ∈ Aut(Q)` with `α(g·x) = ρ(g)·α(x)`, Steps 2 and 3 of Lemma 6.7
+(`step3`, `fM_zeta_sq`) give `ρ(ā) = ā^{q^m}` with `m < f`, and `f_U`, `f_M` are
+`Fr^m`-semilinear. Compose them with the
 coordinatewise `σ = Fr^j`, `j = f - m` (`mapF`), and `ρ` with `ρ_{q^j} : (n, a, e) ↦
 (q^j n, q^j a, e)` (`qAut`): this gives `k`-linear intertwining data (`interOfMaps`) for
 `ρ' = ρ_{q^j} ∘ ρ`, which fixes `ā`, carrying `(φ_η, Φ₀)` to `(φ_{σ(η)}, σΦ₀)`.
@@ -436,7 +437,7 @@ theorem card_Q_Deta (hpq : p ≠ q) (hq2 : q ≠ 2) :
     Nat.card (Q (Deta hpq hq2)) = q ^ (fOrd p q * (p + 3 * p ^ 2)) :=
   card_Q _ (card_kF hpq)
 
-/-- `X ≇ Y` for `Q(ζ, φ_η, Φ₀)` (Theorem 5.5 with Theorem 7.7). -/
+/-- `X ≇ Y` for `Q(ζ, φ_η, Φ₀)` (Corollary 5.3 with Theorem 7.7). -/
 theorem noniso_Deta (hpq : p ≠ q) (hq2 : q ≠ 2) :
     IsEmpty (XG p (actQ (Deta hpq hq2)) ≃* YG p (actQ (Deta hpq hq2))) :=
   XY.thm_noniso p (actQ (Deta hpq hq2)) (card_Q_Deta hpq hq2) hpq

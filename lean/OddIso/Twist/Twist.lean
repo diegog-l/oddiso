@@ -8,8 +8,9 @@ public import OddIso.Twist.Whitehead
 /-!
 # The twisting principle (Theorem 2.1 of the paper, case `j = 1`)
 
-Let `G` be a group (finite in `Y_card` and `twist`), `p` an odd prime, `φ : G →* Multiplicative (ZMod p)`,
-`X₀ = ker φ`, and `s ∈ G` with `φ s = 1`. Work in `A = ℚG = MonoidAlgebra ℚ G`.
+Let `G` be a group (finite in `Y_card` and `twist`), `p` an odd prime,
+`φ : G →* Multiplicative (ZMod p)`, `X₀ = ker φ`, and `s ∈ G` with `φ s = 1`.
+Work in `A = ℚG = MonoidAlgebra ℚ G`.
 For `S ⊆ G`, `zspan S` is the `ℤ`-span of `S` in `A`; `invP p M` (`= M[1/p]`) and `locP p M`
 (`= M_(p)`) are as in `OddIso.Twist.Approx`.
 

@@ -7,15 +7,13 @@ public import OddIso.GroupP
 /-!
 # Section 3 of the paper: Proposition 3.2 (b), (c), (d) and the exponent of `P`
 
-Ported from `odd-iso-lean` `OddIso/GroupP.lean` (the case `p = 3`, commit 41b7f6e),
-lines 520–986, for an arbitrary odd prime `p`. The `decide`s of the old file are replaced by
-uniform arguments:
-* `not_X_cube_dvd` is the case `i ≠ 0` of the valuation equation (2) of the paper (`eq:val`), proved from the
-  coefficients of `T` and `T²` of `(1 + T²)^j (1 + T)^k`;
+For an arbitrary odd prime `p`, by arguments uniform in `p`:
+* `not_X_cube_dvd` is the case `i ≠ 0` of the valuation equation (2) of the paper (`eq:val`),
+  proved from the coefficients of `T` and `T²` of `(1 + T²)^j (1 + T)^k`;
 * `nsmul_zA_eq_zero_iff` and `redBeta_eq_zero_iff` use `ZMod.natCast_eq_zero_iff`.
 
-New for general `p`: Prop. 3.2(d) for every power `v^n` (the paper's `x ~ x v^ε`,
-`ε ∈ 𝔽_p^×`), and the exponent of `P` (`pow_gammaP_eq_one`), which the old file did not need.
+Also: Prop. 3.2(d) for every power `v^n` (the paper's `x ~ x v^ε`, `ε ∈ 𝔽_p^×`), and the
+exponent of `P` (`pow_gammaP_eq_one`).
 -/
 
 noncomputable section
@@ -433,8 +431,8 @@ theorem comm_v (x : P p) : ⁅x, v p⁆ = z₀ p ^ (Multiplicative.toAdd x.right
 
 /-! ### The valuation equation (2) and conjugacy outside `S` -/
 
-/-- The case `i ≠ 0` of the valuation equation (2) (`eq:val`) of the paper, for `R₃`: if `c` has non-trivial
-`s`-coordinate, then `1 - c` does not vanish modulo `T³`. -/
+/-- The case `i ≠ 0` of the valuation equation (2) (`eq:val`) of the paper, for `R₃`: if `c` has
+non-trivial `s`-coordinate, then `1 - c` does not vanish modulo `T³`. -/
 theorem not_X_cube_dvd (c : C p) (hc : (Multiplicative.toAdd c).2.1 ≠ 0) :
     ¬ (X : (ZMod p)[X]) ^ 3 ∣ 1 - actPoly p c := by
   intro h
@@ -621,7 +619,7 @@ theorem prop_P_d (x : P p) (hx : x ∉ S p) :
   rw [map_nsmul]
   exact nsmul_mem hcv n
 
-/-! ### The exponent of `P` (Prop. 3.2(a)) -/
+/-! ### The exponent of `P` (as in the proof of Prop. 3.2(a)) -/
 
 theorem actEnd_lowers (c : C p) : actEnd p c ∈ lowers p := by
   have hT : ∀ n, T p 5 ^ (n + 1) = (X : (ZMod p)[X]) • T p 5 ^ n := fun n => by
@@ -694,7 +692,7 @@ theorem left_pow (x : P p) (n : ℕ) : Multiplicative.toAdd (x ^ n).left =
     rw [ih, ← mul_apply_eq_comp, Finset.mul_sum, add_comm]
     simp only [pow_succ']
 
-/-- Prop. 3.2(a): the exponent of `P` divides `p^β`. -/
+/-- The exponent of `P` divides `p^β` (as in the proof of Prop. 3.2(a)). -/
 theorem pow_gammaP_eq_one (x : P p) : x ^ (p ^ gammaP p) = 1 := by
   have h9 : 9 ≤ p ^ gammaP p :=
     calc 9 = 3 ^ 2 := by norm_num

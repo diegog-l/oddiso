@@ -5,7 +5,7 @@ public import OddIso.Adm.Gen
 @[expose] public section
 
 /-!
-# M5: Lemma 5.3 (`lem:bound`), the shape of `ρ ∈ Γ₁`
+# Lemma 7.2 (`lem:bound`), the shape of `ρ ∈ Γ₁`
 
 Let `ρ ∈ Aut(PM)` with `ρ(ā) = ā`, and let `F : U → U` be an injective `K`-linear map with
 `F(g·u) = ρ(g)·F(u)` (`U = U₁ ⊕ U₂`). Then (`shape_of_inter`):
@@ -227,7 +227,7 @@ theorem scalar_eq (hF : IsInter (ζ := ζ) ρ F) {g : PM p} {l l' : K}
   simp only [Pi.smul_apply, smul_eq_mul, Pi.zero_apply] at k2 hx
   exact mul_right_cancel₀ hx k2
 
-/-- The shape of `ρ` (Lemma 5.3), in the coordinates of `PM`. -/
+/-- The shape of `ρ` (Lemma 7.2), in the coordinates of `PM`. -/
 structure Shape (ζ : K) (ρ : PM p ≃* PM p) : Prop where
   a : ρ aM = aM
   v : ρ vM = vM

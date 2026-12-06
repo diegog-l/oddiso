@@ -16,7 +16,7 @@ so `Y_0 = X` and `Y_1 = YG p act` up to unfolding.
   action `act ∘ σ^j`: the data `D_i` exist for every action (`XY.dData`), and (Q2′) transfers
   from `act` to `act ∘ σ^j` because `ψ̄ ∘ σ = ψ̄` (`Q2Data.comp`, `psiBar_sigmaBar_pow`). This
   replaces the paper's direct construction of `Y_j` inside `ℤ[1/p]X` for `j ≥ 2`.
-* `noniso_add`: `Y_i ≇ Y_{i+m}` for `p ∤ m` (Theorem 5.4 / Corollary 5.6 with `σ^m`,
+* `noniso_add`: `Y_i ≇ Y_{i+m}` for `p ∤ m` (Corollary 5.3, via Proposition 5.1 with `σ^m`,
   `prop_P_e_pow`), for admissible faithful actions.
 * `group_bases_of`: the two halves of Theorem 8.1 for an abstract `Q`.
 -/

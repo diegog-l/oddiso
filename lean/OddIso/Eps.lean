@@ -10,8 +10,6 @@ public import Mathlib
 For a finite group `G` and a subgroup `L`, `ε_L = |L|⁻¹ Σ_{x ∈ L} x ∈ ℚG` (paper,
 "Conventions"). Generic facts: idempotency, absorption, centrality, products
 `ε_H ε_{H'} = ε_{H ⊔ H'}`, augmentation.
-
-Moved here from `Tools.lean` and `Kappa.lean` of `diegog-l/odd-iso-family-lean`, unchanged.
 -/
 
 noncomputable section

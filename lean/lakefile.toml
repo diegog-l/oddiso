@@ -6,7 +6,7 @@ defaultTargets = ["OddIso", "Challenge", "Solution"]
 name = "mathlib"
 scm = "git"
 git = "https://github.com/leanprover-community/mathlib4.git"
-# Same pin as diegog-l/odd-iso-family-lean; keep this tag in step with lean-toolchain.
+# Keep this tag in step with lean-toolchain.
 rev = "v4.37.0-rc1"
 
 [[lean_lib]]

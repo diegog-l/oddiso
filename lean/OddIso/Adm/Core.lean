@@ -5,12 +5,12 @@ public import OddIso.Adm.Schur
 @[expose] public section
 
 /-!
-# M5: the core of Theorem 5.8
+# The core of Theorem 7.7 (`thm:explicit`)
 
 Let `A` be intertwining data for `ρ` (with `ρ(ā) = ā`) carrying `(φ, Φ₀)` to `(φ', Φ₁)`, where
-`φ`, `φ'` have the support `J = {0, 1, 2}` (`{0, 1}` if `p = 3`) of `φ_η` (Theorem 7.7). By the shape lemma and `peel`, `ρ` composed with the
-explicit chain is the identity. Composing `A` with the chain's intertwining data and applying
-Schur's lemma, the `θ`-image of `(φ₀, Φ₁)` is proportional to `(φ₀, Φ₀)`.
+`φ`, `φ'` have the support `J = {0, 1, 2}` (`{0, 1}` if `p = 3`) of `φ_η` (Theorem 7.7). By the
+shape lemma and `peel`, `ρ` composed with the explicit chain is the identity. Composing `A`
+with the chain's intertwining data and applying Schur's lemma, the `θ`-image of `(φ₀, Φ₁)` is proportional to `(φ₀, Φ₀)`.
 
 * On `H₁` the image is `x ↦ ω^{E(x)} φ₀(x + k₄ - k₁)`; the support of `φ₀` forces `k₄ = k₁`, and
   constancy of `ω^E` on it forces `k₆ = 0`, `k₃ = k₂`.

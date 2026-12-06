@@ -7,16 +7,16 @@ public import OddIso.HomH
 @[expose] public section
 
 /-!
-# Lemma 6.7 (`lem:Abar`), Steps 2 and 3
+# Lemma 6.7 (`lem:Abar`), Steps 1–3: from `α` to semilinear maps
 
-Let `α ∈ Aut(Q)` with `α(g·x) = ρ(g)·α(x)` (Step 1, `abar_iff`, read on the model `PM`).
+Let `α ∈ Aut(Q)` with `α(g·x) = ρ(g)·α(x)` (Lemma 5.5, `abar_iff`, read on the model `PM`).
 
-* Step 2 (`hU`, `hM`): `α` induces additive bijections `f_U` of `U = Q/M` and `f_M` of
+* Step 1 (`hU`, `hM`): `α` induces additive bijections `f_U` of `U = Q/M` and `f_M` of
   `M = Z(Q)` with `f_M(c(u,u')) = c(f_U u, f_U u')`, equivariant along `ρ`. This part is
   generic in `Heis c` (it only uses `Z(Heis c) = M` and the commutator formula).
-* Step 3 (`step3`, `fM_zeta_sq`), for `k = 𝔽_{q^f}`: `ρ(ā) = ā^{q^m}` for some `m < f`, and
-  `f_U`, `f_M` are `Fr^m`-semilinear on `ζ` (hence on `k`, `SemiLin`). As `ρ(ā)` is central it
-  acts on `U₁`, `U₂` as scalars `λ₁`, `λ₂`; from `c(ζu, u') = c(u, ζu')` and the
+* Steps 2 and 3 (`step3`, `fM_zeta_sq`), for `k = 𝔽_{q^f}`: `ρ(ā) = ā^{q^m}` for some
+  `m < f`, and `f_U`, `f_M` are `Fr^m`-semilinear on `ζ` (hence on `k`, `SemiLin`). As `ρ(ā)`
+  is central it acts on `U₁`, `U₂` as scalars `λ₁`, `λ₂`; from `c(ζu, u') = c(u, ζu')` and the
   surjectivity of `f_U` we get `c(Ax, y) = c(x, Ay)` (`A` = action of `ρ(ā)`), hence
   `λ₁ = λ₂`; `λ₁` is a root of the minimal polynomial of `ζ` over `𝔽_q`, hence a Frobenius
   conjugate `ζ^{q^m}`.
@@ -28,7 +28,7 @@ namespace OddIso
 
 namespace Adm
 
-/-! ### Step 2, generic -/
+/-! ### Step 1, generic -/
 
 section HeisAut
 
@@ -59,7 +59,7 @@ theorem alpha_center_u (x : M) : (α ⟨0, x⟩).u = 0 := by
   have h : (⟨0, x⟩ : Heis c) ∈ Subgroup.center (Heis c) := (Heis.mem_center_iff h2 hrad _).2 rfl
   exact (Heis.mem_center_iff h2 hrad _).1 (map_mem_center α h)
 
-/-- Step 2: the map induced on `U = Q/M`. -/
+/-- Step 1: the map induced on `U = Q/M`. -/
 def hU : U →+ U where
   toFun u := (α ⟨u, 0⟩).u
   map_zero' := alpha_center_u α h2 hrad 0
@@ -71,7 +71,7 @@ def hU : U →+ U where
     show (α _).u = (α _).u + (α _).u
     rw [e, map_mul, map_mul, Heis.mul_u, Heis.mul_u, alpha_center_u α h2 hrad, add_zero]
 
-/-- Step 2: the map induced on `M = Z(Q)`. -/
+/-- Step 1: the map induced on `M = Z(Q)`. -/
 def hM : M →+ M where
   toFun x := (α ⟨0, x⟩).x
   map_zero' := by
@@ -89,7 +89,7 @@ theorem hM_apply (x : M) : hM α h2 hrad x = (α ⟨0, x⟩).x := rfl
 theorem alpha_u (u : U) (x : M) : (α ⟨u, x⟩).u = hU α h2 hrad u := by
   rw [Heis.mk_eq_mul, map_mul, Heis.mul_u, alpha_center_u α h2 hrad, add_zero]; rfl
 
-/-- Step 2: `f_M(c(u, u')) = c(f u, f u')`. -/
+/-- Step 1: `f_M(c(u, u')) = c(f u, f u')`. -/
 theorem hM_c (u u' : U) : hM α h2 hrad (c u u') = c (hU α h2 hrad u) (hU α h2 hrad u') := by
   have e := Heis.commutator_eq h2 (⟨u, 0⟩ : Heis c) ⟨u', 0⟩
   have e' := Heis.commutator_eq h2 (α ⟨u, 0⟩) (α ⟨u', 0⟩)
@@ -115,7 +115,7 @@ end
 
 end HeisAut
 
-/-! ### Step 2 for `Q D` on the model -/
+/-! ### Step 1 for `Q D` on the model -/
 
 section StepQ
 
@@ -208,7 +208,7 @@ theorem aM_e : (aM : PM p).e = 0 := rfl
 
 end Centre
 
-/-! ### Step 3 -/
+/-! ### Steps 2 and 3 -/
 
 theorem pow_natCast_val {n : ℕ} [NeZero n] {M : Type*} [Monoid M] {x : M} (hx : x ^ n = 1)
     (N : ℕ) : x ^ ((N : ZMod n)).val = x ^ N := by
@@ -292,7 +292,7 @@ theorem cQ_fst_eq {K : Type} [Field K] (D : QParams p K) (f₁ : ZMod p → K) (
   rw [map_add, cQ_fst_fst, zero_add]
 
 include hD hα in
-/-- Lemma 6.7, Step 3: `ρ(ā) = ā^{q^m}` for some `m < f`, and `f_U(ζ u) = ζ^{q^m} f_U(u)`. -/
+/-- Lemma 6.7, Step 2: `ρ(ā) = ā^{q^m}` for some `m < f`, and `f_U(ζ u) = ζ^{q^m} f_U(u)`. -/
 theorem step3 : ∃ m < fOrd p q,
     ρ aM = ⟨((q ^ m : ℕ) : ZMod (p ^ gammaP p)), 0, 0⟩ ∧
     ∀ u, fU D hφ α (zeta p q hpq • u) = zeta p q hpq ^ q ^ m • fU D hφ α u := by

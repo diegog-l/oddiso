@@ -6,21 +6,17 @@ public import OddIso.Eps
 @[expose] public section
 
 /-!
-# Section 2 of the paper: Tools
+# General tools
 
 Conventions (paper, "Conventions"): groups act on the right, `x^g = g⁻¹ x g`.
 Mathlib's `MulAut.conj g` is `x ↦ g x g⁻¹`; the proofs translate between the two
 conventions where needed.
 
 Formalized here: central primitive idempotents and corner rings, matrix units,
-Lemma 2.2 (`lem_vanish`), Lemma 2.3 (`lem_clifford`), Proposition 2.4 (`hertweck_16_14`,
-Hertweck's Lemma 16.14) and the first part of Lemma 2.6 (`lem_odd_burnside`: in odd order
-the trivial character is the only real-valued irreducible one).
-
-Not formalized: Lemma 2.1, Theorem 2.5 (strong approximation) and the remaining parts of
-Lemma 2.6 (totally imaginary centres, Eichler's condition). Section 6 replaces Lemma 2.1 by
-class sums (`Semi/Central.lean`), and Section 7 is proved by a route that avoids reduced norms
-and strong approximation (see `Glob/Global.lean`).
+the vanishing of irreducible characters at `x` conjugate to `xz` with `z` central
+(`lem_vanish`), a Clifford-type corner isomorphism (`lem_clifford`), Hertweck's
+Lemma 16.14 on twisted pullbacks (`hertweck_16_14`), and Burnside's theorem that in odd
+order the trivial character is the only real-valued irreducible one (`lem_odd_burnside`).
 -/
 
 noncomputable section
@@ -138,7 +134,7 @@ theorem schur_scalar (V : FDRep ℂ G) [Simple V] (T : V →ₗ[ℂ] V)
   exact h.symm
 
 omit [Finite G] in
-/-- Lemma 2.2 (`lem:vanish`). Let `z ∈ Z(G)` and `x` conjugate to `xz`. If `χ` is
+/-- Vanishing lemma. Let `z ∈ Z(G)` and `x` conjugate to `xz`. If `χ` is
 irreducible and `z ∉ ker χ`, then `χ(x) = 0`.
 Here "irreducible character" is modelled as the character of a simple `FDRep ℂ G`,
 and `z ∉ ker χ` as `ρ(z) ≠ 1`. -/
@@ -494,7 +490,7 @@ theorem mem_center_of_commute_of {k : Type*} [CommRing k] {z : MonoidAlgebra k G
   | smul r b hb => rw [smul_mul_assoc, mul_smul_comm, hb]
 
 omit [Finite G] in
-/-- Lemma 2.3 (`lem:clifford`). Let `L ⊴ G`, let `R` be a subring of `ℚ`, and let `e` be a
+/-- Clifford-type corner isomorphism. Let `L ⊴ G`, let `R` be a subring of `ℚ`, and let `e` be a
 central primitive idempotent of `ℚL` lying in `RL`. Let `T = {x : x⁻¹ e x = e}`, let
 `G = ⊔ T g_j` (`j = 1, …, m`, `g_1 = 1`) and `e_O = Σ_j g_j⁻¹ e g_j`. Then `e_O` is a
 central idempotent of `ℚG` lying in `RG`, and `θ(z)_{ij} = e g_i z g_j⁻¹ e` is an
@@ -711,7 +707,7 @@ def twistedPullback (σ : (G ⧸ (N₁ ⊔ N₂)) ≃* (G ⧸ (N₁ ⊔ N₂))) 
     ((σ.toMonoidHom.comp (rho₁ N₁ N₂)).comp (MonoidHom.fst _ _))
     ((rho₂ N₁ N₂).comp (MonoidHom.snd _ _))
 
-/-- The (⇐) direction of Proposition 2.4. It needs neither finiteness nor the hypotheses
+/-- The (⇐) direction of `hertweck_16_14`. It needs neither finiteness nor the hypotheses
 on kernels of surjections. -/
 theorem hertweck_16_14_mpr (σ : (G ⧸ (N₁ ⊔ N₂)) ≃* (G ⧸ (N₁ ⊔ N₂)))
     (hint : N₁ ⊓ N₂ = ⊥)
@@ -777,7 +773,7 @@ theorem exists_mulEquiv_of_ker_eq (N : Subgroup G) [N.Normal] (f : G →* G ⧸ 
     obtain ⟨g, hg⟩ := hf y
     exact ⟨(g : G ⧸ N), hg⟩
 
-/-- Proposition 2.4 (`prop:16.14`, Hertweck's Lemma 16.14, maps on the left).
+/-- Hertweck's Lemma 16.14 (maps on the left).
 If `N₁ ∩ N₂ = 1` and every surjection `G → G/Nᵢ` has kernel `Nᵢ`, then `G ≅ H` iff
 `σ = φ̄₂ ∘ φ̄₁⁻¹` for automorphisms `φᵢ` of `G/Nᵢ` inducing `φ̄ᵢ` on `G/N₁N₂`.
 
@@ -846,19 +842,11 @@ theorem hertweck_16_14 [Finite G] (σ : (G ⧸ (N₁ ⊔ N₂)) ≃* (G ⧸ (N�
     change σ x = σ (ψ₁ (ψ₁.symm x))
     rw [MulEquiv.apply_symm_apply]
 
-/- Hertweck's gluing principle (`odd-iso-lean`'s Proposition 2.5) is not used by this paper,
-so it is omitted. -/
-
 end Hertweck
 
 section OddOrder
 
 variable {G : Type} [Group G] [Fintype G]
-
-/- Theorem 2.5 (`thm:SA`, strong approximation, Swan's form): if `A` satisfies Eichler's
-condition then `A¹` is dense in `J¹`. Not formalized (Mathlib has no reduced norms): what
-Theorem 7.3 needs is proved directly in `Glob/Approx.lean` and `Glob/Global.lean`, without
-axioms or extra hypotheses. -/
 
 omit [Fintype G] in
 /-- In a group of odd order, only `1` is its own inverse. -/
@@ -989,11 +977,10 @@ theorem character_inv_eq_star (V : FDRep ℂ G) (g : G) :
   rw [htr, htr, hMg, Matrix.trace_mul_comm, Matrix.mul_assoc,
     Matrix.mul_nonsing_inv P hdet, Matrix.mul_one, Matrix.trace_conjTranspose]
 
-/-- Lemma 2.6 (`lem:odd`), first part (Burnside): in a group of odd order the trivial
-character is the only real-valued irreducible character.
+/-- Burnside: in a group of odd order the trivial character is the only real-valued
+irreducible character.
 Formulation: "real-valued" as `star (χ g) = χ g` for all `g`; "trivial" as `χ = 1`
-pointwise. The remaining parts of Lemma 2.6 (centres totally imaginary, Eichler's condition)
-are not needed for the main theorem and are not formalized. -/
+pointwise. -/
 theorem lem_odd_burnside (hodd : Odd (Nat.card G)) (V : FDRep ℂ G) [Simple V]
     (hreal : ∀ g, star (V.character g) = V.character g) :
     ∀ g, V.character g = 1 := by

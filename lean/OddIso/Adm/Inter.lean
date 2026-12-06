@@ -5,7 +5,9 @@ public import OddIso.Adm.Fourier
 @[expose] public section
 
 /-!
-# M5: intertwiners and the action `θ` (substitute for Proposition 5.1, `prop:action`; Proposition 5.4, `prop:six`)
+# Intertwiners and the action `θ`
+
+A substitute for Proposition 7.1 (`prop:action`) and Proposition 7.3 (`prop:six`).
 
 `Inter ζ ρ φ φ' Φ Φ'` packages injective `K`-linear maps
 `F₁ : U₁ → U₁`, `F₂ : U₂ → U₂`, `G₁ : T₁ → T₁`, `G₂ : T₂ → T₂` with `F(g·u) = ρ(g)·F(u)` (and

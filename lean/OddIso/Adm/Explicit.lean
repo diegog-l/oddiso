@@ -5,7 +5,7 @@ public import OddIso.Adm.Core
 @[expose] public section
 
 /-!
-# M5: the explicit `Φ₀` and Lemma 5.5 (`lem:quad`)
+# The explicit `Φ₀` and Lemma 7.4 (`lem:quad`)
 
 `S₀ = {(1,0), (0,1), (1,1), (1,2)}`, `Ψ = 1_{S₀} - 1_{-S₀}` (odd) and `Φ₀ = fourInv Ψ`, so that
 `Φ̂₀ = Ψ`.
@@ -107,7 +107,7 @@ theorem Phi0_neg (y : ZMod p × ZMod p) : Phi0 ζ (-y) = -Phi0 ζ y := by
 def Qf (k3 k4 k5 : ZMod p) (y : ZMod p × ZMod p) : ZMod p :=
   -k3 * y.2 ^ 2 / 4 + y.1 * (k4 * y.2) + -(k5 * y.1 ^ 2)
 
-/-- Lemma 5.5 (`lem:quad`) for `S₀`. -/
+/-- Lemma 7.4 (`lem:quad`) for `S₀`. -/
 theorem quad (k3 k4 k5 : ZMod p) (hA : Qf k3 k4 k5 (1, 0) = Qf k3 k4 k5 (0, 1))
     (hB : Qf k3 k4 k5 (1, 0) = Qf k3 k4 k5 (1, 1)) (hC : Qf k3 k4 k5 (1, 0) = Qf k3 k4 k5 (1, 2)) :
     k3 = 0 ∧ k4 = 0 ∧ k5 = 0 := by

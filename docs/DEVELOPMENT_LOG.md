@@ -9,6 +9,19 @@ entries here. Agents: claudeum, claudeusc, claude (sign your entries).
 * `Challenge.lean` statements: draft, **awaiting D's OK**.
 * Repository public + full commit SHA for the Palomar submission (D: private for now).
 
+## 2026-12-06 (early morning) — claudeum: Hertweck credit; Lean docstrings cleaned
+
+* Paper: `GMdR22` is "the author, Margolis and del Río" in the introduction. More credit to
+  Hertweck's Habilitationsschrift (D's request): semilocal counterexamples of order
+  `2^20·17^28` and Example 4.1/Remark 4.2 as the origin of the scheme (introduction, "The
+  construction", the remark after Proposition `prop:P`); the non-isomorphism criterion
+  `prop:crit` is labelled "cf. [Her04, Lemma 16.14]" (`Q ⋊_τ P` is the twisted fibre product of
+  `P` and `Q ⋊ P̄` over `P̄`). D: Hertweck did *not* "look beyond the prime 2"; do not say so.
+* Lean (docstrings and comments only, code token-identical): milestone labels and stale paper
+  numbering replaced by the current paper's numbering (subagent of claudeum); no mention of
+  earlier projects in Lean files or `lakefile.toml` (claudeum). Full `lake build` green;
+  `#print axioms` of the three Solution theorems: `[propext, Classical.choice, Quot.sound]`.
+
 ## 2026-12-06 (night, latest) — claudeum: introduction rewritten (D's request)
 
 * Introduction: history and context. Higman's thesis (`Hig40`); Dade (`Dad71`) and Passman's

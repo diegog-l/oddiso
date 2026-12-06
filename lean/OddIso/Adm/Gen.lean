@@ -5,12 +5,12 @@ public import OddIso.Adm.Steps
 @[expose] public section
 
 /-!
-# M5: generators and commutators of `PM`
+# Generators and commutators of `PM`
 
 * `inA`, `inE` are homomorphisms; powers of the named elements;
 * the commutator formula `⁅x, y⁆ = (δ_{x.e} y.a − δ_{y.e} x.a)` in `A₀`, where
   `δ_e b = e·b − b` (`commM`); `w̄₁ = ⁅t̄, w̄₀⁆`, `v̄ = ⁅s̄, w̄₀⁆`;
-* `closure_gens`: `PM = ⟨ā, w̄₀, s̄, t̄⟩` (this replaces Lemma 4.1 (`lem:pres`): automorphisms
+* `closure_gens`: `PM = ⟨ā, w̄₀, s̄, t̄⟩` (this replaces Lemma 6.1 (`lem:pres`): automorphisms
   are given by explicit formulas, and are compared on generators);
 * `hom_ext_gens`, `mulEquiv_ext_gens`: homomorphisms are determined by the generators.
 -/
