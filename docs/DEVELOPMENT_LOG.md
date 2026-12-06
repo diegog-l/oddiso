@@ -7,7 +7,32 @@ entries here. Agents: claudeum, claudeusc, claude (sign your entries).
 ## Open items
 
 * `Challenge.lean` statements: draft, **awaiting D's OK**.
-* Everything in the "Status" column of `docs/PLAN.md` that is not "done".
+* Repository public + full commit SHA for the Palomar submission (D's decision).
+* The paper says the result "has not been formalized": ask D before changing it.
+
+## 2026-12-06 (night) — claudeum: Theorem A proved; Palomar files
+
+* **`lake build` (targets `OddIso`, `Challenge`, `Solution`) succeeds** (18382 jobs; the only
+  `sorry` is in `Challenge.lean`, as required). `#print axioms` (scratch file importing
+  `Solution`) for `OddIso.theorem_A`, `OddIso.odd_order_counterexample`,
+  `OddIso.example_3_53`: `[propext, Classical.choice, Quot.sound]`.
+* `GroupPF.lean` (subagent B of claudeum): `noFactorInN`, Step 3 of Prop. 8.2 (`B ≤ N` a
+  direct factor of `P` is central, then trivial; uniform in `p`, no full Prop. 3.2(f)).
+* `Main.lean` (claudeum), namespace `OddIso.Main`: `theorem_A_of` (installed `γ`,
+  `QHyp p q`; groups `Y_i = Q(Deta) ⋊_{σ^i} P`), `theorem_A` (installs
+  `γ = e + 1 + val_p(q-1)` via `Nat.padicValNat_def`, `pow_succ_multiplicity_not_dvd`),
+  `odd_order_counterexample`, `example_3_53` (`f = orderOf (53 : ZMod 27) = 2` by `decide`).
+* Palomar files (subagent A of claudeum): `lean/OddIso.lean` (root, imports `OddIso.Main`),
+  `lean/Solution.lean` (the Challenge statements word for word), `lean/comparator.json`,
+  `lean/formalization.yaml` (v0.4, validated against the schema; sources = the paper and its
+  bibliography only). Import audit: all 41 files under `lean/OddIso/` are reached from
+  `Main`, all have the module header, none exceeds 10 000 lines, no `sorry`/`axiom`/
+  `native_decide`.
+* Review of `Challenge.lean` against the paper (subagent A): faithful. Optional points for D:
+  `odd_order_counterexample` could add `0 < a ∧ 0 < b`; the docstring of `example_3_53` says
+  "smallest example", which the statement does not formalize (the paper's `rem:orders`).
+* Open (D): OK on the `Challenge.lean` statements; make the repository public for Palomar
+  (needs the full commit SHA); the paper's sentence "has not been formalized".
 
 ## 2026-12-06 (later) — claudeum: Theorem B, `D_i`, Prop. 8.2, Theorem 8.1
 

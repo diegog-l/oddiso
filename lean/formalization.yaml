@@ -1,0 +1,103 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Infinite families of odd-order groups with isomorphic integral group rings"
+  description: >-
+    A Lean 4 + Mathlib formalization of Theorem A of odd_iso_family.tex, for all pairs of
+    distinct odd primes p, q: with e = 2 if p = 3 and e = 1 if p ≥ 5, γ = e + 1 + val_p(q - 1)
+    and f the multiplicative order of q modulo p^γ, there are p pairwise non-isomorphic,
+    directly indecomposable groups of order p^(11 + e + γ) * q^(f (p + 3p^2)) whose integral
+    group rings are isomorphic. Also stated: the consequence for two groups of order p^a q^b,
+    and the smallest instance (p, q) = (3, 53), of order 3^16 * 53^60.
+  authors:
+    - "Diego García-Lucas"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Diego García-Lucas"
+
+classification:
+  arxiv: ["math.GR", "math.RA"]
+  msc2020: ["20C05", "16S34", "16U60"]
+
+sources:
+  - title: "Infinite families of odd-order groups with isomorphic integral group rings"
+    authors:
+      - "Diego García-Lucas"
+    type: "paper"
+    location: "odd_iso_family.tex and odd_iso_family.pdf at the root of this repository (Theorem A)"
+    relationship: "formalizes"
+    note: >-
+      From the paper's statement on the use of AI: "The constructions, proofs, computer checks
+      and text of this paper were produced by Claude, a large language model made by
+      Anthropic, in sessions with the named author in December 2026. No human expert has
+      verified the proofs; this is why the author's name is set between question marks."
+      (The paper's byline is "¿Diego García-Lucas?".)
+    license: "unknown"
+    author_endorsement: "participated"
+  - title: "A counterexample to the isomorphism problem for integral group rings"
+    authors:
+      - "M. Hertweck"
+    type: "article"
+    id: "Ann. of Math. (2) 154 (2001), 115-138"
+    relationship: "background"
+  - title: "Contributions to the integral representation theory of groups"
+    authors:
+      - "M. Hertweck"
+    type: "thesis"
+    id: "Habilitationsschrift, Universität Stuttgart, 2004"
+    location: "Example 4.1, Remark 4.2"
+    relationship: "background"
+  - title: "Isomorphism problems in group rings"
+    authors:
+      - "K. W. Roggenkamp"
+      - "L. L. Scott"
+    type: "article"
+    id: "Ann. of Math. (2) 126 (1987), 593-647"
+    relationship: "background"
+  - title: "Rigidity of p-adic p-torsion"
+    authors:
+      - "A. Weiss"
+    type: "article"
+    id: "Ann. of Math. (2) 127 (1988), 317-332"
+    relationship: "background"
+  - title: "The group ring problem"
+    authors:
+      - "A. Whitcomb"
+    type: "thesis"
+    id: "Ph.D. thesis, University of Chicago, 1968"
+    relationship: "background"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Complete, pending the author's approval of the statements. The statements in
+    Challenge.lean (OddIso.theorem_A, OddIso.odd_order_counterexample and
+    OddIso.example_3_53) are a draft awaiting the author's approval; Solution.lean restates
+    them word for word and proves them from OddIso/Main.lean with no sorry and no axiom
+    beyond propext, Classical.choice and Quot.sound (#print axioms, 2026-12-06). See
+    docs/PLAN.md and docs/DEVELOPMENT_LOG.md.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+review:
+  status: "unchecked"
+  notes: "Not yet reviewed by a human expert."
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Several Claude Code agent sessions and their subagents on a Windows PC with 16 GB of
+        RAM, coordinating through docs/AGENTS.md, docs/PLAN.md and docs/DEVELOPMENT_LOG.md;
+        Lean 4 + Mathlib.
+      prompting_notes: >-
+        The human author set the project rules (the Palomar submission rules; no axioms beyond
+        propext, Classical.choice and Quot.sound; no change to the statements in
+        Challenge.lean without the author's approval) and steered the work; the agents write
+        the Lean code.
+  spend_usd: "not tracked"

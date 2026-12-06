@@ -45,22 +45,23 @@ called "old" below.
 | §2 Lemma 2.5 (atp), Thm 2.1 (twist) | `Y_j` group basis of `ℤ[1/p]X`; `ℤX ≅ ℤY_j` (`j = 1`) | `Twist/Twist` | done |
 | §3 Constr. 3.1, Prop. 3.2(a)–(e) | `P`, `N`, `σ`, … with `|a| = p^γ` | `GroupP`, `GroupP2`, `GroupP3`, `GroupZ` | done (γ general) |
 | §3 Prop. 3.2(d) | `z₀ ∈ (1-c)(M₁)`, `v ∈ (1-c)(M₂)` for `φ(c) ≠ 0` | `GroupP2.zA_vA_mem_imC_sub` | done |
-| §3 Prop. 3.2(f) | `Z(P) ∩ N = Z ≤ [P,P]` | new | **open** |
+| §3 Prop. 3.2(f), §8 Prop. 8.2 Step 3 | no direct factor of `P` inside `N` | `GroupPF` (`noFactorInN`) | done |
 | §4 Lemma 4.2 (grading) | (a) orbit grading; (b) hyperplane idempotents; (c) | `Grading`, `Hyper` | done |
 | §4.1 `κ`, Lemma 4.3, Lemma 4.4 (`Y ≅ Q ⋊_σ P`) | | `Kappa` | done (reused) |
 | §4 (Q2′) interface, `ψ`, `P₁` | `Q2Data act` | `Q2` | done |
-| §4.3 `D_i`, Lemma 4.6 | interface `DData act`; construction | `DData`, `IdemD` | interface done; `IdemD` in progress (subagent B of claudeum) |
-| §4.2 `θ`, Lemma 4.5, Thm 4.1 (B) | `thmB : Q2Data → DData → ℤX ≅ ℤY` | `ThmB` | in progress (subagent A of claudeum) |
-| §4 Thm B for `σ^j` | iterate with `act ∘ σ^j` | `PBases` (rewrite) | **open** |
+| §4.3 `D_i`, Lemma 4.6 | interface `DData act`; construction | `DData`, `IdemD` (`XY.dData`) | done |
+| §4.2 `θ`, Lemma 4.5, Thm 4.1 (B) | `thmB : Q2Data → DData → ℤX ≅ ℤY` | `ThmB` (`XY.thmB`) | done |
+| §4 Thm B for `σ^j` | iterate with `act ∘ σ^j` | `PBases` (`ringEquiv_succ`, `Q2Data.comp`) | done |
 | §5 Prop. 5.1, Cor. 5.3, Lemma 5.5 | non-isomorphism criterion | `XY` | done (reused) |
 | §6 Lemmas 6.2, 6.3, Constr. 6.4, Lemma 6.5 (a)(b) | models, `H`, `Q` | `Models`, `HomH`, `GroupQ`, `Field` | done (`k = 𝔽_{q^f}`) |
-| §6 Lemma 6.5(c) | (Q2′) for `Q(D)` | `IdemE` (`q2Data`, `q2Data_Deta`) | done modulo build (claudeum) |
+| §6 Lemma 6.5(c) | (Q2′) for `Q(D)` | `IdemE` (`q2Data`, `q2Data_Deta`) | done |
 | §6 Lemma 6.7 (Abar) | semilinear criterion, general `f` | `Adm/Steps` (`step3`) | done |
 | §7 Prop. 7.1, Lemma 7.2, Prop. 7.3, Lemma 7.4, Thm 7.5 | `Γ₁` | `Adm/*` | done (reused) |
 | §7 Thm 7.7 (explicit, with `η`) | `(P̄, Q(ζ, φ_η, Φ₀))` admissible; `X ≇ Y` | `Adm/Final` (`admissible_Deta`, `noniso_Deta`) | done |
-| §8 Prop. 8.2 | direct indecomposability | `Indecomp` | **open** |
-| §8 Thm 8.1, Theorem A | assembly | `Main` (rewrite: `Deta`, new `card_Q`) | **open** |
-| Palomar | `Solution.lean`, `comparator.json`, `formalization.yaml` | `lean/` | **open** |
+| §8 Prop. 8.2 | direct indecomposability of `Q ⋊_τ P` | `Indecomp` (`indecomposable`) | done |
+| §8 Thm 8.1 | `Y_i ≇ Y_j`, `ℤY_i ≅ ℤY_j` | `PBases` (`group_bases_of`) | done |
+| Theorem A | assembly | `Main` (`Main.theorem_A`, `odd_order_counterexample`, `example_3_53`) | done |
+| Palomar | `OddIso.lean`, `Solution.lean`, `comparator.json`, `formalization.yaml` | `lean/` | done (statements await D's OK; repository to be made public) |
 
 Deviation (planned): (Q2) is used only through the idempotents `E_k`. Instead of primitive
 idempotents of `Z(ℚQ)` (character theory), the formalization takes the idempotents

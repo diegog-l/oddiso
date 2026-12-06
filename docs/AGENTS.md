@@ -95,7 +95,13 @@ Follow the paper. Planned deviations (also listed in `docs/PLAN.md`):
      `q^f − 1 ∣ p(q^j − 1)`, impossible by `Field.not_dvd_p_mul` (needs `p² ∣ q^f − 1`,
      i.e. `γ ≥ 2`).
    The old `false_of_inter_frob` (the case `ε = −1` with `q ≡ −1`) was removed.
-7. **Prop. 8.2** (indecomposability) and **Prop. 3.2(f)**: new, follow the paper.
+7. **Prop. 8.2** (indecomposability, `Indecomp.lean`): a decomposition `G ≅ H × K` is recorded
+   as `Split G` (two commuting idempotent endomorphisms with product `id`). Step 1 is linear
+   algebra in `U` (`diag_of_equivariant`, `eq_bot_or_eq_bot`); Step 3 (with Prop. 3.2(f)) is
+   the hypothesis `Indecomp.NoFactorInN p`, proved in `GroupPF.lean` (`noFactorInN`).
+8. **Theorem A** (`Main.lean`): `γ = e + 1 + val_p(q - 1)` is installed as a local `GammaP`
+   instance; `QHyp p q` holds as `p^(val_p(q-1)+1) ∤ q - 1`. In this Mathlib `padicValNat`
+   is linked to `multiplicity` by `Nat.padicValNat_def`.
 
 ## Where things stand
 

@@ -1,77 +1,114 @@
 module
 
-public import OddIso.Glob.Global
-public import OddIso.Adm.Final
-public import OddIso.Semi.LemQc
+public import OddIso.PBases
+public import OddIso.Indecomp
+public import OddIso.GroupPF
 
 @[expose] public section
 
 /-!
-# The main theorems
+# Theorem A
 
-* `main_theorem_family`: the paper's Theorem (`thm:main`), for every odd prime `p` and every
-  prime `q ≡ -1 (mod p^β)`. `X = Q(D₀) ⋊ P` and `Y = Q(D₀) ⋊_σ P` (`XG`, `YG`) for the explicit
-  parameters `D₀` over `𝔽_{q²}` (`Adm.D0`): orders from `card_Q`, `card_XG`, `card_YG`,
-  `card_P'`; `X ≇ Y` from Theorems 4.9 and 5.8 (`Adm.noniso_D0`); `ℤX ≅ ℤY` from Theorem 7.3
-  (`Glob.thm_global`) with Lemma 4.5(c) (`Semi.lemQc_D`) and `Q` of exponent `q`.
-* `main_theorem_three`: the case `p = 3`, derived from `main_theorem_family`.
-* `main_theorem_infinite`: infinitely many `q` for each odd `p`, derived from
-  `main_theorem_family` and Mathlib's Dirichlet theorem
-  (`Nat.infinite_setOfPred_prime_and_eq_mod`).
-
-The statements are those of `Challenge.lean` (agreed with D on 2026-12-03).
+* `theorem_A_of`: Theorem A for `γ` given as a `GammaP` instance, `q` with `QHyp p q`, and
+  Step 3 of Prop. 8.2 as a hypothesis. The groups are `Y_i = Q ⋊_{σ^i} P` for `i < p`,
+  with `Q = Q(ζ, φ_η, Φ₀)` over `k = 𝔽_{q^f}` (`Adm.Deta`):
+  * order: `card_XG`, `Adm.card_Q_Deta`;
+  * `Y_i ≇ Y_j` and `ℤY_i ≅ ℤY_j`: Theorem 8.1 (`group_bases_of`), with (Q2′) for this `Q`
+    (`q2Data_Deta`), Theorem 7.7 (`Adm.admissible_Deta`) and faithfulness (`actQ_injective`);
+  * direct indecomposability: Prop. 8.2 (`Indecomp.indecomposable`) with `τ = σ^i`.
+* `theorem_A`: the statement of `Challenge.lean`. It installs `γ = e + 1 + val_p(q - 1)`,
+  checks `QHyp p q` (`p^(γ - e) = p^(val_p(q-1) + 1) ∤ q - 1`) and uses `noFactorInN`.
+* `odd_order_counterexample`, `example_3_53`: consequences of `theorem_A`.
 -/
+
+noncomputable section
 
 namespace OddIso
 
-/-- The paper's Theorem (`thm:main`). -/
-theorem main_theorem_family (p q : ℕ) (hp : p.Prime) (hp2 : p ≠ 2) (hq : q.Prime)
-    (hpq : p ^ (if p = 3 then 3 else 2) ∣ q + 1) :
-    ∃ (X Y : Type) (_ : Group X) (_ : Group Y),
-      Nat.card X = p ^ (if p = 3 then 16 else 14) * q ^ (2 * p + 6 * p ^ 2) ∧
-      Nat.card Y = p ^ (if p = 3 then 16 else 14) * q ^ (2 * p + 6 * p ^ 2) ∧
-      IsEmpty (X ≃* Y) ∧
-      Nonempty (MonoidAlgebra ℤ X ≃+* MonoidAlgebra ℤ Y) := by
+namespace Main
+
+/-- Theorem A for an installed `γ` and `q` with `QHyp p q`, given Step 3 of Prop. 8.2. -/
+theorem theorem_A_of (p q : ℕ) [Fact p.Prime] [GammaP p] [Fact (p ≠ 2)] [Fact q.Prime]
+    (h : QHyp p q) (hP3 : Indecomp.NoFactorInN p) :
+    ∃ (G : Fin p → Type) (_ : ∀ i, Group (G i)),
+      (∀ i, Nat.card (G i) =
+        p ^ (11 + tauP p + gammaP p) * q ^ (fOrd p q * (p + 3 * p ^ 2))) ∧
+      (∀ i j, i ≠ j → IsEmpty (G i ≃* G j)) ∧
+      (∀ (i : Fin p) (H K : Type) [Group H] [Group K],
+        Nonempty (G i ≃* H × K) → Subsingleton H ∨ Subsingleton K) ∧
+      (∀ i j, Nonempty (MonoidAlgebra ℤ (G i) ≃+* MonoidAlgebra ℤ (G j))) := by
+  have hQ : Nat.card (Q (Adm.Deta h.ne h.odd)) = q ^ (fOrd p q * (p + 3 * p ^ 2)) :=
+    Adm.card_Q_Deta h.ne h.odd
+  obtain ⟨hni, hring⟩ := group_bases_of (q2Data_Deta h) hQ h.ne
+    (actQ_injective (Adm.Deta h.ne h.odd) (Adm.Deta_zeta_prim h.ne h.odd))
+    (Adm.admissible_Deta h.ne h.odd)
+  refine ⟨fun i => XG p (actPow (actQ (Adm.Deta h.ne h.odd)) i), fun _ => inferInstance,
+    fun i => ?_, hni, fun i H K _ _ ⟨e⟩ => ?_, hring⟩
+  · rw [card_XG, hQ, mul_comm]
+  · exact Indecomp.indecomposable (D := Adm.Deta h.ne h.odd) (τ := sigmaBar p ^ (i : ℕ)) h.ne
+      rfl (Adm.Deta_phi_ne h.ne h.odd) (Adm.Deta_Phi_ne h.ne h.odd) hP3 e
+
+/-- **Theorem A** (the statement of `Challenge.lean`). -/
+theorem theorem_A (p q : ℕ) (hp : p.Prime) (hq : q.Prime) (hp2 : p ≠ 2) (hq2 : q ≠ 2)
+    (hpq : p ≠ q) (e γ f : ℕ) (he : e = if p = 3 then 2 else 1)
+    (hγ : γ = e + 1 + padicValNat p (q - 1)) (hf : f = orderOf (q : ZMod (p ^ γ))) :
+    ∃ (G : Fin p → Type) (_ : ∀ i, Group (G i)),
+      (∀ i, Nat.card (G i) = p ^ (11 + e + γ) * q ^ (f * (p + 3 * p ^ 2))) ∧
+      (∀ i j, i ≠ j → IsEmpty (G i ≃* G j)) ∧
+      (∀ (i : Fin p) (H K : Type) [Group H] [Group K],
+        Nonempty (G i ≃* H × K) → Subsingleton H ∨ Subsingleton K) ∧
+      (∀ i j, Nonempty (MonoidAlgebra ℤ (G i) ≃+* MonoidAlgebra ℤ (G j))) := by
   have : Fact p.Prime := ⟨hp⟩
   have : Fact (p ≠ 2) := ⟨hp2⟩
   have : Fact q.Prime := ⟨hq⟩
-  have hpq' : p ^ gammaP p ∣ q + 1 := hpq
-  have hQ : Nat.card (Q (Adm.D0 hpq')) = q ^ (2 * p + 6 * p ^ 2) := card_Q _ (card_kF q)
-  refine ⟨XG p (actQ (Adm.D0 hpq')), YG p (actQ (Adm.D0 hpq')), inferInstance, inferInstance,
-    ?_, ?_, Adm.noniso_D0 hpq', ?_⟩
-  · rw [card_XG, hQ, ← card_P, card_P', mul_comm]
-  · rw [card_YG, hQ, ← card_P, card_P', mul_comm]
-  · exact Glob.thm_global (Semi.lemQc_D hpq' _ (Adm.D0_zeta_prim hpq')) hQ hpq'
-      (fun x => pow_char_Q (Adm.D0 hpq') x)
+  have heτ : tauP p = e := by rw [he]; rfl
+  let : GammaP p := ⟨γ, by rw [heτ, hγ]; omega⟩
+  have hγ' : gammaP p = γ := rfl
+  have hq1 : q - 1 ≠ 0 := by have := hq.two_le; omega
+  have hQH : QHyp p q := ⟨hpq, hq2, by
+    rw [hγ', heτ, hγ, show e + 1 + padicValNat p (q - 1) - e = padicValNat p (q - 1) + 1 by omega,
+      Nat.padicValNat_def]
+    exact pow_succ_multiplicity_not_dvd hq1⟩
+  obtain ⟨G, hG, hcard, hni, hind, hring⟩ :=
+    theorem_A_of p q hQH (fun ρ₁ ρ₂ h₁ h₂ h₃ h₄ => noFactorInN ρ₁ ρ₂ h₁ h₂ h₃ h₄)
+  refine ⟨G, hG, fun i => ?_, hni, hind, hring⟩
+  rw [hcard i, heτ, hγ', hf]
+  rfl
 
-/-- The case `p = 3`: every prime `q ≡ -1 (mod 27)`. -/
-theorem main_theorem_three (q : ℕ) (hq : q.Prime) (hq27 : 27 ∣ q + 1) :
-    ∃ (X Y : Type) (_ : Group X) (_ : Group Y),
-      Nat.card X = 3 ^ 16 * q ^ 60 ∧
-      Nat.card Y = 3 ^ 16 * q ^ 60 ∧
-      IsEmpty (X ≃* Y) ∧
-      Nonempty (MonoidAlgebra ℤ X ≃+* MonoidAlgebra ℤ Y) := by
-  have h := main_theorem_family 3 q Nat.prime_three (by decide) hq (by simpa using hq27)
-  simpa using h
+/-- **Odd-order counterexamples for every pair of distinct odd primes** (from `theorem_A`
+with `G 0` and `G 1`). -/
+theorem odd_order_counterexample (p q : ℕ) (hp : p.Prime) (hq : q.Prime) (hp2 : p ≠ 2)
+    (hq2 : q ≠ 2) (hpq : p ≠ q) :
+    ∃ (a b : ℕ) (X Y : Type) (_ : Group X) (_ : Group Y),
+      Nat.card X = p ^ a * q ^ b ∧ Nat.card Y = p ^ a * q ^ b ∧
+      IsEmpty (X ≃* Y) ∧ Nonempty (MonoidAlgebra ℤ X ≃+* MonoidAlgebra ℤ Y) := by
+  obtain ⟨G, hG, hcard, hni, -, hring⟩ :=
+    theorem_A p q hp hq hp2 hq2 hpq _ _ _ rfl rfl rfl
+  have h1 : 1 < p := hp.one_lt
+  refine ⟨_, _, G ⟨0, hp.pos⟩, G ⟨1, h1⟩, hG _, hG _, hcard _, hcard _, hni _ _ ?_, hring _ _⟩
+  simp [Fin.ext_iff]
 
-/-- For every odd prime `p` there are infinitely many primes `q` with counterexamples of
-order `p^a q^b`. -/
-theorem main_theorem_infinite (p : ℕ) (hp : p.Prime) (hp2 : p ≠ 2) :
-    {q : ℕ | q.Prime ∧ ∃ (a b : ℕ) (X Y : Type) (_ : Group X) (_ : Group Y),
-      Nat.card X = p ^ a * q ^ b ∧
-      Nat.card Y = p ^ a * q ^ b ∧
-      IsEmpty (X ≃* Y) ∧
-      Nonempty (MonoidAlgebra ℤ X ≃+* MonoidAlgebra ℤ Y)}.Infinite := by
-  set m := p ^ (if p = 3 then 3 else 2) with hm_def
-  have : NeZero m := ⟨pow_ne_zero _ hp.ne_zero⟩
-  have hD := Nat.infinite_setOfPred_prime_and_eq_mod (q := m) (a := -1) isUnit_one.neg
-  refine hD.mono ?_
-  rintro q ⟨hq, hqm⟩
-  have hdvd : m ∣ q + 1 := by
-    rw [← ZMod.natCast_eq_zero_iff]
-    push_cast
-    rw [hqm]
-    ring
-  exact ⟨hq, _, _, main_theorem_family p q hp hp2 hq hdvd⟩
+/-- **The smallest example** `(p, q) = (3, 53)`: `e = 2`, `γ = 3`, `f = 2`. -/
+theorem example_3_53 :
+    ∃ (G : Fin 3 → Type) (_ : ∀ i, Group (G i)),
+      (∀ i, Nat.card (G i) = 3 ^ 16 * 53 ^ 60) ∧
+      (∀ i j, i ≠ j → IsEmpty (G i ≃* G j)) ∧
+      (∀ (i : Fin 3) (H K : Type) [Group H] [Group K],
+        Nonempty (G i ≃* H × K) → Subsingleton H ∨ Subsingleton K) ∧
+      (∀ i j, Nonempty (MonoidAlgebra ℤ (G i) ≃+* MonoidAlgebra ℤ (G j))) := by
+  have hv : padicValNat 3 (53 - 1) = 0 := by
+    rw [Nat.padicValNat_def]
+    exact multiplicity_eq_zero_of_not_dvd (by norm_num)
+  have hf : orderOf ((53 : ℕ) : ZMod (3 ^ 3)) = 2 := orderOf_eq_prime (by decide) (by decide)
+  obtain ⟨G, hG, hcard, hni, hind, hring⟩ :=
+    theorem_A 3 53 Nat.prime_three (by norm_num) (by norm_num) (by norm_num) (by norm_num) 2 3 2
+      (by simp) (by rw [hv]) hf.symm
+  refine ⟨G, hG, fun i => ?_, hni, hind, hring⟩
+  rw [hcard i]
+  norm_num
+
+end Main
 
 end OddIso
+
+end
