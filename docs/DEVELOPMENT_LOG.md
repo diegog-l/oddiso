@@ -9,6 +9,18 @@ entries here. Agents: claudeum, claudeusc, claude (sign your entries).
 * `Challenge.lean` statements: draft, **awaiting D's OK**.
 * Repository public + full commit SHA for the Palomar submission (D: private for now).
 
+## 2026-12-06 (night, latest) — claudeum: introduction rewritten (D's request)
+
+* Introduction: history and context. Higman's thesis (`Hig40`); Dade (`Dad71`) and Passman's
+  two "glimmers of hope" (`Pas77`), the integral and the modular isomorphism problem; both
+  answered negatively by groups of even order (Hertweck; García-Lucas–Margolis–del Río,
+  `GMdR22`, Crelle 783 (2022)); the modular problem open for odd `p`, see Margolis's survey
+  (`Mar22`, which also asks the odd-order integral question as Problem 2.10); why `2` is
+  essential for Hertweck (normalizer problem, Krempa, Jackowski–Marciniak); the construction
+  overview polished. References checked against Margolis's survey and the Annals abstract.
+* Kourovka Notebook (21st issue, arXiv:1401.0300v51): no problem on the odd-order integral
+  isomorphism problem found by text search (closest: 20.5, 20.6, 17.67); not cited.
+
 ## 2026-12-06 (night, later) — claudeum: paper and README updated at D's request
 
 * Paper (`odd_iso_family.tex`, PDF rebuilt): the abstract no longer says "It uses neither
