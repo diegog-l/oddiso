@@ -30,11 +30,11 @@ sources:
     note: >-
       From the paper's statement on the use of AI: "The constructions, proofs and text of this
       paper were produced by Claude, a large language model made by Anthropic, in sessions with
-      the named author in November–December 2026; the question marks around the author's name refer to
-      this. The author declares not to have read the paper in full yet, and intends both to do
-      so and to write a human account of this note in the form of a paper, to be submitted to
-      the arXiv. The Lean formalization described below was also written by Claude." (The paper's
-      byline is "¿Diego García-Lucas?".)
+      the named author in November–December 2026. The author declares not to have read the
+      paper in full yet; this is why the author's name is set between question marks. The
+      author intends both to read it and to write a human account of this note in the form of
+      a paper, to be submitted to the arXiv. The Lean formalization described below was also
+      written by Claude." (The paper's byline is "¿Diego García-Lucas?".)
     license: "unknown"
     author_endorsement: "participated"
   - title: "A counterexample to the isomorphism problem for integral group rings"
