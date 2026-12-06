@@ -2,8 +2,9 @@
 
 * `odd_iso_family.tex`, `odd_iso_family.pdf` — the paper.
 * `checks/` — scripts for the computer checks mentioned in the paper.
-* `lean/` — a Lean 4 + Mathlib formalization of the paper (**in progress**), in the layout of
-  the [Palomar registry](https://palomar-registry.org/how-to-submit) with project path `lean`:
+* `lean/` — a Lean 4 + Mathlib formalization of Theorem A of the paper (all proofs complete,
+  no `sorry`), in the layout of the [Palomar registry](https://palomar-registry.org/how-to-submit)
+  with project path `lean`:
   `lean/Challenge.lean` states Theorem A using Mathlib only; `lean/Solution.lean` restates the
   same statements with the same types and derives them from the library `lean/OddIso/` (root
   module `lean/OddIso.lean`, main results in `lean/OddIso/Main.lean`).
@@ -26,4 +27,4 @@ On Windows the library uses `--tstack=262144` (see `lean/lakefile.toml`).
 
 ## License
 
-Apache-2.0 (`LICENSE`), as for the earlier Lean projects; Palomar requires a licence file at the repository root.
+Apache-2.0 (`LICENSE`); Palomar requires a licence file at the repository root.

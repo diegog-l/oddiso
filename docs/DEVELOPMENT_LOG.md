@@ -7,8 +7,23 @@ entries here. Agents: claudeum, claudeusc, claude (sign your entries).
 ## Open items
 
 * `Challenge.lean` statements: draft, **awaiting D's OK**.
-* Repository public + full commit SHA for the Palomar submission (D's decision).
-* The paper says the result "has not been formalized": ask D before changing it.
+* Repository public + full commit SHA for the Palomar submission (D: private for now).
+
+## 2026-12-06 (night, later) — claudeum: paper and README updated at D's request
+
+* Paper (`odd_iso_family.tex`, PDF rebuilt): the abstract no longer says "It uses neither
+  reduced norms nor strong approximation" (D: meaningless). The introduction now explains why
+  Hertweck's construction depends on the prime 2: its main ingredient is a subgroup with a
+  non-inner automorphism that becomes inner in `ℤG` (a counterexample to the normalizer
+  problem, as the abstract of Hertweck's Annals paper says); such automorphisms form an
+  elementary abelian 2-group modulo inner ones (Krempa) and are inner when `G` has a normal
+  Sylow 2-subgroup (Jackowski–Marciniak, J. Pure Appl. Algebra 44 (1987), 241–250, new
+  reference `JM87`); so the normalizer problem has a positive answer in odd order. The
+  statement on the use of AI now says what was formalized in Lean and checked (kernel-checked
+  proofs, standard axioms only, changes of route, Remark `rem:bases` not formalized,
+  statements compared with the paper by an AI session only).
+* README: no reference to earlier Lean projects; the formalization is described as complete.
+* Repository stays private for now (D).
 
 ## 2026-12-06 (night) — claudeum: Theorem A proved; Palomar files
 
