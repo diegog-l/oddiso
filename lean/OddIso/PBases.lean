@@ -1,35 +1,24 @@
 module
 
-public import OddIso.Main
+public import OddIso.ThmB
+public import OddIso.IdemD
+public import OddIso.IdemE
 
 @[expose] public section
 
 /-!
-# `p` pairwise non-isomorphic group bases (`thm:pbases`, `cor:pbases`)
+# The groups `Y_j = Q ⋊_{σ^j} P` (Theorem 8.1)
 
 For `j : ℕ` let `Y_j = Q ⋊_{σ^j} P` (`x ∈ P` acts on `Q` as `σ^j(x̄)`; `XG p (actPow act j)`),
-so `Y_0 ≅ X` (`σ^0 = 1`) and `Y_1` is `YG p act` up to unfolding. Then `ℤY_j ≅ ℤY_{j+1}` for
-every `j`, and for admissible `Q` the groups `Y_0, …, Y_{p-1}` (indexed by `Fin p`) are
-pairwise non-isomorphic (Theorem 4.9 with `σ` replaced by `σ^m`, `p ∤ m`).
+so `Y_0 = X` and `Y_1 = YG p act` up to unfolding.
 
-**Route vs the paper.** `Y_j` is the abstract `Q ⋊_{σ^j} P`, not the unit group
-`⟨Q, S, κ^j s⟩`; the paper's description of `Y_j` as such a group is not formalized (for
-`j ≠ 1`), and `cor:pbases` does not need it. `ℤY_j ≅ ℤY_{j+1}` is obtained by applying
-Theorem 7.3 (`Glob.thm_global`) to `Q` with the action twisted by `σ^j` (Lemma 4.5(c) transfers
-since `σ z = z`), instead of re-running Steps 1–2 of the paper with twisted data
-(`v'`, `n'_i`, `κ^j`). Neither admissibility nor faithfulness is needed for this part.
-
-* `sigmaBar_pow_apply`, `sigmaBar_pow_p`, `sigmaBar_zbar`: `σ^n x = x v̄^{n φ(x)}`, `σ^p = 1`,
-  `σ(z) = z`.
-* `sigmaBar_pow_modEq`, `sigmaBar_pow_zbar`: `σ^n` depends on `n mod p`; `σ^n z = z`.
-* `lemQc_comp`, `admissible_comp`: Lemma 4.5(c) and admissibility survive twisting the action
-  by an automorphism `τ` of `P̄` (with `τ z = z` for Lemma 4.5(c)).
-* Uses `XY.thm_noniso_tau` (in `XY.lean`): Theorem 4.9 for `Q ⋊_τ P`, for any `τ` not induced by an
-  automorphism of `P` preserving `N`.
-* `prop_P_e_pow`: for `p ∤ m`, `σ^m` is not induced (from `prop_P_e`).
-* `actPow`, `actPow_add`, `ringEquiv_succ`, `ringEquiv_zero`, `noniso_add`, `group_bases_of`:
-  the groups `Y_j` and the two halves of `cor:pbases` for an abstract admissible `Q`.
-* `main_theorem_group_bases`: the Lean form of `cor:pbases`, for `Q(D₀)`.
+* `ringEquiv_succ`, `ringEquiv_zero`: `ℤY_j ≅ ℤY_{j+1}` by Theorem B (`XY.thmB`) for the
+  action `act ∘ σ^j`: the data `D_i` exist for every action (`XY.dData`), and (Q2′) transfers
+  from `act` to `act ∘ σ^j` because `ψ̄ ∘ σ = ψ̄` (`Q2Data.comp`, `psiBar_sigmaBar_pow`). This
+  replaces the paper's direct construction of `Y_j` inside `ℤ[1/p]X` for `j ≥ 2`.
+* `noniso_add`: `Y_i ≇ Y_{i+m}` for `p ∤ m` (Theorem 5.4 / Corollary 5.6 with `σ^m`,
+  `prop_P_e_pow`), for admissible faithful actions.
+* `group_bases_of`: the two halves of Theorem 8.1 for an abstract `Q`.
 -/
 
 noncomputable section
@@ -82,17 +71,17 @@ theorem sigmaBar_pow_modEq {n n' : ℕ} (h : n ≡ n' [MOD p]) : sigmaBar p ^ n 
     conv_lhs => rw [← Nat.div_add_mod k p, pow_add, pow_mul, sigmaBar_pow_p, one_pow, one_mul]
   rw [key n, key n', h]
 
-/-- `σ` fixes `z = ā^(p^(β-1))` (`φ(ā) = 0`). -/
-theorem sigmaBar_zbar : sigmaBar p (zbar (p := p)) = zbar (p := p) := by
-  rw [zbar_eq, sigmaBar_spec]
-  have ha : phiP p (a p) = 1 := rfl
-  rw [map_pow, ha, one_pow, toAdd_one, ZMod.val_zero, pow_zero, mul_one]
+/-- `ψ(v) = 0`, so `ψ̄ ∘ v̄^{(·)} = 1`. -/
+theorem psiBar_vPow (k : Multiplicative (ZMod p)) : psiBar p (vPow p k) = 1 := by
+  show psiBar p ((v p : Pbar p) ^ (Multiplicative.toAdd k).val) = 1
+  rw [map_pow, psiBar_mk]
+  have : psiP p (v p) = 1 := by
+    rw [psiP, MonoidHom.comp_apply, v, ofA, SemidirectProduct.rightHom_inl, map_one]
+  rw [this, one_pow]
 
-/-- `σ^n z = z`. -/
-theorem sigmaBar_pow_zbar (n : ℕ) : (sigmaBar p ^ n) (zbar (p := p)) = zbar (p := p) := by
-  induction n with
-  | zero => rfl
-  | succ n ih => rw [pow_succ (sigmaBar p) n, MulAut.mul_apply, sigmaBar_zbar, ih]
+/-- `ψ̄ ∘ σ^n = ψ̄`. -/
+theorem psiBar_sigmaBar_pow (n : ℕ) (x : Pbar p) : psiBar p ((sigmaBar p ^ n) x) = psiBar p x := by
+  rw [sigmaBar_pow_apply, map_mul, map_pow, psiBar_vPow, one_pow, mul_one]
 
 /-- Prop. 3.2(e) for powers: for `p ∤ m`, no automorphism of `P` mapping `N` onto `N`
 induces `σ^m`. If `β` induced `σ^m`, then `β^{m'}` with `m m' ≡ 1 (mod p)` would induce `σ`. -/
@@ -176,13 +165,17 @@ theorem admissible_comp (τ : Pbar p ≃* Pbar p) (hadm : Admissible p act) :
 
 variable [Finite Qg]
 
-/-- Lemma 4.5(c) is invariant under `act ↦ act ∘ τ` when `τ z = z`. -/
-theorem lemQc_comp (τ : Pbar p ≃* Pbar p) (hτ : τ (zbar (p := p)) = zbar (p := p))
-    (hQc : Semi.LemQc act) : Semi.LemQc (act.comp τ.toMonoidHom) := by
-  intro e he hne
-  show Semi.actQQ act (τ (zbar (p := p))) e ≠ e
-  rw [hτ]
-  exact hQc e he hne
+/-- (Q2′) survives twisting the action by `τ` if `ψ̄ ∘ τ = ψ̄`. -/
+def Q2Data.comp {act : Pbar p →* MulAut Qg} (E : Q2Data p act) (τ : Pbar p ≃* Pbar p)
+    (hτ : ∀ g, psiBar p (τ g) = psiBar p g) : Q2Data p (act.comp τ.toMonoidHom) where
+  E := E.E
+  mul_E := E.mul_E
+  sum_E := E.sum_E
+  central_E := E.central_E
+  act_E g k := by
+    rw [← hτ g]
+    exact E.act_E (τ g) k
+  integral_E := E.integral_E
 
 end Twist
 
@@ -206,34 +199,36 @@ theorem actPow_add (j m : ℕ) :
 omit [Finite Qg] in
 /-- `Y_{j+m} ≅ Q ⋊ P` with the action `(act ∘ σ^j) ∘ σ^m`. -/
 theorem xg_actPow_add (j m : ℕ) :
-    Nonempty (XG p (actPow act (j + m)) ≃* XG p ((actPow act j).comp (sigmaBar p ^ m).toMonoidHom)) :=
+    Nonempty (XG p (actPow act (j + m)) ≃*
+      XG p ((actPow act j).comp (sigmaBar p ^ m).toMonoidHom)) :=
   sd_mulEquiv_of_eq (congrArg (fun φ => φ.comp (QuotientGroup.mk' (N p))) (actPow_add act j m))
 
-/-- `ℤY_j ≅ ℤY_{j+1}` (Theorem 7.3 for the action twisted by `σ^j`). -/
-theorem ringEquiv_succ {q b : ℕ} [Fact q.Prime] (hQc : Semi.LemQc act) (hQ : Nat.card Qg = q ^ b)
-    (hpq : p ^ gammaP p ∣ q + 1) (hQe : ∀ x : Qg, x ^ q = 1) (j : ℕ) :
+variable {act}
+
+/-- `ℤY_j ≅ ℤY_{j+1}` (Theorem B for the action twisted by `σ^j`). -/
+theorem ringEquiv_succ (E : Q2Data p act) (j : ℕ) :
     Nonempty (MonoidAlgebra ℤ (XG p (actPow act j)) ≃+*
       MonoidAlgebra ℤ (XG p (actPow act (j + 1)))) := by
-  have hQc' : Semi.LemQc (actPow act j) :=
-    lemQc_comp p act (sigmaBar p ^ j) (sigmaBar_pow_zbar p j) hQc
-  obtain ⟨e₁⟩ := Glob.thm_global hQc' hQ hpq hQe
+  obtain ⟨e₁⟩ := XY.thmB p (actPow act j)
+    (Q2Data.comp p E (sigmaBar p ^ j) (psiBar_sigmaBar_pow p j))
+    (XY.dData p (actPow act j))
   have h : (actPow act j).comp (sigmaBar p).toMonoidHom = actPow act (j + 1) := by
     rw [actPow_add, pow_one]
-  obtain ⟨e₂⟩ := sd_ringEquiv_of_eq
-    (congrArg (fun φ => φ.comp (QuotientGroup.mk' (N p))) h)
+  obtain ⟨e₂⟩ := sd_ringEquiv_of_eq (congrArg (fun φ => φ.comp (QuotientGroup.mk' (N p))) h)
   exact ⟨e₁.trans e₂⟩
 
 /-- `ℤY_0 ≅ ℤY_j` for every `j`. -/
-theorem ringEquiv_zero {q b : ℕ} [Fact q.Prime] (hQc : Semi.LemQc act) (hQ : Nat.card Qg = q ^ b)
-    (hpq : p ^ gammaP p ∣ q + 1) (hQe : ∀ x : Qg, x ^ q = 1) (j : ℕ) :
-    Nonempty (MonoidAlgebra ℤ (XG p (actPow act 0)) ≃+* MonoidAlgebra ℤ (XG p (actPow act j))) := by
+theorem ringEquiv_zero (E : Q2Data p act) (j : ℕ) :
+    Nonempty (MonoidAlgebra ℤ (XG p (actPow act 0)) ≃+*
+      MonoidAlgebra ℤ (XG p (actPow act j))) := by
   induction j with
   | zero => exact ⟨RingEquiv.refl _⟩
   | succ j ih =>
     obtain ⟨e₁⟩ := ih
-    obtain ⟨e₂⟩ := ringEquiv_succ act hQc hQ hpq hQe j
+    obtain ⟨e₂⟩ := ringEquiv_succ E j
     exact ⟨e₁.trans e₂⟩
 
+variable (act) in
 /-- `Y_i ≇ Y_{i+m}` for `p ∤ m`, if `(P̄, Q)` is admissible and `act` faithful. -/
 theorem noniso_add {q b : ℕ} [Fact q.Prime] (hQ : Nat.card Qg = q ^ b) (hpq : p ≠ q)
     (hfaith : Function.Injective act) (hadm : Admissible p act) (i m : ℕ) (hm : ¬ p ∣ m) :
@@ -245,53 +240,29 @@ theorem noniso_add {q b : ℕ} [Fact q.Prime] (hQ : Nat.card Qg = q ^ b) (hpq : 
   obtain ⟨e⟩ := xg_actPow_add act i m
   exact ⟨fun f => h.false (f.trans e)⟩
 
-variable {act} in
-/-- `cor:pbases` for an admissible, faithful action satisfying the hypotheses of Theorem 7.3. -/
-theorem group_bases_of {q b : ℕ} [Fact q.Prime] (hQc : Semi.LemQc act) (hQ : Nat.card Qg = q ^ b)
-    (hpq : p ^ gammaP p ∣ q + 1) (hQe : ∀ x : Qg, x ^ q = 1) (hfaith : Function.Injective act)
-    (hadm : Admissible p act) :
+/-- **Theorem 8.1**, ring isomorphisms and non-isomorphism, for an admissible faithful action
+with (Q2′). -/
+theorem group_bases_of {q b : ℕ} [Fact q.Prime] (E : Q2Data p act) (hQ : Nat.card Qg = q ^ b)
+    (hpq : p ≠ q) (hfaith : Function.Injective act) (hadm : Admissible p act) :
     (∀ i j : Fin p, i ≠ j → IsEmpty (XG p (actPow act i) ≃* XG p (actPow act j))) ∧
       (∀ i j : Fin p, Nonempty (MonoidAlgebra ℤ (XG p (actPow act i)) ≃+*
         MonoidAlgebra ℤ (XG p (actPow act j)))) := by
-  have hpq' : p ≠ q := p_ne_q hpq
   have hlt : ∀ i j : Fin p, (i : ℕ) < j →
       IsEmpty (XG p (actPow act i) ≃* XG p (actPow act j)) := by
     intro i j hij
     have hm : ¬ p ∣ ((j : ℕ) - i) := fun hd =>
       absurd (Nat.le_of_dvd (by omega) hd) (by have := j.2; omega)
-    have h := noniso_add act hQ hpq' hfaith hadm i ((j : ℕ) - i) hm
+    have h := noniso_add act hQ hpq hfaith hadm i ((j : ℕ) - i) hm
     rwa [Nat.add_sub_cancel' hij.le] at h
   refine ⟨fun i j hij => ?_, fun i j => ?_⟩
   · rcases lt_or_gt_of_ne (Fin.val_injective.ne hij) with h | h
     · exact hlt i j h
     · exact ⟨fun f => (hlt j i h).false f.symm⟩
-  · obtain ⟨ei⟩ := ringEquiv_zero act hQc hQ hpq hQe i
-    obtain ⟨ej⟩ := ringEquiv_zero act hQc hQ hpq hQe j
+  · obtain ⟨ei⟩ := ringEquiv_zero E i
+    obtain ⟨ej⟩ := ringEquiv_zero E j
     exact ⟨ei.symm.trans ej⟩
 
 end Bases
-
-/-- `cor:pbases`: for every odd prime `p` and prime `q ≡ -1 (mod p^β)` there are `p` pairwise
-non-isomorphic groups of order `p^(16 or 14) · q^(2p + 6p²)` with isomorphic integral group
-rings: `Y_j = Q(D₀) ⋊_{σ^j} P`, `j = 0, …, p − 1`. -/
-theorem main_theorem_group_bases (p q : ℕ) (hp : p.Prime) (hp2 : p ≠ 2) (hq : q.Prime)
-    (hpq : p ^ (if p = 3 then 3 else 2) ∣ q + 1) :
-    ∃ (G : Fin p → Type) (_ : ∀ i, Group (G i)),
-      (∀ i, Nat.card (G i) = p ^ (if p = 3 then 16 else 14) * q ^ (2 * p + 6 * p ^ 2)) ∧
-      (∀ i j, i ≠ j → IsEmpty (G i ≃* G j)) ∧
-      (∀ i j, Nonempty (MonoidAlgebra ℤ (G i) ≃+* MonoidAlgebra ℤ (G j))) := by
-  have : Fact p.Prime := ⟨hp⟩
-  have : Fact (p ≠ 2) := ⟨hp2⟩
-  have : Fact q.Prime := ⟨hq⟩
-  have hpq' : p ^ gammaP p ∣ q + 1 := hpq
-  have hQ : Nat.card (Q (Adm.D0 hpq')) = q ^ (2 * p + 6 * p ^ 2) := card_Q _ (card_kF q)
-  obtain ⟨hne, hiso⟩ := group_bases_of (act := actQ (Adm.D0 hpq'))
-    (Semi.lemQc_D hpq' _ (Adm.D0_zeta_prim hpq')) hQ hpq'
-    (fun x => pow_char_Q (Adm.D0 hpq') x)
-    (actQ_injective (Adm.D0 hpq') (Adm.D0_zeta_prim hpq')) (Adm.admissible_D0 hpq')
-  refine ⟨fun i => XG p (actPow (actQ (Adm.D0 hpq')) i), fun i => inferInstance,
-    fun i => ?_, hne, hiso⟩
-  rw [card_XG, hQ, ← card_P, card_P', mul_comm]
 
 end OddIso
 

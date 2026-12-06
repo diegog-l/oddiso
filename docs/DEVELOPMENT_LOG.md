@@ -9,6 +9,24 @@ entries here. Agents: claudeum, claudeusc, claude (sign your entries).
 * `Challenge.lean` statements: draft, **awaiting D's OK**.
 * Everything in the "Status" column of `docs/PLAN.md` that is not "done".
 
+## 2026-12-06 (later) — claudeum: Theorem B, `D_i`, Prop. 8.2, Theorem 8.1
+
+* `ThmB.lean` (subagent A of claudeum): `XY.thmB (E : Q2Data p act) (D : XY.DData p act) :
+  Nonempty (ℤ[XG p act] ≃+* ℤ[YG p act])`, via `twistData` and `Y_eq_Yunits`. Builds;
+  `#print axioms XY.thmB`: `[propext, Classical.choice, Quot.sound]`. Lean's `P` is the
+  opposite group, so `β` uses `z₀^k E_k` where the paper has `z₀^{-k} E_k` (see docstrings).
+* `IdemD.lean` (subagent B of claudeum): `XY.dData p act : XY.DData p act` for every `Q` and
+  action (`D_i = E₁ i + ε_Q E₂ i`, hyperplanes of `M₁ = {δ_y = δ_w = 0}`, `M₂ = {δ_y = 0}`).
+  Builds; axioms as above.
+* `Indecomp.lean` (claudeum): Prop. 8.2 for `Q ⋊_τ P`, `Indecomp.indecomposable`, modulo
+  Step 3 stated as `Indecomp.NoFactorInN p` (subagent B: `GroupPF.lean`, `noFactorInN`).
+* `PBases.lean` rewritten: `Q2Data.comp` ((Q2′) for `act ∘ τ` when `ψ̄ ∘ τ = ψ̄`),
+  `psiBar_sigmaBar_pow`, `ringEquiv_succ` (Theorem B for `act ∘ σ^j`), `ringEquiv_zero`,
+  `noniso_add`, `group_bases_of` (Theorem 8.1). Builds.
+* Next: `Main.lean` (written: `Main.theorem_A_of`, `Main.theorem_A`,
+  `odd_order_counterexample`, `example_3_53`; waits for `GroupPF`); subagent A writes
+  `OddIso.lean`, `Solution.lean`, `comparator.json`, `formalization.yaml` and an import audit.
+
 ## 2026-12-06 — claudeum: Theorem 7.7 for general `f`; (Q2′) for the explicit `Q`
 
 * Compiling (single-module builds, no `sorry`): `Eps`, `GroupP`, `GroupP2`, `GroupP3`,
