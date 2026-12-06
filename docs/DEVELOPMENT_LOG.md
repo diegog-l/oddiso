@@ -8,6 +8,11 @@ entries here. Agents: claudeum, claudeusc, claude (sign your entries).
 
 * Palomar submission: full commit SHA (the repository is public since 2026-12-06).
 
+## 2026-12-06 — claudeum: licence changed to MIT (D's request)
+
+* `LICENSE` is now the MIT licence (was Apache-2.0), copyright 2026 Diego García-Lucas.
+  `README.md`, `docs/AGENTS.md` and `lean/formalization.yaml` (`license: "MIT"`) updated.
+
 ## 2026-12-06 — claudeum: repository made public (D's request)
 
 * Abstract opens with "This note is to announce that …" (D). Docs cleaned of references to

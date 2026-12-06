@@ -12,7 +12,7 @@ project:
     and the smallest instance (p, q) = (3, 53), of order 3^16 * 53^60.
   authors:
     - "Diego García-Lucas"
-  license: "Apache-2.0"
+  license: "MIT"
   responsible_maintainers:
     - "Diego García-Lucas"
 

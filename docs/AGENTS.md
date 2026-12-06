@@ -16,7 +16,7 @@ repository root; the GitHub repository `diegog-l/oddiso` (branch `main`) is the 
   `propext`, `Classical.choice`, `Quot.sound` — no `sorry`, no `axiom`, no `native_decide`
   (plain `decide` is fine); `lean-toolchain`, `lakefile.toml`, `lake-manifest.json`,
   `Challenge.lean`, `Solution.lean`, `comparator.json`, `formalization.yaml` in `lean/`;
-  licence (`LICENSE`, Apache-2.0) at the root. Submission needs a public repository (public
+  licence (`LICENSE`, MIT) at the root. Submission needs a public repository (public
   since 2026-12-06) and a full commit SHA.
 * Statements in `lean/Challenge.lean` change only with D's typed OK. The current statements
   have been checked by D (2026-12-06).

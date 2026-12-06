@@ -28,4 +28,4 @@ On Windows the library uses `--tstack=262144` (see `lean/lakefile.toml`).
 
 ## License
 
-Apache-2.0 (`LICENSE`); Palomar requires a licence file at the repository root.
+MIT (`LICENSE`); Palomar requires a licence file at the repository root.
