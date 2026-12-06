@@ -9,6 +9,30 @@ entries here. Agents: claudeum, claudeusc, claude (sign your entries).
 * `Challenge.lean` statements: draft, **awaiting D's OK**.
 * Everything in the "Status" column of `docs/PLAN.md` that is not "done".
 
+## 2026-12-06 — claudeum: Theorem 7.7 for general `f`; (Q2′) for the explicit `Q`
+
+* Compiling (single-module builds, no `sorry`): `Eps`, `GroupP`, `GroupP2`, `GroupP3`,
+  `GroupZ`, `Models`, `XY`, `GroupQ`, `HomH`, `Kappa`, `Field`, all of `Adm/*`, `Twist/*`,
+  `Grading`, `Hyper`, `Q2`, `DData`, `IdemE`. Not compiling (old route, to be rewritten):
+  `Main`, `PBases`; `Tools` unchecked.
+* `Adm/Steps.step3`: `ρ(ā) = ā^{q^m}` with `m < f` and `f_U`, `f_M` `Fr^m`-semilinear.
+* `Adm/Final`: Theorem 7.7 for general `f` (`Deta`, `admissible_Deta`, `noniso_Deta`), via
+  `mapF` (coordinatewise `Fr^j`), `qAut` (`ρ_{q^j}`), `Field.not_dvd_p_mul`.
+* `Q2.lean`: `psiP`, `P1`, `psiBar`, and the interface `Q2Data act` (hypothesis (Q2′) of
+  Theorem B: idempotents `E_k`). `DData.lean`: the interface `XY.DData act` (Lemma 4.6, with
+  the formula for `D' = 1 - Σ D_i`).
+* `IdemE.lean` (character-free Lemma 6.5(c)): `q2Data D h hζ : Q2Data p (actQ D)` for every
+  `D` with `ζ` primitive, and `q2Data_Deta h : Q2Data p (actQ (Adm.Deta h.ne h.odd))`. The
+  `η_ω` are hyperplane idempotents of `M` and `U` (`Om D`, `etaQ`); stabilizers in `ker ψ̄`
+  (`stabilizer_le_ker`) by `g^{p^τ} = ā^{n p^τ}` (`pow_tauP_eq`) acting as a scalar of order
+  `p^{γ-τ}`; graded by `exists_orbit_grading_inv`.
+* Subagents of claudeum, running: A — `ThmB.lean`, `XY.thmB (E : Q2Data p act)
+  (D : XY.DData p act) : Nonempty (ℤ[XG p act] ≃+* ℤ[YG p act])`; B — `IdemD.lean`,
+  `XY.dData : XY.DData p act` (for every `Q` and action).
+* Next: rewrite `PBases` (Theorem B for `σ^j` by iterating with `act ∘ σ^j`; `Q2Data`
+  transfers along `τ` with `ψ̄ ∘ τ = ψ̄`); Prop. 3.2(f) and Prop. 8.2 (indecomposability);
+  `Main` (Theorem A with `Deta`); `Solution.lean`, `comparator.json`, `formalization.yaml`.
+
 ## 2026-12-05 (late) — claudeum: general `f`, handoff notes
 
 * `docs/AGENTS.md`: instructions for agents taking over (rules, Windows build pitfalls, the

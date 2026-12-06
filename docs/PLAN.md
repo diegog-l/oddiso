@@ -39,26 +39,28 @@ called "old" below.
 
 | Paper | Content | Module(s) | Status |
 |---|---|---|---|
-| Conventions | `ε_L` | `Eps` | reused (old `Tools`/`Kappa`) |
-| §2 Lemma 2.3 (approx) | elementary approximation at `p` | `Twist/Approx` | **new** (subagent A) |
-| §2 Lemma 2.4 (W) | Whitehead: `D' + Σ θ^{-i} D_i` is a product of elementary units | `Twist/Whitehead` | **new** (subagent A) |
-| §2 Lemma 2.5 (atp), Thm 2.1 (twist) | `Y_j` group basis of `ℤ[1/p]X`; `ℤX ≅ ℤY_j` | `Twist/Twist` | **new** (subagent A) |
-| §3 Constr. 3.1, Prop. 3.2(a)–(e) | `P`, `N`, `σ`, … with `|a| = p^γ` | `GroupP`, `GroupP2`, `GroupP3`, `GroupZ` | adapt old (γ general) |
-| §3 Prop. 3.2(d) | `z₀ ∈ [x, R₅u]`, `v ∈ [x, R₃w ⊕ R₅u]` for `x ∉ S` | `GroupP*` | adapt old (conjugacy lemmas) |
-| §3 Prop. 3.2(f) | `Z(P) ∩ N = Z ≤ [P,P]` | new | **new** |
-| §4 Lemma 4.2 (grading) | (a) orbit grading; (b) hyperplane idempotents; (c) | `Grading`, `Hyper` | **new** (subagent B) |
-| §4.1 `κ`, Lemma 4.3, Lemma 4.4 (`Y_j ≅ Q ⋊_{σ^j} P`) | | `Kappa` | adapt old |
-| §4.2 `θ`, Lemma 4.5 | central unit | `Theta` | **new** |
-| §4.3 `D_i`, Lemma 4.6 | idempotents | `Dmat` | **new** |
-| §4 Thm 4.1 (B) | `ℤ[Q ⋊_σ P] ≅ ℤ[Q ⋊ P]` | `ThmB` | **new** |
-| §5 Prop. 5.1, Cor. 5.3, Lemma 5.5 | non-isomorphism criterion | `XY` | reuse old |
-| §6 Lemmas 6.2, 6.3 (models, H), Constr. 6.4, Lemma 6.5 (Q) (a)(b) | | `Models`, `HomH`, `GroupQ`, `Field` | adapt old (`k = 𝔽_{q^f}`) |
-| §6 Lemma 6.5(c) | (Q2) | `QTwo` | **new**, character-free: hyperplanes of `M` and `U` |
-| §6 Lemma 6.7 (Abar) | semilinear criterion | `Adm/Steps` | adapt old (general Frobenius power) |
-| §7 Prop. 7.1, Lemma 7.2, Prop. 7.3, Lemma 7.4, Thm 7.5 | `Γ₁` | `Adm/*` | reuse old |
-| §7 Lemma 7.6 (`ρ_ε`), Thm 7.7 (explicit, with `η`) | other cosets | `Adm/Final` | **new** |
-| §8 Prop. 8.2 | direct indecomposability | `Indecomp` | **new** |
-| §8 Thm 8.1, Theorem A | assembly | `Main` | **new** |
+| Conventions | `ε_L` | `Eps` | done (reused) |
+| §2 Lemma 2.3 (approx) | elementary approximation at `p` | `Twist/Approx` | done |
+| §2 Lemma 2.4 (W) | Whitehead: `D' + Σ θ^{-i} D_i` is a product of elementary units | `Twist/Whitehead` | done |
+| §2 Lemma 2.5 (atp), Thm 2.1 (twist) | `Y_j` group basis of `ℤ[1/p]X`; `ℤX ≅ ℤY_j` (`j = 1`) | `Twist/Twist` | done |
+| §3 Constr. 3.1, Prop. 3.2(a)–(e) | `P`, `N`, `σ`, … with `|a| = p^γ` | `GroupP`, `GroupP2`, `GroupP3`, `GroupZ` | done (γ general) |
+| §3 Prop. 3.2(d) | `z₀ ∈ (1-c)(M₁)`, `v ∈ (1-c)(M₂)` for `φ(c) ≠ 0` | `GroupP2.zA_vA_mem_imC_sub` | done |
+| §3 Prop. 3.2(f) | `Z(P) ∩ N = Z ≤ [P,P]` | new | **open** |
+| §4 Lemma 4.2 (grading) | (a) orbit grading; (b) hyperplane idempotents; (c) | `Grading`, `Hyper` | done |
+| §4.1 `κ`, Lemma 4.3, Lemma 4.4 (`Y ≅ Q ⋊_σ P`) | | `Kappa` | done (reused) |
+| §4 (Q2′) interface, `ψ`, `P₁` | `Q2Data act` | `Q2` | done |
+| §4.3 `D_i`, Lemma 4.6 | interface `DData act`; construction | `DData`, `IdemD` | interface done; `IdemD` in progress (subagent B of claudeum) |
+| §4.2 `θ`, Lemma 4.5, Thm 4.1 (B) | `thmB : Q2Data → DData → ℤX ≅ ℤY` | `ThmB` | in progress (subagent A of claudeum) |
+| §4 Thm B for `σ^j` | iterate with `act ∘ σ^j` | `PBases` (rewrite) | **open** |
+| §5 Prop. 5.1, Cor. 5.3, Lemma 5.5 | non-isomorphism criterion | `XY` | done (reused) |
+| §6 Lemmas 6.2, 6.3, Constr. 6.4, Lemma 6.5 (a)(b) | models, `H`, `Q` | `Models`, `HomH`, `GroupQ`, `Field` | done (`k = 𝔽_{q^f}`) |
+| §6 Lemma 6.5(c) | (Q2′) for `Q(D)` | `IdemE` (`q2Data`, `q2Data_Deta`) | done modulo build (claudeum) |
+| §6 Lemma 6.7 (Abar) | semilinear criterion, general `f` | `Adm/Steps` (`step3`) | done |
+| §7 Prop. 7.1, Lemma 7.2, Prop. 7.3, Lemma 7.4, Thm 7.5 | `Γ₁` | `Adm/*` | done (reused) |
+| §7 Thm 7.7 (explicit, with `η`) | `(P̄, Q(ζ, φ_η, Φ₀))` admissible; `X ≇ Y` | `Adm/Final` (`admissible_Deta`, `noniso_Deta`) | done |
+| §8 Prop. 8.2 | direct indecomposability | `Indecomp` | **open** |
+| §8 Thm 8.1, Theorem A | assembly | `Main` (rewrite: `Deta`, new `card_Q`) | **open** |
+| Palomar | `Solution.lean`, `comparator.json`, `formalization.yaml` | `lean/` | **open** |
 
 Deviation (planned): (Q2) is used only through the idempotents `E_k`. Instead of primitive
 idempotents of `Z(ℚQ)` (character theory), the formalization takes the idempotents
