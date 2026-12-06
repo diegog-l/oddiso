@@ -16,13 +16,11 @@ repository root; the GitHub repository `diegog-l/oddiso` (branch `main`) is the 
   `propext`, `Classical.choice`, `Quot.sound` — no `sorry`, no `axiom`, no `native_decide`
   (plain `decide` is fine); `lean-toolchain`, `lakefile.toml`, `lake-manifest.json`,
   `Challenge.lean`, `Solution.lean`, `comparator.json`, `formalization.yaml` in `lean/`;
-  licence (`LICENSE`, Apache-2.0) at the root. Submission needs a public repository and a full
-  commit SHA (D's decision; the repository is private for now).
+  licence (`LICENSE`, Apache-2.0) at the root. Submission needs a public repository (public
+  since 2026-12-06) and a full commit SHA.
 * Statements in `lean/Challenge.lean` change only with D's typed OK. The current statements
   have been checked by D (2026-12-06).
-* Do not edit the paper `odd_iso_family.tex` without asking D. In particular the paper says the
-  result "has not been formalized": ask D before changing that. The paper must not cite or
-  mention earlier versions of itself.
+* Do not edit the paper `odd_iso_family.tex` without asking D.
 * Commit and push to `origin main` regularly (small commits, each with a log entry).
 * Machine (Windows, 16 GB RAM): at most three Lean processes at a time. Do not run a full
   `lake build` while other agents edit files; build single modules
@@ -52,8 +50,8 @@ Pitfalls seen on 2026-12-05:
 Follow the paper. Planned deviations (also listed in `docs/PLAN.md`):
 
 1. **§2 twisting principle** (`OddIso/Twist/*`): only `j = 1` of Theorem 2.1 is formalized;
-   Theorem B for `σ^j` is obtained by iterating with the action `act ∘ σ^j` (as the old
-   `PBases.lean` did). In Lemma 2.3 the determinant step is replaced by
+   Theorem B for `σ^j` is obtained by iterating with the action `act ∘ σ^j` (`PBases.lean`).
+   In Lemma 2.3 the determinant step is replaced by
    `b⁻¹ = a⁻¹W = 1 + a⁻¹(W − a) ∈ 1 + pL`.
 2. **(Q2) and the idempotents `E_k`** (Lemma 4.5, Lemma 6.5(c)): no character theory. Use the
    hyperplane idempotents of `OddIso/Hyper.lean`: `ε_H − ε_M` for `𝔽_q`-hyperplanes `H` of
@@ -71,9 +69,9 @@ Follow the paper. Planned deviations (also listed in `docs/PLAN.md`):
    Stabilizers lie in `S` by `Hyper` part (c) and the refined Prop. 3.2(d)
    (`GroupP2.zA_vA_mem_imC_sub`: `z₀ ∈ (1 − c)(M₁)`, `v ∈ (1 − c)(M₂)` for `φ(c) ≠ 0`).
 4. **Theorem B wiring**: build the `TwistData` of `Twist/Twist.lean` for `X = Q ⋊ P`,
-   `φ` extended by `0` on `Q`, `X₀ = QS`, `s`; `κ` is the old `Kappa.kappa`, `θ = βκ` with
+   `φ` extended by `0` on `Q`, `X₀ = QS`, `s`; `κ` is `Kappa.kappa`, `θ = βκ` with
    `β = ε_Q v + Σ_k z₀^{-k} E_k`. Identify `Twist.Y` (closure of the image of `X₀` and `κs`)
-   with the old `Kappa.Yunits` (closure of `Q`, `S` and `dUnit = κ s`), which is
+   with `Kappa.Yunits` (closure of `Q`, `S` and `dUnit = κ s`), which is
    `≃* YG` by `Kappa.Yunits_equiv`.
 5. **Lemma 6.7, Steps 2–3, general `f`** (`Adm/Steps`): `ρ(ā)` is central, so it acts on `U₁`,
    `U₂` as scalars `λ₁`, `λ₂`. Shortcut: as `f_U` is onto and `c(ζu, u') = c(u, ζu')`, one gets
@@ -94,7 +92,6 @@ Follow the paper. Planned deviations (also listed in `docs/PLAN.md`):
    * `m ≠ 0`: `Explicit.pow_p_of_inter` gives `(η^{q^j}/η)^p = 1` with `j = f − m`, i.e.
      `q^f − 1 ∣ p(q^j − 1)`, impossible by `Field.not_dvd_p_mul` (needs `p² ∣ q^f − 1`,
      i.e. `γ ≥ 2`).
-   The old `false_of_inter_frob` (the case `ε = −1` with `q ≡ −1`) was removed.
 7. **Prop. 8.2** (indecomposability, `Indecomp.lean`): a decomposition `G ≅ H × K` is recorded
    as `Split G` (two commuting idempotent endomorphisms with product `id`). Step 1 is linear
    algebra in `U` (`diag_of_equivariant`, `eq_bot_or_eq_bot`); Step 3 (with Prop. 3.2(f)) is

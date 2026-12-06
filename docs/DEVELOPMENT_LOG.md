@@ -6,7 +6,12 @@ entries here. Agents: claudeum, claudeusc, claude (sign your entries).
 
 ## Open items
 
-* Repository public + full commit SHA for the Palomar submission (D: private for now).
+* Palomar submission: full commit SHA (the repository is public since 2026-12-06).
+
+## 2026-12-06 — claudeum: repository made public (D's request)
+
+* Abstract opens with "This note is to announce that …" (D). Docs cleaned of references to
+  other projects; git history kept as is (D's choice). `diegog-l/oddiso` made public.
 
 ## 2026-12-06 (morning) — claudeum: AI statement and Lean guide; statements checked
 
@@ -35,7 +40,7 @@ entries here. Agents: claudeum, claudeusc, claude (sign your entries).
   `P` and `Q ⋊ P̄` over `P̄`). D: Hertweck did *not* "look beyond the prime 2"; do not say so.
 * Lean (docstrings and comments only, code token-identical): milestone labels and stale paper
   numbering replaced by the current paper's numbering (subagent of claudeum); no mention of
-  earlier projects in Lean files or `lakefile.toml` (claudeum). Full `lake build` green;
+  other projects in Lean files or `lakefile.toml` (claudeum). Full `lake build` green;
   `#print axioms` of the three Solution theorems: `[propext, Classical.choice, Quot.sound]`.
 
 ## 2026-12-06 (night, latest) — claudeum: introduction rewritten (D's request)
@@ -63,7 +68,7 @@ entries here. Agents: claudeum, claudeusc, claude (sign your entries).
   statement on the use of AI now says what was formalized in Lean and checked (kernel-checked
   proofs, standard axioms only, changes of route, Remark `rem:bases` not formalized,
   statements compared with the paper by an AI session only).
-* README: no reference to earlier Lean projects; the formalization is described as complete.
+* README: the formalization is described as complete.
 * Repository stays private for now (D).
 
 ## 2026-12-06 (night) — claudeum: Theorem A proved; Palomar files
@@ -112,7 +117,7 @@ entries here. Agents: claudeum, claudeusc, claude (sign your entries).
 
 * Compiling (single-module builds, no `sorry`): `Eps`, `GroupP`, `GroupP2`, `GroupP3`,
   `GroupZ`, `Models`, `XY`, `GroupQ`, `HomH`, `Kappa`, `Field`, all of `Adm/*`, `Twist/*`,
-  `Grading`, `Hyper`, `Q2`, `DData`, `IdemE`. Not compiling (old route, to be rewritten):
+  `Grading`, `Hyper`, `Q2`, `DData`, `IdemE`. Not compiling (to be rewritten):
   `Main`, `PBases`; `Tools` unchecked.
 * `Adm/Steps.step3`: `ρ(ā) = ā^{q^m}` with `m < f` and `f_U`, `f_M` `Fr^m`-semilinear.
 * `Adm/Final`: Theorem 7.7 for general `f` (`Deta`, `admissible_Deta`, `noniso_Deta`), via
@@ -159,14 +164,14 @@ entries here. Agents: claudeum, claudeusc, claude (sign your entries).
 
 ## 2026-12-05 — claudeum (main session): project set up
 
-* Lean project `lean/` created: Lean `v4.37.0-rc1`, Mathlib `v4.37.0-rc1` (same pin as
-  `diegog-l/odd-iso-family-lean`), library `OddIso`, Palomar layout (`Challenge.lean`,
+* Lean project `lean/` created: Lean `v4.37.0-rc1`, Mathlib `v4.37.0-rc1`, library `OddIso`,
+  Palomar layout (`Challenge.lean`,
   `Solution.lean`, `comparator.json`, `formalization.yaml` to come), `LICENSE` (Apache-2.0) at
   the root.
 * `Challenge.lean` drafted: `theorem_A`, `odd_order_counterexample`, `example_3_53`.
-* Ported from the old project (`lean/OddIso/`): `Tools`, `GroupP`, `GroupP2`, `GroupP3`,
+* First modules (`lean/OddIso/`): `Tools`, `GroupP`, `GroupP2`, `GroupP3`,
   `GroupZ`, `Models`, `GroupQ`, `Field`, `HomH`, `XY`, `Kappa`, `PBases`, `Main`, `Adm/*`.
   `ε_L` facts moved to `Eps.lean`. The exponent `β` of `a` became the class parameter `γ`
   (`GammaP p`, `gammaP p`, with `e < γ`): `|P| = p^(11 + e + γ)` (`card_P`).
   Not yet compiling: the files after `GroupP` still use facts specific to `γ = e + 1` and
-  `k = 𝔽_{q²}`; `PBases`, `Main` import the old global route and will be rewritten.
+  `k = 𝔽_{q²}`; `PBases`, `Main` use a global route and will be rewritten.

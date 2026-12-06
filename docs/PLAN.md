@@ -9,10 +9,7 @@ Target: the statements of `lean/Challenge.lean` (checked by D on 2026-12-06):
 * `OddIso.odd_order_counterexample` — the two-group corollary;
 * `OddIso.example_3_53` — the instance `(p, q) = (3, 53)`, order `3^16 · 53^60`.
 
-The Lean project is `lean/` (Palomar project path `lean`). It starts from the complete
-formalization `diegog-l/odd-iso-family-lean` (the special case `q ≡ -1 mod p^(e+1)`, proved by
-a different route for the ring isomorphism) and reuses its group-theoretic parts; this is
-called "old" below.
+The Lean project is `lean/` (Palomar project path `lean`).
 
 ## Rules
 
@@ -39,7 +36,7 @@ called "old" below.
 
 | Paper | Content | Module(s) | Status |
 |---|---|---|---|
-| Conventions | `ε_L` | `Eps` | done (reused) |
+| Conventions | `ε_L` | `Eps` | done |
 | §2 Lemma 2.3 (approx) | elementary approximation at `p` | `Twist/Approx` | done |
 | §2 Lemma 2.4 (W) | Whitehead: `D' + Σ θ^{-i} D_i` is a product of elementary units | `Twist/Whitehead` | done |
 | §2 Lemma 2.5 (atp), Thm 2.1 (twist) | `Y_j` group basis of `ℤ[1/p]X`; `ℤX ≅ ℤY_j` (`j = 1`) | `Twist/Twist` | done |
@@ -47,16 +44,16 @@ called "old" below.
 | §3 Prop. 3.2(d) | `z₀ ∈ (1-c)(M₁)`, `v ∈ (1-c)(M₂)` for `φ(c) ≠ 0` | `GroupP2.zA_vA_mem_imC_sub` | done |
 | §3 Prop. 3.2(f), §8 Prop. 8.2 Step 3 | no direct factor of `P` inside `N` | `GroupPF` (`noFactorInN`) | done |
 | §4 Lemma 4.2 (grading) | (a) orbit grading; (b) hyperplane idempotents; (c) | `Grading`, `Hyper` | done |
-| §4.1 `κ`, Lemma 4.3, Lemma 4.4 (`Y ≅ Q ⋊_σ P`) | | `Kappa` | done (reused) |
+| §4.1 `κ`, Lemma 4.3, Lemma 4.4 (`Y ≅ Q ⋊_σ P`) | | `Kappa` | done |
 | §4 (Q2′) interface, `ψ`, `P₁` | `Q2Data act` | `Q2` | done |
 | §4.3 `D_i`, Lemma 4.6 | interface `DData act`; construction | `DData`, `IdemD` (`XY.dData`) | done |
 | §4.2 `θ`, Lemma 4.5, Thm 4.1 (B) | `thmB : Q2Data → DData → ℤX ≅ ℤY` | `ThmB` (`XY.thmB`) | done |
 | §4 Thm B for `σ^j` | iterate with `act ∘ σ^j` | `PBases` (`ringEquiv_succ`, `Q2Data.comp`) | done |
-| §5 Prop. 5.1, Cor. 5.3, Lemma 5.5 | non-isomorphism criterion | `XY` | done (reused) |
+| §5 Prop. 5.1, Cor. 5.3, Lemma 5.5 | non-isomorphism criterion | `XY` | done |
 | §6 Lemmas 6.2, 6.3, Constr. 6.4, Lemma 6.5 (a)(b) | models, `H`, `Q` | `Models`, `HomH`, `GroupQ`, `Field` | done (`k = 𝔽_{q^f}`) |
 | §6 Lemma 6.5(c) | (Q2′) for `Q(D)` | `IdemE` (`q2Data`, `q2Data_Deta`) | done |
 | §6 Lemma 6.7 (Abar) | semilinear criterion, general `f` | `Adm/Steps` (`step3`) | done |
-| §7 Prop. 7.1, Lemma 7.2, Prop. 7.3, Lemma 7.4, Thm 7.5 | `Γ₁` | `Adm/*` | done (reused) |
+| §7 Prop. 7.1, Lemma 7.2, Prop. 7.3, Lemma 7.4, Thm 7.5 | `Γ₁` | `Adm/*` | done |
 | §7 Thm 7.7 (explicit, with `η`) | `(P̄, Q(ζ, φ_η, Φ₀))` admissible; `X ≇ Y` | `Adm/Final` (`admissible_Deta`, `noniso_Deta`) | done |
 | §8 Prop. 8.2 | direct indecomposability of `Q ⋊_τ P` | `Indecomp` (`indecomposable`) | done |
 | §8 Thm 8.1 | `Y_i ≇ Y_j`, `ℤY_i ≅ ℤY_j` | `PBases` (`group_bases_of`) | done |
