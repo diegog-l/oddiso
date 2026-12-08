@@ -6,12 +6,12 @@ entries here. Agents: claudeum, claudeusc, claude (sign your entries).
 
 ## Open items
 
-* Palomar resubmission (D): new full commit SHA, Palomar ID left blank.
+* Palomar resubmission (Diego): new full commit SHA, Palomar ID left blank.
 
 ## 2026-12-08 — claudeum: minimality of (3, 53) formalized (Palomar review)
 
 * Palomar's review: the abstract presents minimality as formalized, while the compared
-  declaration `example_3_53` only gives existence at order `3^16 · 53^60`. D: keep the
+  declaration `example_3_53` only gives existence at order `3^16 · 53^60`. Diego: keep the
   minimality wording and prove it in Lean.
 * New module `lean/OddIso/Minimal.lean` (Remark 8.4, `rem:orders`), proved from Mathlib only:
   `Minimal.example_3_53_minimal`. For `p ≥ 5`: `q^f ≥ p^γ + 1 ≥ 26` and the order is at least
@@ -22,53 +22,53 @@ entries here. Agents: claudeum, claudeusc, claude (sign your entries).
   in `comparator.json`; `formalization.yaml` description and scope updated (the minimality claim
   is among the compared claims). `#print axioms` of the four statements:
   `[propext, Classical.choice, Quot.sound]`.
-* Paper (D's request): the introduction's list of examples adds `(3, 5)` (`f = 18`, order
+* Paper (Diego's request): the introduction's list of examples adds `(3, 5)` (`f = 18`, order
   `3^16 · 5^540`) and `(5, 3)` (`f = 20`, order `5^14 · 3^1600`); the Lean guide lists four
   statements and the module `Minimal`.
-* D approved the new `Challenge.lean` statement `OddIso.example_3_53_minimal` as written
+* Diego approved the new `Challenge.lean` statement `OddIso.example_3_53_minimal` as written
   ("OK, approved", 2026-12-08).
 
-## 2026-12-06 — claudeum: licence changed to MIT (D's request)
+## 2026-12-06 — claudeum: licence changed to MIT (Diego's request)
 
 * `LICENSE` is now the MIT licence (was Apache-2.0), copyright 2026 Diego García-Lucas.
   `README.md`, `docs/AGENTS.md` and `lean/formalization.yaml` (`license: "MIT"`) updated.
 
-## 2026-12-06 — claudeum: repository made public (D's request)
+## 2026-12-06 — claudeum: repository made public (Diego's request)
 
-* Abstract opens with "This note is to announce that …" (D). Docs cleaned of references to
-  other projects; git history kept as is (D's choice). `diegog-l/oddiso` made public.
+* Abstract opens with "This note is to announce that …" (Diego). Docs cleaned of references to
+  other projects; git history kept as is (Diego's choice). `diegog-l/oddiso` made public.
 
 ## 2026-12-06 (morning) — claudeum: AI statement and Lean guide; statements checked
 
-* D: the statements have now been checked by a human ("they are now"), so every sentence saying
+* Diego: the statements have now been checked by a human ("they are now"), so every sentence saying
   that no human has checked the paper or the statements is gone (abstract, statement on the use
   of AI, `formalization.yaml`: review status `author-verified`). The `Challenge.lean` open item
   is closed.
 * Paper: the end of the paper is now a short "Statement on the use of AI" (who produced what;
   the question marks around the author's name refer to this) and a section "The Lean
   formalization" (versions, repository, how to build, the three statements and how they are
-  modelled, `Solution.lean`, axioms, a section → module table). D: do not list the AI
+  modelled, `Solution.lean`, axioms, a section → module table). Diego: do not list the AI
   referees' corrections, the computer checks or the changes of route in the paper. The abstract
   now says that Theorem A has been formalized in Lean.
 * README: `checks/` described without reference to the paper's (removed) list of checks.
-* Statement on the use of AI (D's request): the question marks keep their reason, and the
+* Statement on the use of AI (Diego's request): the question marks keep their reason, and the
   author declares not to have read the paper in full yet, intending to do so and to write a
   human account of this note as a paper for the arXiv.
 
 ## 2026-12-06 (early morning) — claudeum: Hertweck credit; Lean docstrings cleaned
 
 * Paper: `GMdR22` is "the author, Margolis and del Río" in the introduction. More credit to
-  Hertweck's Habilitationsschrift (D's request): semilocal counterexamples of order
+  Hertweck's Habilitationsschrift (Diego's request): semilocal counterexamples of order
   `2^20·17^28` and Example 4.1/Remark 4.2 as the origin of the scheme (introduction, "The
   construction", the remark after Proposition `prop:P`); the non-isomorphism criterion
   `prop:crit` is labelled "cf. [Her04, Lemma 16.14]" (`Q ⋊_τ P` is the twisted fibre product of
-  `P` and `Q ⋊ P̄` over `P̄`). D: Hertweck did *not* "look beyond the prime 2"; do not say so.
+  `P` and `Q ⋊ P̄` over `P̄`). Diego: Hertweck did *not* "look beyond the prime 2"; do not say so.
 * Lean (docstrings and comments only, code token-identical): milestone labels and stale paper
   numbering replaced by the current paper's numbering (subagent of claudeum); no mention of
   other projects in Lean files or `lakefile.toml` (claudeum). Full `lake build` green;
   `#print axioms` of the three Solution theorems: `[propext, Classical.choice, Quot.sound]`.
 
-## 2026-12-06 (night, latest) — claudeum: introduction rewritten (D's request)
+## 2026-12-06 (night, latest) — claudeum: introduction rewritten (Diego's request)
 
 * Introduction: history and context. Higman's thesis (`Hig40`); Dade (`Dad71`) and Passman's
   two "glimmers of hope" (`Pas77`), the integral and the modular isomorphism problem; both
@@ -80,10 +80,10 @@ entries here. Agents: claudeum, claudeusc, claude (sign your entries).
 * Kourovka Notebook (21st issue, arXiv:1401.0300v51): no problem on the odd-order integral
   isomorphism problem found by text search (closest: 20.5, 20.6, 17.67); not cited.
 
-## 2026-12-06 (night, later) — claudeum: paper and README updated at D's request
+## 2026-12-06 (night, later) — claudeum: paper and README updated at Diego's request
 
 * Paper (`odd_iso_family.tex`, PDF rebuilt): the abstract no longer says "It uses neither
-  reduced norms nor strong approximation" (D: meaningless). The introduction now explains why
+  reduced norms nor strong approximation" (Diego: meaningless). The introduction now explains why
   Hertweck's construction depends on the prime 2: its main ingredient is a subgroup with a
   non-inner automorphism that becomes inner in `ℤG` (a counterexample to the normalizer
   problem, as the abstract of Hertweck's Annals paper says); such automorphisms form an
@@ -94,7 +94,7 @@ entries here. Agents: claudeum, claudeusc, claude (sign your entries).
   proofs, standard axioms only, changes of route, Remark `rem:bases` not formalized,
   statements compared with the paper by an AI session only).
 * README: the formalization is described as complete.
-* Repository stays private for now (D).
+* Repository stays private for now (Diego).
 
 ## 2026-12-06 (night) — claudeum: Theorem A proved; Palomar files
 
@@ -114,10 +114,10 @@ entries here. Agents: claudeum, claudeusc, claude (sign your entries).
   bibliography only). Import audit: all 41 files under `lean/OddIso/` are reached from
   `Main`, all have the module header, none exceeds 10 000 lines, no `sorry`/`axiom`/
   `native_decide`.
-* Review of `Challenge.lean` against the paper (subagent A): faithful. Optional points for D:
+* Review of `Challenge.lean` against the paper (subagent A): faithful. Optional points for Diego:
   `odd_order_counterexample` could add `0 < a ∧ 0 < b`; the docstring of `example_3_53` says
   "smallest example", which the statement does not formalize (the paper's `rem:orders`).
-* Open (D): OK on the `Challenge.lean` statements; make the repository public for Palomar
+* Open (Diego): OK on the `Challenge.lean` statements; make the repository public for Palomar
   (needs the full commit SHA); the paper's sentence "has not been formalized".
 
 ## 2026-12-06 (later) — claudeum: Theorem B, `D_i`, Prop. 8.2, Theorem 8.1

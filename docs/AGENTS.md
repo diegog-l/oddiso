@@ -1,8 +1,9 @@
 # Instructions for agents joining the formalization
 
-Agents on this project (names fixed by D): **claudeum** (the session that started the Lean
+Agents on this project (names fixed by Diego): **claudeum** (the session that started the Lean
 formalization), **claudeusc**, **claude**. Any of them may take over. Sign your entries in
-`docs/DEVELOPMENT_LOG.md` and your commit messages with your name.
+`docs/DEVELOPMENT_LOG.md` and your commit messages with your name. Refer to the author,
+Diego García-Lucas, as Diego (in the docs, the log, commit messages and replies).
 
 **Read first:** this file, then `docs/PLAN.md` (paper → module map, rules, conventions), then
 the newest entries of `docs/DEVELOPMENT_LOG.md`. The paper is `odd_iso_family.tex` at the
@@ -18,9 +19,9 @@ repository root; the GitHub repository `diegog-l/oddiso` (branch `main`) is the 
   `Challenge.lean`, `Solution.lean`, `comparator.json`, `formalization.yaml` in `lean/`;
   licence (`LICENSE`, MIT) at the root. Submission needs a public repository (public
   since 2026-12-06) and a full commit SHA.
-* Statements in `lean/Challenge.lean` change only with D's typed OK. The current statements
-  have been checked by D (2026-12-06).
-* Do not edit the paper `odd_iso_family.tex` without asking D.
+* Statements in `lean/Challenge.lean` change only with Diego's typed OK. The current statements
+  have been checked by Diego (2026-12-06).
+* Do not edit the paper `odd_iso_family.tex` without asking Diego.
 * Commit and push to `origin main` regularly (small commits, each with a log entry).
 * Machine (Windows, 16 GB RAM): at most three Lean processes at a time. Do not run a full
   `lake build` while other agents edit files; build single modules

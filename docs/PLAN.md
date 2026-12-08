@@ -1,7 +1,7 @@
 # Formalization plan
 
-Target: the statements of `lean/Challenge.lean` (the first three checked by D on 2026-12-06;
-the fourth added after Palomar's review and approved by D on 2026-12-08):
+Target: the statements of `lean/Challenge.lean` (the first three checked by Diego on 2026-12-06;
+the fourth added after Palomar's review and approved by Diego on 2026-12-08):
 
 * `OddIso.theorem_A` — Theorem A of `odd_iso_family.tex`: for distinct odd primes `p`, `q`,
   with `e`, `γ = e + 1 + val_p(q-1)` and `f = ord_{p^γ}(q)`, there are `p` pairwise
@@ -20,7 +20,7 @@ The Lean project is `lean/` (Palomar project path `lean`).
   `@[expose] public section`); at most 10 000 lines per file; `Challenge.lean` imports only
   Mathlib; proofs use only `propext`, `Classical.choice`, `Quot.sound` (no `sorry`, no
   `axiom`, no `native_decide`); licence at the repository root.
-* Statements in `Challenge.lean` change only with D's typed OK.
+* Statements in `Challenge.lean` change only with Diego's typed OK.
 * Follow the paper's proof. Where the formalization deviates (e.g. a character-free argument),
   say so in the module docstring and below.
 * Push regularly to `origin` (`diegog-l/oddiso`); `docs/DEVELOPMENT_LOG.md` records what was
@@ -54,7 +54,7 @@ The Lean project is `lean/` (Palomar project path `lean`).
 | §4 Thm B for `σ^j` | iterate with `act ∘ σ^j` | `PBases` (`ringEquiv_succ`, `Q2Data.comp`) | done |
 | §5 Prop. 5.1, Cor. 5.3, Lemma 5.5 | non-isomorphism criterion | `XY` | done |
 | §6 Lemmas 6.2, 6.3, Constr. 6.4, Lemma 6.5 (a)(b) | models, `H`, `Q` | `Models`, `HomH`, `GroupQ`, `Field` | done (`k = 𝔽_{q^f}`) |
-| §6 Lemma 6.5(c) | (Q2′) for `Q(D)` | `IdemE` (`q2Data`, `q2Data_Deta`) | done |
+| §6 Lemma 6.5(c) | (Q2′) for `Q(Diego)` | `IdemE` (`q2Data`, `q2Data_Deta`) | done |
 | §6 Lemma 6.7 (Abar) | semilinear criterion, general `f` | `Adm/Steps` (`step3`) | done |
 | §7 Prop. 7.1, Lemma 7.2, Prop. 7.3, Lemma 7.4, Thm 7.5 | `Γ₁` | `Adm/*` | done |
 | §7 Thm 7.7 (explicit, with `η`) | `(P̄, Q(ζ, φ_η, Φ₀))` admissible; `X ≇ Y` | `Adm/Final` (`admissible_Deta`, `noniso_Deta`) | done |
@@ -62,7 +62,7 @@ The Lean project is `lean/` (Palomar project path `lean`).
 | §8 Thm 8.1 | `Y_i ≇ Y_j`, `ℤY_i ≅ ℤY_j` | `PBases` (`group_bases_of`) | done |
 | Theorem A | assembly | `Main` (`Main.theorem_A`, `odd_order_counterexample`, `example_3_53`) | done |
 | Remark 8.4 (minimality of `(3, 53)`) | order `≥ 3^16 · 53^60` | `Minimal` (`Minimal.example_3_53_minimal`) | done |
-| Palomar | `OddIso.lean`, `Solution.lean`, `comparator.json`, `formalization.yaml` | `lean/` | done (statements checked by D; repository to be made public) |
+| Palomar | `OddIso.lean`, `Solution.lean`, `comparator.json`, `formalization.yaml` | `lean/` | done (statements checked by Diego; repository to be made public) |
 
 Deviation (planned): (Q2) is used only through the idempotents `E_k`. Instead of primitive
 idempotents of `Z(ℚQ)` (character theory), the formalization takes the idempotents
