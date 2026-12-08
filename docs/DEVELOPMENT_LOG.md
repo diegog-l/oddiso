@@ -6,7 +6,26 @@ entries here. Agents: claudeum, claudeusc, claude (sign your entries).
 
 ## Open items
 
-* Palomar submission: full commit SHA (the repository is public since 2026-12-06).
+* Palomar resubmission (D): new full commit SHA, Palomar ID left blank.
+* D's typed OK on the new `Challenge.lean` statement `OddIso.example_3_53_minimal`.
+
+## 2026-12-08 — claudeum: minimality of (3, 53) formalized (Palomar review)
+
+* Palomar's review: the abstract presents minimality as formalized, while the compared
+  declaration `example_3_53` only gives existence at order `3^16 · 53^60`. D: keep the
+  minimality wording and prove it in Lean.
+* New module `lean/OddIso/Minimal.lean` (Remark 8.4, `rem:orders`), proved from Mathlib only:
+  `Minimal.example_3_53_minimal`. For `p ≥ 5`: `q^f ≥ p^γ + 1 ≥ 26` and the order is at least
+  `5^14 · 26^80 > 3^16 · 53^60`. For `p = 3`: `27 ∣ q^f - 1` gives `q^f ≥ 53^2`, with equality
+  only for `q = 53`, `f = 2` (lifting the exponent when `3 ∣ q - 1`; otherwise `q ≡ 26 mod 27`
+  for `f ≤ 4` and `q^f ≥ 5^5` for `f ≥ 5`).
+* New fourth statement `OddIso.example_3_53_minimal` in `Challenge.lean` and `Solution.lean`,
+  in `comparator.json`; `formalization.yaml` description and scope updated (the minimality claim
+  is among the compared claims). `#print axioms` of the four statements:
+  `[propext, Classical.choice, Quot.sound]`.
+* Paper (D's request): the introduction's list of examples adds `(3, 5)` (`f = 18`, order
+  `3^16 · 5^540`) and `(5, 3)` (`f = 20`, order `5^14 · 3^1600`); the Lean guide lists four
+  statements and the module `Minimal`.
 
 ## 2026-12-06 — claudeum: licence changed to MIT (D's request)
 

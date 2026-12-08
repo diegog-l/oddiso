@@ -9,7 +9,9 @@ project:
     and f the multiplicative order of q modulo p^γ, there are p pairwise non-isomorphic,
     directly indecomposable groups of order p^(11 + e + γ) * q^(f (p + 3p^2)) whose integral
     group rings are isomorphic. Also stated: the consequence for two groups of order p^a q^b,
-    and the smallest instance (p, q) = (3, 53), of order 3^16 * 53^60.
+    the instance (p, q) = (3, 53), of order 3^16 * 53^60, and its minimality (Remark 8.4 of
+    the paper): for all pairs of distinct odd primes the order of the groups of Theorem A is at
+    least 3^16 * 53^60, with equality exactly for (p, q) = (3, 53).
   authors:
     - "Diego García-Lucas"
   license: "MIT"
@@ -75,10 +77,14 @@ related_formalizations: []
 status:
   scope: >-
     Complete. The statements in Challenge.lean (OddIso.theorem_A,
-    OddIso.odd_order_counterexample and OddIso.example_3_53) have been checked against
-    Theorem A of the paper by the author; Solution.lean restates them word for word and
-    proves them from OddIso/Main.lean with no sorry and no axiom beyond propext,
-    Classical.choice and Quot.sound (#print axioms, 2026-12-06). See docs/PLAN.md and
+    OddIso.odd_order_counterexample, OddIso.example_3_53 and OddIso.example_3_53_minimal)
+    have been checked against the paper by the author; Solution.lean restates them word for
+    word and proves them from OddIso/Main.lean and OddIso/Minimal.lean with no sorry and no
+    axiom beyond propext, Classical.choice and Quot.sound (#print axioms, 2026-12-08). The
+    minimality claim of the paper (Remark 8.4: (3, 53) gives the smallest order of the
+    construction) is among the compared claims: OddIso.example_3_53_minimal states that the
+    order p^(11 + e + γ) * q^(f (p + 3p^2)) of the groups of OddIso.theorem_A is at least
+    3^16 * 53^60, with equality exactly for (p, q) = (3, 53). See docs/PLAN.md and
     docs/DEVELOPMENT_LOG.md.
   sorry_count: 0
   sorry_in_definitions: 0

@@ -37,3 +37,10 @@ theorem OddIso.example_3_53 :
         Nonempty (G i ≃* H × K) → Subsingleton H ∨ Subsingleton K) ∧
       (∀ i j, Nonempty (MonoidAlgebra ℤ (G i) ≃+* MonoidAlgebra ℤ (G j))) :=
   OddIso.Main.example_3_53
+
+theorem OddIso.example_3_53_minimal (p q : ℕ) (hp : p.Prime) (hq : q.Prime) (hp2 : p ≠ 2)
+    (hq2 : q ≠ 2) (hpq : p ≠ q) (e γ f : ℕ) (he : e = if p = 3 then 2 else 1)
+    (hγ : γ = e + 1 + padicValNat p (q - 1)) (hf : f = orderOf (q : ZMod (p ^ γ))) :
+    3 ^ 16 * 53 ^ 60 ≤ p ^ (11 + e + γ) * q ^ (f * (p + 3 * p ^ 2)) ∧
+      (p ^ (11 + e + γ) * q ^ (f * (p + 3 * p ^ 2)) = 3 ^ 16 * 53 ^ 60 ↔ p = 3 ∧ q = 53) :=
+  OddIso.Minimal.example_3_53_minimal p q hp hq hp2 hq2 hpq e γ f he hγ hf

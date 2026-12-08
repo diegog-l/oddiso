@@ -4,7 +4,8 @@
   "theorem_names": [
     "OddIso.theorem_A",
     "OddIso.odd_order_counterexample",
-    "OddIso.example_3_53"
+    "OddIso.example_3_53",
+    "OddIso.example_3_53_minimal"
   ],
   "definition_names": [],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],

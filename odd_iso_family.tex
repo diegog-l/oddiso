@@ -75,6 +75,8 @@ When $q\not\equiv1\pmod p$, we have $\gamma=e+1$, and the order is $3^{16}\cdot 
 \begin{itemize}
 \item $(p,q)=(3,53)$: since $53\equiv-1\pmod{27}$, we have $f=2$, and the order is $3^{16}\cdot53^{60}$, the smallest that the construction gives (Remark~\ref{rem:orders});
 \item $(p,q)=(5,7)$: $f=4$, and the order is $5^{14}\cdot7^{320}$;
+\item $(p,q)=(3,5)$: $f=18$, and the order is $3^{16}\cdot5^{540}$;
+\item $(p,q)=(5,3)$: $f=20$, and the order is $5^{14}\cdot3^{1600}$;
 \item $(p,q)=(3,7)$: as $7\equiv1\pmod3$, we have $\gamma=4$ and $f=27$, and the order is $3^{17}\cdot7^{810}$.
 \end{itemize}
 
@@ -1162,7 +1164,7 @@ The constructions, proofs and text of this paper were produced by Claude, a larg
 \section*{The Lean formalization}
 Theorem~A has been formalized in the proof assistant Lean~4 with the Mathlib library, both at version \texttt{v4.37.0-rc1}. The formalization is in the directory \texttt{lean} of the repository \url{https://github.com/diegog-l/oddiso}; running \texttt{lake exe cache get} and then \texttt{lake build} in that directory checks it.
 
-\emph{The statements.} The file \texttt{Challenge.lean} imports only Mathlib and contains three statements: \texttt{OddIso.theorem\_A}, which is Theorem~A; \texttt{OddIso.odd\_order\_counterexample}, which gives, for every pair of distinct odd primes $p,q$, two non-isomorphic groups of order $p^aq^b$ with isomorphic integral group rings; and \texttt{OddIso.example\_3\_53}, the case $(p,q)=(3,53)$, in which the groups have order $3^{16}\cdot53^{60}$. The statements use only definitions from Mathlib: $\Z G$ is the monoid algebra of $G$ over $\Z$ (\texttt{MonoidAlgebra}), an isomorphism of group rings is a ring isomorphism, two groups are non-isomorphic if there is no group isomorphism between them, the order of $G$ is \texttt{Nat.card}~$G$, and $G$ is directly indecomposable if $G\cong H\times K$ implies that $H$ or $K$ is trivial.
+\emph{The statements.} The file \texttt{Challenge.lean} imports only Mathlib and contains four statements: \texttt{OddIso.theorem\_A}, which is Theorem~A; \texttt{OddIso.odd\_order\_counterexample}, which gives, for every pair of distinct odd primes $p,q$, two non-isomorphic groups of order $p^aq^b$ with isomorphic integral group rings; \texttt{OddIso.example\_3\_53}, the case $(p,q)=(3,53)$, in which the groups have order $3^{16}\cdot53^{60}$; and \texttt{OddIso.example\_3\_53\_minimal}, the minimality claim of Remark~\ref{rem:orders}: for all pairs of distinct odd primes, the order $p^{11+e+\gamma}\cdot q^{f(p+3p^2)}$ of Theorem~A is at least $3^{16}\cdot53^{60}$, with equality only for $(p,q)=(3,53)$. The statements use only definitions from Mathlib: $\Z G$ is the monoid algebra of $G$ over $\Z$ (\texttt{MonoidAlgebra}), an isomorphism of group rings is a ring isomorphism, two groups are non-isomorphic if there is no group isomorphism between them, the order of $G$ is \texttt{Nat.card}~$G$, and $G$ is directly indecomposable if $G\cong H\times K$ implies that $H$ or $K$ is trivial.
 
 \emph{The proofs.} The file \texttt{Solution.lean} repeats these statements word for word and proves them from the library \texttt{OddIso} (root module \texttt{OddIso.lean}; the final assembly is \texttt{OddIso/Main.lean}). The proofs contain no \texttt{sorry}, and \texttt{\#print axioms} shows that they depend only on the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The formalization covers Theorem~A and everything its proof uses. Where the formal proof takes a different route from the paper, the documentation of the module says so.
 
@@ -1175,7 +1177,7 @@ Section~\ref{sec:iso} & \texttt{Kappa}, \texttt{Grading}, \texttt{Hyper}, \textt
 Section~\ref{sec:noniso} & \texttt{XY}\\
 Section~\ref{sec:Q} & \texttt{Models}, \texttt{HomH}, \texttt{Field}, \texttt{GroupQ}, \texttt{IdemE}, \texttt{Adm/SemiLin}, \texttt{Adm/Steps}\\
 Section~\ref{sec:adm}, Appendix~\ref{app:six} & the other modules in \texttt{Adm}\\
-Section~\ref{sec:proof} & \texttt{Indecomp}, \texttt{PBases}, \texttt{Main}
+Section~\ref{sec:proof} & \texttt{Indecomp}, \texttt{PBases}, \texttt{Main}, \texttt{Minimal}
 \end{tabular}
 \end{center}
 General lemmas are in \texttt{Tools} and \texttt{Eps}.

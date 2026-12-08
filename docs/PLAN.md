@@ -1,13 +1,16 @@
 # Formalization plan
 
-Target: the statements of `lean/Challenge.lean` (checked by D on 2026-12-06):
+Target: the statements of `lean/Challenge.lean` (the first three checked by D on 2026-12-06;
+the fourth added on 2026-12-08 at D's request, after Palomar's review):
 
 * `OddIso.theorem_A` — Theorem A of `odd_iso_family.tex`: for distinct odd primes `p`, `q`,
   with `e`, `γ = e + 1 + val_p(q-1)` and `f = ord_{p^γ}(q)`, there are `p` pairwise
   non-isomorphic, directly indecomposable groups of order `p^(11+e+γ) q^(f(p+3p²))` with
   isomorphic integral group rings;
 * `OddIso.odd_order_counterexample` — the two-group corollary;
-* `OddIso.example_3_53` — the instance `(p, q) = (3, 53)`, order `3^16 · 53^60`.
+* `OddIso.example_3_53` — the instance `(p, q) = (3, 53)`, order `3^16 · 53^60`;
+* `OddIso.example_3_53_minimal` — Remark 8.4 (`rem:orders`): for distinct odd primes the order
+  `p^(11+e+γ) q^(f(p+3p²))` is at least `3^16 · 53^60`, with equality exactly for `(3, 53)`.
 
 The Lean project is `lean/` (Palomar project path `lean`).
 
@@ -58,6 +61,7 @@ The Lean project is `lean/` (Palomar project path `lean`).
 | §8 Prop. 8.2 | direct indecomposability of `Q ⋊_τ P` | `Indecomp` (`indecomposable`) | done |
 | §8 Thm 8.1 | `Y_i ≇ Y_j`, `ℤY_i ≅ ℤY_j` | `PBases` (`group_bases_of`) | done |
 | Theorem A | assembly | `Main` (`Main.theorem_A`, `odd_order_counterexample`, `example_3_53`) | done |
+| Remark 8.4 (minimality of `(3, 53)`) | order `≥ 3^16 · 53^60` | `Minimal` (`Minimal.example_3_53_minimal`) | done |
 | Palomar | `OddIso.lean`, `Solution.lean`, `comparator.json`, `formalization.yaml` | `lean/` | done (statements checked by D; repository to be made public) |
 
 Deviation (planned): (Q2) is used only through the idempotents `E_k`. Instead of primitive

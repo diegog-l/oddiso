@@ -8,7 +8,8 @@
   with project path `lean`:
   `lean/Challenge.lean` states Theorem A using Mathlib only; `lean/Solution.lean` restates the
   same statements with the same types and derives them from the library `lean/OddIso/` (root
-  module `lean/OddIso.lean`, main results in `lean/OddIso/Main.lean`).
+  module `lean/OddIso.lean`, main results in `lean/OddIso/Main.lean`; the minimality of the
+  example `(p, q) = (3, 53)` in `lean/OddIso/Minimal.lean`).
 * `docs/AGENTS.md` — instructions for agents working on the formalization (start here);
 * `docs/PLAN.md` — the map from the paper to the Lean modules and the status of each part;
   `docs/DEVELOPMENT_LOG.md` — what has been done and what is open.

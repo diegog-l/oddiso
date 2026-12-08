@@ -19,6 +19,9 @@ This file is the whole statement to audit. It imports only Mathlib and introduce
 definitions. The proofs are in `OddIso/` and are restated with these exact types in
 `Solution.lean`.
 
+Besides Theorem A, the file states its consequence for two groups of order `p^a q^b`, the
+instance `(p, q) = (3, 53)`, and the minimality of that instance (Remark 8.4 of the paper).
+
 How the statement is modelled:
 * the integral group ring `ℤG` is Mathlib's `MonoidAlgebra ℤ G`, and `ℤG ≅ ℤH` is a ring
   isomorphism `≃+*` (over `ℤ` the same as a `ℤ`-algebra isomorphism);
@@ -65,4 +68,14 @@ theorem OddIso.example_3_53 :
       (∀ (i : Fin 3) (H K : Type) [Group H] [Group K],
         Nonempty (G i ≃* H × K) → Subsingleton H ∨ Subsingleton K) ∧
       (∀ i j, Nonempty (MonoidAlgebra ℤ (G i) ≃+* MonoidAlgebra ℤ (G j))) := by
+  sorry
+
+/-- **Minimality of the example `(3, 53)`** (Remark 8.4 of the paper): for distinct odd primes
+`p`, `q`, with `e`, `γ`, `f` as in Theorem A, the order `p^(11 + e + γ) · q^(f (p + 3p²))` of the
+groups of Theorem A is at least `3^16 · 53^60`, with equality exactly for `(p, q) = (3, 53)`. -/
+theorem OddIso.example_3_53_minimal (p q : ℕ) (hp : p.Prime) (hq : q.Prime) (hp2 : p ≠ 2)
+    (hq2 : q ≠ 2) (hpq : p ≠ q) (e γ f : ℕ) (he : e = if p = 3 then 2 else 1)
+    (hγ : γ = e + 1 + padicValNat p (q - 1)) (hf : f = orderOf (q : ZMod (p ^ γ))) :
+    3 ^ 16 * 53 ^ 60 ≤ p ^ (11 + e + γ) * q ^ (f * (p + 3 * p ^ 2)) ∧
+      (p ^ (11 + e + γ) * q ^ (f * (p + 3 * p ^ 2)) = 3 ^ 16 * 53 ^ 60 ↔ p = 3 ∧ q = 53) := by
   sorry
