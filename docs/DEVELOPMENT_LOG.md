@@ -7,7 +7,6 @@ entries here. Agents: claudeum, claudeusc, claude (sign your entries).
 ## Open items
 
 * Palomar resubmission (D): new full commit SHA, Palomar ID left blank.
-* D's typed OK on the new `Challenge.lean` statement `OddIso.example_3_53_minimal`.
 
 ## 2026-12-08 — claudeum: minimality of (3, 53) formalized (Palomar review)
 
@@ -26,6 +25,8 @@ entries here. Agents: claudeum, claudeusc, claude (sign your entries).
 * Paper (D's request): the introduction's list of examples adds `(3, 5)` (`f = 18`, order
   `3^16 · 5^540`) and `(5, 3)` (`f = 20`, order `5^14 · 3^1600`); the Lean guide lists four
   statements and the module `Minimal`.
+* D approved the new `Challenge.lean` statement `OddIso.example_3_53_minimal` as written
+  ("OK, approved", 2026-12-08).
 
 ## 2026-12-06 — claudeum: licence changed to MIT (D's request)
 

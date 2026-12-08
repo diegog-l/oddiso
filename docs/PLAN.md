@@ -1,7 +1,7 @@
 # Formalization plan
 
 Target: the statements of `lean/Challenge.lean` (the first three checked by D on 2026-12-06;
-the fourth added on 2026-12-08 at D's request, after Palomar's review):
+the fourth added after Palomar's review and approved by D on 2026-12-08):
 
 * `OddIso.theorem_A` — Theorem A of `odd_iso_family.tex`: for distinct odd primes `p`, `q`,
   with `e`, `γ = e + 1 + val_p(q-1)` and `f = ord_{p^γ}(q)`, there are `p` pairwise
